@@ -1,0 +1,119 @@
+{
+  "phase": "confirmatory",
+  "evaluation_seeds": [
+    40000,
+    40001,
+    40002,
+    40003,
+    40004,
+    40005,
+    40006,
+    40007,
+    40008,
+    40009,
+    40010,
+    40011,
+    40012,
+    40013,
+    40014,
+    40015,
+    40016,
+    40017,
+    40018,
+    40019,
+    40020,
+    40021,
+    40022,
+    40023,
+    40024,
+    40025,
+    40026,
+    40027,
+    40028,
+    40029,
+    40030,
+    40031,
+    40032,
+    40033,
+    40034,
+    40035,
+    40036,
+    40037,
+    40038,
+    40039
+  ],
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "controllers": [
+    "goal",
+    "route",
+    "route_mpc",
+    "ppo",
+    "ppo_filter",
+    "ppo_guided"
+  ],
+  "modes": [
+    "baseline"
+  ],
+  "guidance": {
+    "spacing_m": 250.0,
+    "margin_m": 150.0,
+    "lookahead_m": 800.0,
+    "horizon_steps": 12,
+    "candidates": 21,
+    "policy_weight": 0.02
+  },
+  "source": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "stable-baselines3": "2.7.1",
+      "torch": "2.9.1",
+      "numpy": "2.1.3",
+      "gymnasium": "1.2.3",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "source_sha256": {
+      "env.py": "91d186eefeb7ab1a82f777827eb4cac51c592de68f26042355aeb372f9c55480",
+      "risknav\\__init__.py": "74613922b8d26592cd192e1cfeb8dc8b2272e2b4245b2a52e3001318df45bf30",
+      "risknav\\__main__.py": "eacb682102051792120a50480227516a41f80b0bf4520b965f8b16a65d2093bb",
+      "risknav\\environment.py": "0988310eb40d7b99922f67baccc135e648c5343312b51b40ce32b45a5fcc4bd2",
+      "risknav\\experiment.py": "6181859a3b6cda689a9da70e9702a153022532e9ba6c734fb8104a53150dd7f9",
+      "risknav\\export.py": "7d89b5a9e6609ca62b9a4317f7f8bc2dbcba5846ec5b3cc7234f4ad794c65167",
+      "risknav\\guidance.py": "4cee033d43ec24e184e39db4bf4001b2e4994512ee0045ffca21fdc576c7be21",
+      "risknav\\observation.py": "b4fa11fa4aa228efc5f322e58ce18521c8fbeaf548cee751a03a6d0a3233d2c2",
+      "risknav\\quality.py": "5913ef8f5c7a120b772525f042cb23268335b587dd63ef67ce3d2f74a60f8539",
+      "risknav\\report.py": "0f36c52c02f3792b3ba387fac634715d60e2471bd8e1a44c3d7561fcf433fc2c",
+      "risknav\\safety.py": "8f835bc8ae502f5d3fd9e64dd00301e3c9e672eff68dfff7c696f5e39e8dd23e"
+    }
+  },
+  "checkpoints": [
+    {
+      "mode": "baseline",
+      "training_seed": 0,
+      "actual_timesteps": 65536,
+      "policy_sha256": "4f22a9ea6863de1906f25f453fd597c44c827d0557a29dbd198611039a31dd61",
+      "normalization_sha256": "6e0eb9d21c688e724bb06aab264f23fa6d0962e43087fff8d2e79a572dc60311"
+    },
+    {
+      "mode": "baseline",
+      "training_seed": 1,
+      "actual_timesteps": 65536,
+      "policy_sha256": "54ef1c7ddcca1788fc5eb743a0956a3a8af65365efe3a72dd287d2c00f894fa6",
+      "normalization_sha256": "eb6f5242bf367358dd36ffffa7c749700b3f10df018a38b4c886647e0acaa1b3"
+    },
+    {
+      "mode": "baseline",
+      "training_seed": 2,
+      "actual_timesteps": 65536,
+      "policy_sha256": "cefb35d7f61df7d9c687b98c46968872df85c387dcfdb7f5f8fd19257971bd89",
+      "normalization_sha256": "034ac6cd7b02711236b4afeb6216cdec15c3ad21eb9daceaa4dbc04bc74273a4"
+    }
+  ],
+  "sensing": "Exact current geometry; A* methods additionally use the full static hard-obstacle map",
+  "selection": "Final fixed-budget policy, no evaluation-based checkpoint selection"
+}

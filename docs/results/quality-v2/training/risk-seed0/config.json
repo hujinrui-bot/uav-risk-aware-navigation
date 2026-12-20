@@ -1,0 +1,103 @@
+{
+  "training": {
+    "mode": "risk",
+    "seed": 0,
+    "timesteps": 65536,
+    "rollout_steps": 512,
+    "batch_size": 64,
+    "epochs": 4,
+    "threads": 1,
+    "checkpoint_freq": 2048
+  },
+  "algorithm": "stable_baselines3.PPO",
+  "observation_dim": 69,
+  "filter_during_training": false,
+  "environment": {
+    "CLIP_COEF": 0.2,
+    "COEFF_BACKWARD": -2.0,
+    "COEFF_COLLISION": -150.0,
+    "COEFF_CURVE": -0.08,
+    "COEFF_DIR": 0.05,
+    "COEFF_FORWARD": 0.5,
+    "COEFF_GOAL": 150.0,
+    "COEFF_HEIGHT": -0.05,
+    "COEFF_STEP": -0.05,
+    "COEFF_THREAT": -10.0,
+    "DT": 1.0,
+    "ENT_COEF": 0.01,
+    "GAE_LAMBDA": 0.95,
+    "GAMMA": 0.99,
+    "LR": 0.0003,
+    "MAP_SIZE": 20000.0,
+    "MAX_GRAD_NORM": 0.5,
+    "MAX_YAW_RATE": 0.7853981633974483,
+    "MINIBATCH_SIZE": 64,
+    "NUM_DYN_NFZ": 1,
+    "NUM_DYN_THREATS": 1,
+    "NUM_EPOCHS": 10,
+    "NUM_STATIC_NFZ": 4,
+    "NUM_STATIC_THREATS": 2,
+    "NUM_STEPS": 2048,
+    "PBRS_SCALE": 10.0,
+    "SAFE_RADIUS": 3000.0,
+    "TOTAL_TIMESTEPS": 1000000,
+    "UAV_SPEED": 100.0,
+    "VF_COEF": 0.5
+  },
+  "ppo": {
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "net_arch": {
+      "pi": [
+        64,
+        64
+      ],
+      "vf": [
+        64,
+        64
+      ]
+    }
+  },
+  "normalization": {
+    "norm_obs": true,
+    "norm_reward": false,
+    "clip_obs": 10.0
+  },
+  "provenance": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "stable-baselines3": "2.7.1",
+      "torch": "2.9.1",
+      "numpy": "2.1.3",
+      "gymnasium": "1.2.3",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "source_sha256": {
+      "env.py": "91d186eefeb7ab1a82f777827eb4cac51c592de68f26042355aeb372f9c55480",
+      "risknav\\__init__.py": "74613922b8d26592cd192e1cfeb8dc8b2272e2b4245b2a52e3001318df45bf30",
+      "risknav\\__main__.py": "eacb682102051792120a50480227516a41f80b0bf4520b965f8b16a65d2093bb",
+      "risknav\\environment.py": "0988310eb40d7b99922f67baccc135e648c5343312b51b40ce32b45a5fcc4bd2",
+      "risknav\\experiment.py": "6181859a3b6cda689a9da70e9702a153022532e9ba6c734fb8104a53150dd7f9",
+      "risknav\\export.py": "7d89b5a9e6609ca62b9a4317f7f8bc2dbcba5846ec5b3cc7234f4ad794c65167",
+      "risknav\\guidance.py": "4cee033d43ec24e184e39db4bf4001b2e4994512ee0045ffca21fdc576c7be21",
+      "risknav\\observation.py": "b4fa11fa4aa228efc5f322e58ce18521c8fbeaf548cee751a03a6d0a3233d2c2",
+      "risknav\\quality.py": "5913ef8f5c7a120b772525f042cb23268335b587dd63ef67ce3d2f74a60f8539",
+      "risknav\\report.py": "0f36c52c02f3792b3ba387fac634715d60e2471bd8e1a44c3d7561fcf433fc2c",
+      "risknav\\safety.py": "8f835bc8ae502f5d3fd9e64dd00301e3c9e672eff68dfff7c696f5e39e8dd23e"
+    }
+  },
+  "status": "complete",
+  "actual_timesteps": 65536,
+  "train_seconds": 139.41588039998896,
+  "policy_parameters": 17411,
+  "episode_records": 345,
+  "checkpoint_sha256": "bf4e4cec0147bd530070c11cb9c60de0f3a9f77699ca09abbe74eb7647005400",
+  "normalization_sha256": "1cb66b0e66a1bcbf647350a6766760cd30a7df6547e8e9acd1adfb5023759494"
+}

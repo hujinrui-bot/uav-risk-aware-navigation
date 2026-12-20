@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>航迹规划实验台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/flight.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div><h1>无人机航迹规划</h1></div>
+    <span id="connection-status" role="status">正在连接本机服务</span>
+  </header>
+  <nav class="tabs" aria-label="工作区">
+    <button id="tab-planning" class="tab active" type="button" aria-selected="true">场景仿真</button>
+    <button id="tab-history" class="tab" type="button" aria-selected="false">会话记录</button>
+    <button id="tab-study" class="tab" type="button" aria-selected="false">研究结果</button>
+  </nav>
+  <main>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="planning-view" aria-label="场景仿真">
+      <form id="scenario-form">
+        <h2>场景参数</h2>
+        <div class="control-row">
+          <label class="seed-field">场景种子<input id="seed" name="seed" type="number" value="40005" min="0" max="9007199254740991" step="1" required></label>
+          <span class="series-mark series-a">A</span>
+          <label class="controller-field">控制器<select id="controller-a" aria-label="控制器 A"></select></label>
+          <label>观测模式<select id="mode-a"><option value="baseline">基础状态</option><option value="risk">风险状态</option></select></label>
+          <label>训练种子<select id="training-seed-a"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
+          <button id="simulate" class="primary command" type="submit"><span aria-hidden="true">&#9654;</span> 运行仿真</button>
+        </div>
+        <div class="control-row compare-row">
+          <span class="compare-label">同场景对照</span><span class="series-mark series-b">B</span>
+          <label class="controller-field">控制器<select id="controller-b" aria-label="控制器 B"></select></label>
+          <label>观测模式<select id="mode-b"><option value="baseline">基础状态</option><option value="risk">风险状态</option></select></label>
+          <label>训练种子<select id="training-seed-b"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
+          <button id="compare" class="command" type="button"><span aria-hidden="true">&#8644;</span> 运行对比</button>
+        </div>
+        <details id="custom-map-panel">
+          <summary>自定义地图</summary>
+          <div class="editor-heading"><label class="check-label"><input id="custom-map-enabled" type="checkbox">使用自定义地图</label><span>20,000 × 20,000 米 · 静态圆与移动禁飞区</span></div>
+          <label for="custom-map" class="sr-only">自定义地图 JSON</label>
+          <textarea id="custom-map" rows="8" spellcheck="false">{
+  "start": [2000, 10000],
+  "goal": [18000, 10000],
+  "static_circles": [],
+  "moving_circles": [[10000, 6000, 10000, 14000, 450, 50]]
+}</textarea>
+        </details>
+      </form>
+      <div id="flight-view">
+      <div class="scene-heading"><div><h2 id="scene-title">新场景</h2><span id="scene-meta">场景尚未运行</span></div><a id="export-json" class="export-link" hidden download>↓ 导出 JSON</a></div>
+      <div class="map-area">
+        <canvas id="map-canvas" role="img" aria-label="无人机位置、航迹和障碍物地图"></canvas>
+        <div id="canvas-empty">等待场景仿真</div>
+        <div class="map-legend" aria-label="地图图例"><span><i class="key hard"></i>禁飞区</span><span><i class="key soft"></i>威胁区</span><span><i class="key dynamic"></i>动态边界</span><span><i class="key path-a"></i>航迹 A</span><span><i class="key path-b"></i>航迹 B</span></div>
+      </div>
+      <div class="playback" aria-label="回放控制">
+        <button id="step-back" class="icon-button" type="button" title="上一帧" aria-label="上一帧" disabled>❮</button>
+        <button id="play-pause" class="icon-button play-button" type="button" title="播放" aria-label="播放" disabled>▶</button>
+        <button id="step-forward" class="icon-button" type="button" title="下一帧" aria-label="下一帧" disabled>❯</button>
+        <label for="scrubber" class="sr-only">回放进度</label><input id="scrubber" type="range" min="0" max="0" value="0" step="1" disabled>
+        <output id="frame-time">0 / 0 s</output>
+        <label class="speed-label">倍速<select id="playback-speed"><option value="1">1×</option><option value="4">4×</option><option value="10" selected>10×</option><option value="25">25×</option></select></label>
+      </div>
+      </div>
+      <aside id="telemetry">
+        <div class="telemetry-heading"><h2>飞行数据</h2><span id="activity">准备就绪</span></div>
+        <div id="frame-readout" class="frame-readout" aria-live="off"></div>
+        <div class="telemetry-heading"><h2>硬边界净空</h2><span>米</span></div>
+        <canvas id="clearance-plot" aria-label="各时刻距硬障碍及地图边界的最小净空"></canvas>
+        <div class="events"><button id="jump-intervention" disabled type="button">首次干预</button><button id="jump-close" type="button" disabled>最小净空</button></div>
+        <label id="cases-field" hidden>对照案例<select id="case-switch"></select></label>
+      </aside>
+      <div class="results-band"><h2>本次结果</h2><div class="table-scroll"><table><thead><tr><th>控制器</th><th>结果</th><th>步数</th><th>航程 / m</th><th>最小扫掠净间距 / m</th><th>干预率</th><th>威胁暴露率</th><th>累计奖励</th></tr></thead><tbody id="metrics-body"><tr><td colspan="8" class="empty-cell">尚无仿真结果</td></tr></tbody></table></div></div>
+    </section>
+    <section id="history-view" aria-label="会话记录" hidden>
+      <div class="section-heading"><h2>会话记录</h2><button id="refresh-history" class="icon-button" type="button" title="刷新记录" aria-label="刷新记录">↻</button></div>
+      <div class="table-scroll"><table><thead><tr><th>时间</th><th>场景种子</th><th>地图</th><th>控制器与结果</th><th>操作</th></tr></thead><tbody id="history-body"></tbody></table></div>
+      <p id="history-empty" class="empty-state" hidden>暂无已保存的会话</p>
+    </section>
+    <section id="study-view" aria-label="研究结果" hidden>
+      <div class="section-heading"><div><h2>研究结果</h2><p id="study-meta"></p></div><button id="refresh-study" class="icon-button" type="button" title="刷新研究结果" aria-label="刷新研究结果">↻</button></div>
+      <div id="study-empty" class="empty-state" hidden>研究结果尚未发布，实时仿真已就绪</div>
+      <div id="paired-estimates"></div>
+      <div id="study-content" hidden><div class="table-scroll"><table><thead><tr><th>控制器</th><th>观测模式</th><th>样本数</th><th>到达</th><th>碰撞</th><th>超时</th><th>越界</th><th>平均干预率</th></tr></thead><tbody id="study-body"></tbody></table></div><div class="study-replay-row"><label>研究轨迹<select id="study-replay"></select></label><button id="load-study-replay" type="button" class="command">查看轨迹</button></div></div>
+    </section>
+  </main>
+  <footer><span>独立航迹规划研究</span><span id="model-status">模型状态待核查</span></footer>
+</body>
+</html>

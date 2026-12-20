@@ -1,0 +1,211 @@
+{
+  "files": [
+    {
+      "path": "docs/results/quality-v2/confirmatory-baseline/episodes.csv",
+      "sha256": "9c3f2c3fb5102708c8573df6674fd3f3e3549eda8b7bee94c3228f7013d5d95d",
+      "bytes": 90198
+    },
+    {
+      "path": "docs/results/quality-v2/confirmatory-baseline/episodes.json",
+      "sha256": "cafa3c137b5fdd71a10a471a66e8bda180321e43597c53eb7076e7fc38ca059f",
+      "bytes": 345966
+    },
+    {
+      "path": "docs/results/quality-v2/confirmatory-baseline/protocol.json",
+      "sha256": "4d224081a825685c7013a69702257b5173e29efe9aff7978029685dfa6406e6d",
+      "bytes": 3417
+    },
+    {
+      "path": "docs/results/quality-v2/confirmatory-baseline/summary.json",
+      "sha256": "7ae0ea09e38f5a65844b7b339b1b577a29f474f3f31d0b8a08c391c72b4f6715",
+      "bytes": 5110
+    },
+    {
+      "path": "docs/results/quality-v2/confirmatory-risk/episodes.csv",
+      "sha256": "526e4ba24b762dd7e81bc4cdfa88f692aad0ecdd4cc34d0779fd17c5d0d19162",
+      "bytes": 64724
+    },
+    {
+      "path": "docs/results/quality-v2/confirmatory-risk/episodes.json",
+      "sha256": "9894ae8479aa01e2edb867b45caa29347b02174556e9bb2ef5bdb8e0dcc5ab81",
+      "bytes": 256736
+    },
+    {
+      "path": "docs/results/quality-v2/confirmatory-risk/protocol.json",
+      "sha256": "76bf3a4060f3f486628c4ad797dc04ebfe5494f68e4d6f1ae88c96f79f1e5db1",
+      "bytes": 3356
+    },
+    {
+      "path": "docs/results/quality-v2/confirmatory-risk/summary.json",
+      "sha256": "0323a6c9c5f8c5a5dce98f3e7f73f672049014d05d67ff951c75b703e3d2c7ee",
+      "bytes": 2738
+    },
+    {
+      "path": "docs/results/quality-v2/episodes.json",
+      "sha256": "c036cac690e4c16f76e67acd9a1985160222ac5b1becabd209e0d85f0a858de6",
+      "bytes": 581695
+    },
+    {
+      "path": "docs/results/quality-v2/summary.json",
+      "sha256": "abb65ff58fb5a8c1c714c1f09b31ed7cf69d5ccf5c0c6cb8313367b9bda9b4da",
+      "bytes": 7483
+    },
+    {
+      "path": "docs/results/quality-v2/training/baseline-seed0/config.json",
+      "sha256": "f1bc384120b6a3166bc1e02225b8abbea56c44c8528ba94290827b876c9ac3b7",
+      "bytes": 3171
+    },
+    {
+      "path": "docs/results/quality-v2/training/baseline-seed0/training_episodes.jsonl",
+      "sha256": "e93649c1908ae73e2d4960c2d5e652cac9f152ef2176a40dac3f00796a6f3744",
+      "bytes": 159852
+    },
+    {
+      "path": "docs/results/quality-v2/training/baseline-seed1/config.json",
+      "sha256": "8d5c5ba09bb3a0d11930b38c3c5d3d239ffdcab0c980bc196b4180906b02ee78",
+      "bytes": 3172
+    },
+    {
+      "path": "docs/results/quality-v2/training/baseline-seed1/training_episodes.jsonl",
+      "sha256": "132e3f38c60ff5d9348ba954dcaf07ff98343df6a6c98fc0ae1b5565a1588231",
+      "bytes": 164702
+    },
+    {
+      "path": "docs/results/quality-v2/training/baseline-seed2/config.json",
+      "sha256": "cd6d653ae82c76624825c104ca73b8d35d8de8acf8f045d6f861accae149dfa9",
+      "bytes": 3270
+    },
+    {
+      "path": "docs/results/quality-v2/training/baseline-seed2/training_episodes.jsonl",
+      "sha256": "a139fa0aa205c2253883e987c355c69182c5e2fdbc856da4308dee50bb46169e",
+      "bytes": 166686
+    },
+    {
+      "path": "docs/results/quality-v2/training/risk-seed0/config.json",
+      "sha256": "16021f6022f7b83fd604b5c155cd0bb8004e1ed28d4618dc30a11812fffd9814",
+      "bytes": 3266
+    },
+    {
+      "path": "docs/results/quality-v2/training/risk-seed0/training_episodes.jsonl",
+      "sha256": "909599d64f580327698d300f41b629f590a863f78c0a86e2bc3d4295d0dc8d81",
+      "bytes": 167980
+    },
+    {
+      "path": "docs/results/quality-v2/training/risk-seed1/config.json",
+      "sha256": "346a616f9468fc8e5e5f01e8a3c307091e299b7731b91b966efd7815ca6dbe21",
+      "bytes": 3266
+    },
+    {
+      "path": "docs/results/quality-v2/training/risk-seed1/training_episodes.jsonl",
+      "sha256": "d41871f0f0c8b21358658dbc21abbdf5435dda30afb22f84997c33149f754a29",
+      "bytes": 156107
+    },
+    {
+      "path": "docs/results/quality-v2/training/risk-seed2/config.json",
+      "sha256": "0a544aafe33d599b15fb6d4890742a71dd23e2ed4812bfc7d8e5654c2ddd94d2",
+      "bytes": 3266
+    },
+    {
+      "path": "docs/results/quality-v2/training/risk-seed2/training_episodes.jsonl",
+      "sha256": "d0aa3a1c619bc4d555ab946fe4f6d562a9cc01d233dc96a56537ca72c0fcd659",
+      "bytes": 177406
+    },
+    {
+      "path": "docs/results/quality-v2/viewer.json",
+      "sha256": "767937cc22d3ca8d583239783df4bc154b38a825aa73b333988042c12c4a728a",
+      "bytes": 4021318
+    },
+    {
+      "path": "models/baseline-seed0/config.json",
+      "sha256": "f1bc384120b6a3166bc1e02225b8abbea56c44c8528ba94290827b876c9ac3b7",
+      "bytes": 3171
+    },
+    {
+      "path": "models/baseline-seed0/policy.zip",
+      "sha256": "4f22a9ea6863de1906f25f453fd597c44c827d0557a29dbd198611039a31dd61",
+      "bytes": 155975
+    },
+    {
+      "path": "models/baseline-seed0/vecnormalize.pkl",
+      "sha256": "6e0eb9d21c688e724bb06aab264f23fa6d0962e43087fff8d2e79a572dc60311",
+      "bytes": 2102
+    },
+    {
+      "path": "models/baseline-seed1/config.json",
+      "sha256": "8d5c5ba09bb3a0d11930b38c3c5d3d239ffdcab0c980bc196b4180906b02ee78",
+      "bytes": 3172
+    },
+    {
+      "path": "models/baseline-seed1/policy.zip",
+      "sha256": "54ef1c7ddcca1788fc5eb743a0956a3a8af65365efe3a72dd287d2c00f894fa6",
+      "bytes": 155983
+    },
+    {
+      "path": "models/baseline-seed1/vecnormalize.pkl",
+      "sha256": "eb6f5242bf367358dd36ffffa7c749700b3f10df018a38b4c886647e0acaa1b3",
+      "bytes": 2104
+    },
+    {
+      "path": "models/baseline-seed2/config.json",
+      "sha256": "cd6d653ae82c76624825c104ca73b8d35d8de8acf8f045d6f861accae149dfa9",
+      "bytes": 3270
+    },
+    {
+      "path": "models/baseline-seed2/policy.zip",
+      "sha256": "cefb35d7f61df7d9c687b98c46968872df85c387dcfdb7f5f8fd19257971bd89",
+      "bytes": 155987
+    },
+    {
+      "path": "models/baseline-seed2/vecnormalize.pkl",
+      "sha256": "034ac6cd7b02711236b4afeb6216cdec15c3ad21eb9daceaa4dbc04bc74273a4",
+      "bytes": 2102
+    },
+    {
+      "path": "models/risk-seed0/config.json",
+      "sha256": "16021f6022f7b83fd604b5c155cd0bb8004e1ed28d4618dc30a11812fffd9814",
+      "bytes": 3266
+    },
+    {
+      "path": "models/risk-seed0/policy.zip",
+      "sha256": "bf4e4cec0147bd530070c11cb9c60de0f3a9f77699ca09abbe74eb7647005400",
+      "bytes": 246118
+    },
+    {
+      "path": "models/risk-seed0/vecnormalize.pkl",
+      "sha256": "1cb66b0e66a1bcbf647350a6766760cd30a7df6547e8e9acd1adfb5023759494",
+      "bytes": 3827
+    },
+    {
+      "path": "models/risk-seed1/config.json",
+      "sha256": "346a616f9468fc8e5e5f01e8a3c307091e299b7731b91b966efd7815ca6dbe21",
+      "bytes": 3266
+    },
+    {
+      "path": "models/risk-seed1/policy.zip",
+      "sha256": "4967734add4dceb9748b6fd9dea04a8dafc1cffd6fd75beee68d9c60d894d5a3",
+      "bytes": 246130
+    },
+    {
+      "path": "models/risk-seed1/vecnormalize.pkl",
+      "sha256": "f84158f7c7a0401699b214591f01751ed937eb4018363bb794a971441e769686",
+      "bytes": 3829
+    },
+    {
+      "path": "models/risk-seed2/config.json",
+      "sha256": "0a544aafe33d599b15fb6d4890742a71dd23e2ed4812bfc7d8e5654c2ddd94d2",
+      "bytes": 3266
+    },
+    {
+      "path": "models/risk-seed2/policy.zip",
+      "sha256": "c920c83002c78a1be156a3b18bf5354de1e45454629b0328cb81c91c98f5322c",
+      "bytes": 246118
+    },
+    {
+      "path": "models/risk-seed2/vecnormalize.pkl",
+      "sha256": "ae70fea285ec926935099e9e7b456b86d4372841e9e744731b2d4e50f38b72ec",
+      "bytes": 3827
+    }
+  ],
+  "evaluation_episodes": 840,
+  "trained_timesteps": 393216
+}

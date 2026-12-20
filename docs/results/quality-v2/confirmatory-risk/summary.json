@@ -1,0 +1,118 @@
+{
+  "groups": [
+    {
+      "label": "原学习策略（风险状态）",
+      "controller": "ppo",
+      "mode": "risk",
+      "n": 120,
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "success": 24,
+      "collision": 76,
+      "timeout": 2,
+      "boundary": 18,
+      "mean_intervention_rate": 0.0,
+      "statistics": {
+        "success": {
+          "mean": 0.19999999999999998,
+          "std": 0.05
+        },
+        "obstacle_collision": {
+          "mean": 0.6333333333333334,
+          "std": 0.07637626158259729
+        },
+        "timeout": {
+          "mean": 0.016666666666666666,
+          "std": 0.02886751345948129
+        },
+        "boundary_collision": {
+          "mean": 0.15000000000000002,
+          "std": 0.05
+        },
+        "intervention_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "label": "原安全过滤（风险状态）",
+      "controller": "ppo_filter",
+      "mode": "risk",
+      "n": 120,
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "success": 86,
+      "collision": 0,
+      "timeout": 34,
+      "boundary": 0,
+      "mean_intervention_rate": 0.1332372584377485,
+      "statistics": {
+        "success": {
+          "mean": 0.7166666666666668,
+          "std": 0.038188130791298645
+        },
+        "obstacle_collision": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "timeout": {
+          "mean": 0.2833333333333334,
+          "std": 0.03818813079129867
+        },
+        "boundary_collision": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.1332372584377485,
+          "std": 0.004015809284713673
+        }
+      }
+    },
+    {
+      "label": "学习策略加路线引导（风险状态）",
+      "controller": "ppo_guided",
+      "mode": "risk",
+      "n": 120,
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "success": 111,
+      "collision": 9,
+      "timeout": 0,
+      "boundary": 0,
+      "mean_intervention_rate": 0.9842999347367757,
+      "statistics": {
+        "success": {
+          "mean": 0.9250000000000002,
+          "std": 1.3597399555105182e-16
+        },
+        "obstacle_collision": {
+          "mean": 0.075,
+          "std": 0.0
+        },
+        "timeout": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "boundary_collision": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.9842999347367757,
+          "std": 0.0024453004256575037
+        }
+      }
+    }
+  ]
+}

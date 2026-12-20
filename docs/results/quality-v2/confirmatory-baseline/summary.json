@@ -1,0 +1,226 @@
+{
+  "groups": [
+    {
+      "label": "目标直指",
+      "controller": "goal",
+      "mode": "baseline",
+      "n": 40,
+      "training_seeds": [
+        -1
+      ],
+      "success": 8,
+      "collision": 32,
+      "timeout": 0,
+      "boundary": 0,
+      "mean_intervention_rate": 0.0,
+      "statistics": {
+        "success": {
+          "mean": 0.2,
+          "std": null
+        },
+        "obstacle_collision": {
+          "mean": 0.8,
+          "std": null
+        },
+        "timeout": {
+          "mean": 0.0,
+          "std": null
+        },
+        "boundary_collision": {
+          "mean": 0.0,
+          "std": null
+        },
+        "intervention_rate": {
+          "mean": 0.0,
+          "std": null
+        }
+      }
+    },
+    {
+      "label": "原学习策略",
+      "controller": "ppo",
+      "mode": "baseline",
+      "n": 120,
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "success": 58,
+      "collision": 46,
+      "timeout": 1,
+      "boundary": 15,
+      "mean_intervention_rate": 0.0,
+      "statistics": {
+        "success": {
+          "mean": 0.4833333333333334,
+          "std": 0.09464847243000458
+        },
+        "obstacle_collision": {
+          "mean": 0.3833333333333333,
+          "std": 0.06291528696058958
+        },
+        "timeout": {
+          "mean": 0.008333333333333333,
+          "std": 0.014433756729740647
+        },
+        "boundary_collision": {
+          "mean": 0.12500000000000003,
+          "std": 0.13228756555322954
+        },
+        "intervention_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "label": "原安全过滤",
+      "controller": "ppo_filter",
+      "mode": "baseline",
+      "n": 120,
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "success": 111,
+      "collision": 1,
+      "timeout": 8,
+      "boundary": 0,
+      "mean_intervention_rate": 0.09638127001350733,
+      "statistics": {
+        "success": {
+          "mean": 0.9249999999999999,
+          "std": 0.10897247358851682
+        },
+        "obstacle_collision": {
+          "mean": 0.008333333333333333,
+          "std": 0.014433756729740645
+        },
+        "timeout": {
+          "mean": 0.06666666666666667,
+          "std": 0.11547005383792518
+        },
+        "boundary_collision": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.09638127001350733,
+          "std": 0.016977114032678313
+        }
+      }
+    },
+    {
+      "label": "学习策略加路线引导",
+      "controller": "ppo_guided",
+      "mode": "baseline",
+      "n": 120,
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "success": 111,
+      "collision": 9,
+      "timeout": 0,
+      "boundary": 0,
+      "mean_intervention_rate": 0.9889039040689296,
+      "statistics": {
+        "success": {
+          "mean": 0.9250000000000002,
+          "std": 1.3597399555105182e-16
+        },
+        "obstacle_collision": {
+          "mean": 0.075,
+          "std": 0.0
+        },
+        "timeout": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "boundary_collision": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.9889039040689296,
+          "std": 0.001000771271379612
+        }
+      }
+    },
+    {
+      "label": "全局路线跟踪",
+      "controller": "route",
+      "mode": "baseline",
+      "n": 40,
+      "training_seeds": [
+        -1
+      ],
+      "success": 17,
+      "collision": 23,
+      "timeout": 0,
+      "boundary": 0,
+      "mean_intervention_rate": 0.0,
+      "statistics": {
+        "success": {
+          "mean": 0.425,
+          "std": null
+        },
+        "obstacle_collision": {
+          "mean": 0.575,
+          "std": null
+        },
+        "timeout": {
+          "mean": 0.0,
+          "std": null
+        },
+        "boundary_collision": {
+          "mean": 0.0,
+          "std": null
+        },
+        "intervention_rate": {
+          "mean": 0.0,
+          "std": null
+        }
+      }
+    },
+    {
+      "label": "路线引导预测控制",
+      "controller": "route_mpc",
+      "mode": "baseline",
+      "n": 40,
+      "training_seeds": [
+        -1
+      ],
+      "success": 37,
+      "collision": 3,
+      "timeout": 0,
+      "boundary": 0,
+      "mean_intervention_rate": 0.5326624773144726,
+      "statistics": {
+        "success": {
+          "mean": 0.925,
+          "std": null
+        },
+        "obstacle_collision": {
+          "mean": 0.075,
+          "std": null
+        },
+        "timeout": {
+          "mean": 0.0,
+          "std": null
+        },
+        "boundary_collision": {
+          "mean": 0.0,
+          "std": null
+        },
+        "intervention_rate": {
+          "mean": 0.5326624773144726,
+          "std": null
+        }
+      }
+    }
+  ]
+}

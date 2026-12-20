@@ -1,0 +1,84 @@
+{
+  "reference_sha256": "c036cac690e4c16f76e67acd9a1985160222ac5b1becabd209e0d85f0a858de6",
+  "verification": {
+    "matched_episodes": 840,
+    "ignored": [
+      "controller_seconds"
+    ],
+    "absolute_tolerance": 1e-09,
+    "floating_differences": {
+      "reward": {
+        "count": 3,
+        "maximum": 2.842170943040401e-14
+      }
+    }
+  },
+  "estimates": [
+    {
+      "mode": "baseline",
+      "maps": 40,
+      "pairs": 120,
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "transitions": {
+        "collision -> collision": 1,
+        "collision -> goal_reached": 41,
+        "collision -> timeout": 4,
+        "goal_reached -> goal_reached": 57,
+        "goal_reached -> timeout": 1,
+        "out_of_bounds -> goal_reached": 13,
+        "out_of_bounds -> timeout": 2,
+        "timeout -> timeout": 1
+      },
+      "rescued": 54,
+      "regressed": 1,
+      "unchanged": 65,
+      "difference": 0.44166666666666665,
+      "per_model_difference": [
+        0.475,
+        0.425,
+        0.425
+      ],
+      "ci95": [
+        0.3333333333333333,
+        0.5583333333333332
+      ],
+      "method": "paired map bootstrap, 10000 draws, seed 20261220, conditional on the fixed trained policies"
+    },
+    {
+      "mode": "risk",
+      "maps": 40,
+      "pairs": 120,
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "transitions": {
+        "collision -> goal_reached": 56,
+        "collision -> timeout": 20,
+        "goal_reached -> goal_reached": 24,
+        "out_of_bounds -> goal_reached": 6,
+        "out_of_bounds -> timeout": 12,
+        "timeout -> timeout": 2
+      },
+      "rescued": 62,
+      "regressed": 0,
+      "unchanged": 58,
+      "difference": 0.5166666666666667,
+      "per_model_difference": [
+        0.55,
+        0.575,
+        0.425
+      ],
+      "ci95": [
+        0.425,
+        0.6083333333333333
+      ],
+      "method": "paired map bootstrap, 10000 draws, seed 20261220, conditional on the fixed trained policies"
+    }
+  ]
+}
