@@ -1,0 +1,74 @@
+[
+  {
+    "schema": "risknav.trajectory.v1",
+    "read_only": true,
+    "frame": "euroc_reference",
+    "max_gap_s": 0.25,
+    "min_speed_mps": 0.2,
+    "virtual_disk": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "metrics": {
+      "poses": 16702,
+      "duration_s": 83.504999936,
+      "gap_count": 0,
+      "path_xy_m": 72.81818722500984,
+      "moving_pairs": 15127,
+      "median_axis_course_deg": 53.50663946703331,
+      "min_clearance_m": -0.2940991826532619,
+      "projection": {
+        "horizon_s": 0.5,
+        "pairs": 15127,
+        "axis_median_error_m": 0.3852491004675797,
+        "axis_p95_error_m": 1.158420354587586,
+        "course_median_error_m": 0.11466865484508817,
+        "course_p95_error_m": 0.29900611401343846
+      }
+    },
+    "source": {
+      "origin": "EuRoC",
+      "sequence": "V1_02_medium",
+      "sha256": "fed415eee44313584b9c4f61010dac146d5e4a4a35301db25b1ecd7d4d91b5f0",
+      "repository": "HKUST-Aerial-Robotics/VINS-Mono",
+      "revision": "90dabb5ec79946ae42fd2e1e91d4e69aabe1e25d"
+    }
+  },
+  {
+    "schema": "risknav.trajectory.v1",
+    "read_only": true,
+    "frame": "euroc_reference",
+    "max_gap_s": 0.25,
+    "min_speed_mps": 0.2,
+    "virtual_disk": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "metrics": {
+      "poses": 36382,
+      "duration_s": 181.904999936,
+      "gap_count": 0,
+      "path_xy_m": 71.509112956004,
+      "moving_pairs": 25131,
+      "median_axis_course_deg": 91.64278163094144,
+      "min_clearance_m": 2.39755149318785,
+      "projection": {
+        "horizon_s": 0.5,
+        "pairs": 25095,
+        "axis_median_error_m": 0.2743319438260778,
+        "axis_p95_error_m": 0.6651949096938446,
+        "course_median_error_m": 0.03674395031759745,
+        "course_p95_error_m": 0.1670657597214214
+      }
+    },
+    "source": {
+      "origin": "EuRoC",
+      "sequence": "MH_01_easy",
+      "sha256": "aae2d7c5684724c8afe364d2fd8499a6ed77a9169adf03736531f67d8e7b2117",
+      "repository": "HKUST-Aerial-Robotics/VINS-Mono",
+      "revision": "90dabb5ec79946ae42fd2e1e91d4e69aabe1e25d"
+    }
+  }
+]

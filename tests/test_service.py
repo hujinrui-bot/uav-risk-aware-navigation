@@ -167,6 +167,10 @@ class PlanningHTTPTests(unittest.TestCase):
 
     def test_http_validation_static_allowlist_and_body_limits(self):
         self.assertEqual(self.request("GET", "/")[0], 200)
+        for path in ("/telemetry.html", "/telemetry.css", "/telemetry.js",
+                     "/results/telemetry/windows.js", "/icons/play.svg"):
+            self.assertEqual(self.request("GET", path)[0], 200)
+        self.assertEqual(self.request("GET", "/runs/v102-ros1.json")[0], 404)
         self.assertEqual(self.request("GET", "/../../env.py")[0], 404)
         self.assertEqual(self.request("GET", "/api/export/../../env.py")[0], 404)
         for body in (b'{"seed":NaN}', b"[]", b"{", b'{"seed":1,"seed":2}'):

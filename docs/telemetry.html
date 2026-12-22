@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>飞行记录核验 · RiskNav</title>
+  <link rel="stylesheet" href="telemetry.css">
+  <script defer src="results/telemetry/windows.js"></script>
+  <script defer src="telemetry.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="icons/arrow-left.svg" alt="">场景仿真</a>
+  <h1>飞行记录核验</h1>
+  <a class="method" href="https://github.com/hujinrui-bot/uav-risk-aware-navigation/blob/main/docs/ROS.md">数据与方法</a>
+</header>
+<main>
+  <div class="toolbar">
+    <span class="origin" id="origin"></span>
+    <select id="record" aria-label="飞行记录"></select>
+    <div class="spacer"></div>
+    <button id="open" title="在浏览器本地读取轨迹 JSON"><img src="icons/folder-open.svg" alt="">打开记录</button>
+    <input hidden type="file" id="file" accept=".json,application/json">
+    <button id="save" title="下载本次统计 JSON" aria-label="下载本次统计"><img src="icons/download.svg" alt=""></button>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <div class="workspace">
+    <section class="plot">
+      <div class="subtitle"><h2>水平航迹</h2><span id="source"></span></div>
+      <div class="plane">
+        <canvas id="map" aria-label="局部坐标系中的水平航迹"></canvas>
+        <div class="legend">
+          <span class="teal">位移方向</span><span class="amber">传感器 +X 轴</span><span class="red" id="virtual">虚拟测试区</span>
+        </div>
+      </div>
+      <div class="player">
+        <button id="back" aria-label="上一帧" title="上一帧"><img src="icons/step-back.svg" alt=""></button>
+        <button id="play" aria-label="播放" title="播放"><img src="icons/play.svg" alt=""></button>
+        <button id="next" aria-label="下一帧" title="下一帧"><img src="icons/step-forward.svg" alt=""></button>
+        <input id="scrub" type="range" min="0" step="1" value="0" aria-label="时间轴">
+        <output id="clock"></output>
+        <select id="rate" aria-label="播放倍速"><option value="0.5">0.5×</option><option value="1">1×</option><option selected value="2">2×</option><option value="5">5×</option></select>
+      </div>
+    </section>
+    <aside>
+      <div class="subtitle"><h2>位姿与速度</h2><span id="frame"></span></div>
+      <dl id="live"></dl>
+      <div class="subtitle"><h2 id="curve-title">虚拟区净空</h2><button id="jump" title="跳到最小净空" aria-label="跳到最小净空"><img src="icons/locate-fixed.svg" alt=""></button></div>
+      <canvas id="curve" aria-label="分段变化曲线"></canvas>
+      <div class="subtitle"><h2>全程统计</h2><span id="window"></span></div>
+      <dl id="stats"></dl>
+    </aside>
+  </div>
+  <section class="analysis">
+    <div class="subtitle"><h2>半秒位置预测误差</h2><span id="pairs"></span></div>
+    <table>
+      <thead><tr><th>方向假设</th><th>中位数</th><th>第 95 百分位</th></tr></thead>
+      <tbody id="errors"></tbody>
+    </table>
+  </section>
+  <footer>
+    <span id="scope"></span>
+    <a href="https://ethz-asl.github.io/datasets/euroc-mav/">EuRoC · 苏黎世联邦理工</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -131,6 +131,9 @@ body { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-are
 #connection-status { display:flex; gap:7px; align-items:center; font-size:11px; color:#576d6e; }
 #connection-status::before { content:""; height:7px; width:7px; border-radius:50%; background:#159671 }
 .tabs { grid-area:tabs; justify-content:end; gap:32px; }
+.tabs a {align-self:center; color:#087f73; font-size:14px; text-decoration:none}
+.tabs {flex-wrap:wrap}
+.tabs a:hover {text-decoration:underline}
 .tab { font-size:14px; padding:13px 0 10px; }
 main {grid-area:content; padding:18px 28px 0; min-width:0; min-height:calc(100vh - 135px) }
 footer { grid-area:footer }
@@ -232,7 +235,8 @@ main {max-width:1320px;width:100%;margin:0 auto}
 @media(max-width:540px){
  #cases-field{order:-1;margin:4px 0 12px}
  #telemetry{display:flex;flex-direction:column}
- .tabs{gap:17px}
+ .tabs{gap:5px 12px;padding-inline:10px;justify-content:space-between}
+ .tabs :is(a,button){font-size:12px}
 }
 </style>
   
@@ -246,6 +250,7 @@ main {max-width:1320px;width:100%;margin:0 auto}
     <button id="tab-planning" class="tab active" type="button" aria-selected="true">场景仿真</button>
     <button id="tab-history" class="tab" type="button" aria-selected="false">会话记录</button>
     <button id="tab-study" class="tab" type="button" aria-selected="false">研究结果</button>
+    <a href="telemetry.html">飞行记录</a>
   <a href="https://github.com/hujinrui-bot/uav-risk-aware-navigation">源代码与复算</a></nav>
   <main>
     <div id="notice" role="status" aria-live="polite" hidden></div>

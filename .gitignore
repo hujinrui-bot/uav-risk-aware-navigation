@@ -4,5 +4,11 @@ __pycache__/
 .pytest_cache/
 private-inputs/
 runs/
+*.bag
+*.bag.active
+*.mcap
+*.db3
+*.ulg
+*.tlog
 Evaluation_Results/
 MLPmini_Results/

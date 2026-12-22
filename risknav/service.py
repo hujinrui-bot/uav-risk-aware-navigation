@@ -30,6 +30,13 @@ MODES = ("baseline", "risk")
 STATIC = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"),
           "/app.js": ("app.js", "text/javascript"), "/style.css": ("style.css", "text/css"),
           "/flight.css": ("flight.css", "text/css")}
+TELEMETRY_FILES = {
+    "/telemetry.html": "text/html", "/telemetry.css": "text/css",
+    "/telemetry.js": "text/javascript", "/results/telemetry/windows.js": "text/javascript",
+    **{f"/icons/{icon}.svg": "image/svg+xml" for icon in (
+        "arrow-left", "download", "folder-open", "locate-fixed", "pause", "play",
+        "step-back", "step-forward")},
+}
 
 
 class APIError(ValueError):
@@ -381,6 +388,8 @@ def create_server(app, port=8792, host="127.0.0.1"):
                 elif path in STATIC:
                     name, content_type = STATIC[path]
                     self._reply(200, (ROOT / "web" / name).read_bytes(), content_type)
+                elif path in TELEMETRY_FILES:
+                    self._reply(200, (ROOT / "docs" / path[1:]).read_bytes(), TELEMETRY_FILES[path])
                 elif path == "/api/availability":
                     self._reply(200, app.availability())
                 elif path == "/api/history":

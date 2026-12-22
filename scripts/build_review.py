@@ -44,7 +44,8 @@ main {max-width:1320px;width:100%;margin:0 auto}
 @media(max-width:540px){
  #cases-field{order:-1;margin:4px 0 12px}
  #telemetry{display:flex;flex-direction:column}
- .tabs{gap:17px}
+ .tabs{gap:5px 12px;padding-inline:10px;justify-content:space-between}
+ .tabs :is(a,button){font-size:12px}
 }
 """
     template = read("web/index.html")

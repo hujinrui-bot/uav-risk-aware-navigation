@@ -5,6 +5,9 @@ body { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-are
 #connection-status { display:flex; gap:7px; align-items:center; font-size:11px; color:#576d6e; }
 #connection-status::before { content:""; height:7px; width:7px; border-radius:50%; background:#159671 }
 .tabs { grid-area:tabs; justify-content:end; gap:32px; }
+.tabs a {align-self:center; color:#087f73; font-size:14px; text-decoration:none}
+.tabs {flex-wrap:wrap}
+.tabs a:hover {text-decoration:underline}
 .tab { font-size:14px; padding:13px 0 10px; }
 main {grid-area:content; padding:18px 28px 0; min-width:0; min-height:calc(100vh - 135px) }
 footer { grid-area:footer }
