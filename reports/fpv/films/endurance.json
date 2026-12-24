@@ -1,0 +1,65 @@
+{
+  "job": "endurance",
+  "requestedFrames": 36000,
+  "completed": true,
+  "frames": 36000,
+  "trees": 307,
+  "buildings": 0,
+  "movers": 3,
+  "schema": "risknav-live-4",
+  "scene": "tower",
+  "profile": "field",
+  "sceneSeed": 60301,
+  "taskSeed": 2026,
+  "mode": "guard",
+  "model": {
+    "version": "fpv-4",
+    "seed": 117,
+    "steps": 786432,
+    "noHistory": false
+  },
+  "controlHz": 10,
+  "physicsHz": 60,
+  "status": "flying",
+  "elapsed": 600,
+  "cap": 11,
+  "metres": 4675.663511919741,
+  "meanSpeed": 7.792772519866235,
+  "peak": 11.054690209213835,
+  "minFree": 0.5364725014083338,
+  "collisions": 0,
+  "interventions": 2531,
+  "decisions": 6000,
+  "arrivals": 37,
+  "failed": 0,
+  "changed": 4,
+  "invalid": 0,
+  "quality": 2,
+  "config": {
+    "codec": "avc1.64002a",
+    "width": 1920,
+    "height": 1080,
+    "avc": {
+      "format": "annexb"
+    },
+    "framerate": 60,
+    "bitrate": 18000000,
+    "hardwareAcceleration": "prefer-hardware",
+    "latencyMode": "realtime"
+  },
+  "wallSeconds": 328.117,
+  "bytes": 1350492960,
+  "decode": {
+    "frames": 36000,
+    "seconds": 600,
+    "info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt709/bt709/iec61966-2-1, progressive), 1920x1080, 18004 kb/s, 60 fps, 60 tbr, 1200k tbn (default)",
+    "fullDecode": true
+  },
+  "parity": {
+    "decisions": 6000,
+    "maxAbsoluteError": 1.7763568394002505e-15
+  },
+  "bundle": "877091b99535a1dc65c16db9ad355bce3294ae712e03a58bd60f524596e586dc",
+  "videoSha256": "1b8891a7daaf54ebfbc655e6d4707d7658a9d124867173ba1629403d06557dd9",
+  "traceSha256": "d06b4fbaa5ca29408c8d97addf6e26d0035898eace16d52003c7af6f561ab185"
+}

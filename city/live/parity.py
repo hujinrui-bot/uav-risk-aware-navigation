@@ -21,7 +21,8 @@ def verify(entry):
     for file, key in ((policy, "policySha256"), (actor, "actorSha256")):
         if key in entry and hashlib.sha256(file.read_bytes()).hexdigest() != entry[key]:
             raise ValueError("Checksum mismatch: " + file.name)
-    samples = json.loads(subprocess.check_output(["node", str(HERE / "parity.mjs"), str(actor)]))
+    modes = ["--guided"] if entry.get("guided") else []
+    samples = json.loads(subprocess.check_output(["node", str(HERE / "parity.mjs"), str(actor), *modes]))
     obs, recorded = [np.array(x, dtype=np.float32) for x in zip(*samples)]
     if len(samples) < 500 or obs.shape[1] != 72 or recorded.shape[1] != 3:
         raise ValueError("Incomplete observation sample")
@@ -41,10 +42,17 @@ def verify(entry):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--study", choices=["dense", "subgoal", "local"])
     args = parser.parse_args()
     torch.set_num_threads(2)
     if args.smoke:
         verify({"subdir": "ppo-117"})
+    elif args.study:
+        out = ROOT / "reports/fpv" / args.study
+        meta = json.loads((out / "models.json").read_bytes())
+        rows = [verify(dict(subdir=f"{args.study}/ppo-{item['seed']}", actorSha256=item["sha256"], guided=True))
+                for item in meta]
+        (out / "parity.json").write_text(json.dumps(rows, indent=2)+"\n", encoding="ascii")
     else:
         plan = json.loads((TARGET / "selection.json").read_bytes())
         rows = [verify(entry) for entry in plan["candidates"]]

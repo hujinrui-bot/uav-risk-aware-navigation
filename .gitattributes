@@ -4,6 +4,8 @@
 *.js text eol=lf
 *.mjs text eol=lf
 city/**/config.json text eol=lf
+city/live/*.json text eol=lf
+city/textures/*.json text eol=lf
 reports/fpv/** -text
 docs/city/*.json text eol=lf
 *.webp binary

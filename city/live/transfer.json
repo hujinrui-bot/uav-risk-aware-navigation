@@ -1,0 +1,19 @@
+{
+  "experiment": "dense-adaptation-1",
+  "base_commit": "ebe4a73",
+  "budget": 1048576,
+  "interval": 262144,
+  "learning_rate": 0.00018,
+  "entropy": 0.0008,
+  "seeds": [117,238,359],
+  "validation": [22001,22002,22003,22004],
+  "heldout": [51001,51002,51003,51004,51005,51006,51007,51008,51009,51010],
+  "profiles": [["tower","field"],["han","benchmark"],["plaza","field"]],
+  "speeds": [5,8,11],
+  "methods": ["geo","ppo","guard"],
+  "objectives": ["raw_arrival","raw_collision","guard_intervention"],
+  "dense_probability": 0.53,
+  "change_probability": 0.46,
+  "map_first": 7001,
+  "variants": 96
+}

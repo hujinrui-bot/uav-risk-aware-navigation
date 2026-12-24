@@ -1,0 +1,23 @@
+[
+  {
+    "subdir": "dense/ppo-117",
+    "steps": 1310720,
+    "observations": 1284,
+    "max_error": 2.384185791015625e-07,
+    "mean_error": 2.7569539540195365e-08
+  },
+  {
+    "subdir": "dense/ppo-238",
+    "steps": 2621440,
+    "observations": 1212,
+    "max_error": 2.384185791015625e-07,
+    "mean_error": 3.47841009329386e-08
+  },
+  {
+    "subdir": "dense/ppo-359",
+    "steps": 2359296,
+    "observations": 1284,
+    "max_error": 2.980232238769531e-07,
+    "mean_error": 3.166837458934424e-08
+  }
+]

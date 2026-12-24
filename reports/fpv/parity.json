@@ -1,0 +1,86 @@
+[
+  {
+    "subdir": "ppo-117",
+    "steps": 786432,
+    "observations": 972,
+    "max_error": 2.384185791015625e-07,
+    "mean_error": 2.4468821635537097e-08
+  },
+  {
+    "subdir": "encounter/ppo-117",
+    "steps": 1310720,
+    "observations": 1284,
+    "max_error": 2.384185791015625e-07,
+    "mean_error": 2.6891108007021103e-08
+  },
+  {
+    "subdir": "ppo-238",
+    "steps": 917504,
+    "observations": 903,
+    "max_error": 1.7881393432617188e-07,
+    "mean_error": 2.5397566716378606e-08
+  },
+  {
+    "subdir": "encounter/ppo-238",
+    "steps": 1572864,
+    "observations": 1132,
+    "max_error": 2.384185791015625e-07,
+    "mean_error": 2.8593854395353446e-08
+  },
+  {
+    "subdir": "ppo-359",
+    "steps": 524288,
+    "observations": 1284,
+    "max_error": 1.7881393432617188e-07,
+    "mean_error": 2.2415219902427452e-08
+  },
+  {
+    "subdir": "encounter/ppo-359",
+    "steps": 1310720,
+    "observations": 1271,
+    "max_error": 2.980232238769531e-07,
+    "mean_error": 2.8342810765025206e-08
+  },
+  {
+    "subdir": "blind-117",
+    "steps": 917504,
+    "observations": 1131,
+    "max_error": 1.7881393432617188e-07,
+    "mean_error": 2.0318212889947063e-08
+  },
+  {
+    "subdir": "encounter/blind-117",
+    "steps": 1572864,
+    "observations": 1131,
+    "max_error": 2.384185791015625e-07,
+    "mean_error": 2.5551225135700406e-08
+  },
+  {
+    "subdir": "blind-238",
+    "steps": 1048576,
+    "observations": 1050,
+    "max_error": 2.980232238769531e-07,
+    "mean_error": 2.4180730306966325e-08
+  },
+  {
+    "subdir": "encounter/blind-238",
+    "steps": 1310720,
+    "observations": 1063,
+    "max_error": 1.7881393432617188e-07,
+    "mean_error": 2.6548319098651518e-08
+  },
+  {
+    "subdir": "blind-359",
+    "steps": 655360,
+    "observations": 1063,
+    "max_error": 1.7881393432617188e-07,
+    "mean_error": 2.0314409709953907e-08
+  },
+  {
+    "subdir": "encounter/blind-359",
+    "steps": 2097152,
+    "observations": 1284,
+    "max_error": 2.980232238769531e-07,
+    "mean_error": 3.271221871159469e-08
+  }
+]

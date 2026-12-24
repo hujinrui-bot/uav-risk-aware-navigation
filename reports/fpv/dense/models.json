@@ -1,0 +1,53 @@
+[
+  {
+    "seed": 117,
+    "steps": 1310720,
+    "sha256": "cd3c9160a5e5a3e7ca3cc96791ccf0c58f3daa723413acc75f8a38e39c3a21e4",
+    "base": 786432,
+    "validation": {
+      "arrived": 152,
+      "collision": 19,
+      "timeout": 9,
+      "unreachable": 0,
+      "score": 0.8022222222222223,
+      "episodes": 180,
+      "additional_steps": 524288,
+      "seconds": 184.923,
+      "source_sha256": "c86a3942417ab7d0ab7e25218e6123f5e9c4e7ee35bed36250c5bed7c9459d4f"
+    }
+  },
+  {
+    "seed": 238,
+    "steps": 2621440,
+    "sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "base": 1572864,
+    "validation": {
+      "arrived": 156,
+      "collision": 22,
+      "timeout": 2,
+      "unreachable": 0,
+      "score": 0.8177777777777777,
+      "episodes": 180,
+      "additional_steps": 1048576,
+      "seconds": 355.893,
+      "source_sha256": "890c6c743b7b81f0bd67430d48dd508b7f4aa4496040a5b7f5c35229ee59cb07"
+    }
+  },
+  {
+    "seed": 359,
+    "steps": 2359296,
+    "sha256": "b0c9fd7a4c448f8d75c4c1daeaf8dfb3e8f31ef2b9ae8c170417745f95a1189d",
+    "base": 1310720,
+    "validation": {
+      "arrived": 132,
+      "collision": 38,
+      "timeout": 10,
+      "unreachable": 0,
+      "score": 0.6488888888888888,
+      "episodes": 180,
+      "additional_steps": 1048576,
+      "seconds": 324.543,
+      "source_sha256": "868855f8e96ba649a52e007ba68dd009898c4e0eebf623a0e31cdcd02a4333e4"
+    }
+  }
+]

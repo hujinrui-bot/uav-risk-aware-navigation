@@ -1,0 +1,58 @@
+{
+  "profiles": [
+    [
+      "tower",
+      "field"
+    ],
+    [
+      "han",
+      "benchmark"
+    ],
+    [
+      "plaza",
+      "field"
+    ]
+  ],
+  "maps": [
+    61001,
+    61002,
+    61003,
+    61004,
+    61005,
+    61006,
+    61007,
+    61008
+  ],
+  "scenarios": [
+    "direct",
+    "reverse",
+    "cross",
+    "tight",
+    "encounter"
+  ],
+  "caps": [
+    5,
+    8,
+    11
+  ],
+  "seeds": [
+    117,
+    238,
+    359
+  ],
+  "variants": [
+    "original",
+    "response",
+    "reserve"
+  ],
+  "episodes": 6480,
+  "table": "67a48aeaf638636947aadb457452ace26c681929d5681c8a5cdd2ca6a3c6100f",
+  "sources": {
+    "navigator.mjs": "98e6f9ad6dbce2e2afe7a33e324bb9ceb2e52e8ec2e958b1849a447b455ffa72",
+    "tasks.mjs": "3c0cc3e37a431136294eb8bd28e982c892c973eaf9b2cdb1622f001cf06cb558",
+    "scene.mjs": "e8ea99e48873a424f1b20879d4582ebe2abcc5ce6eb4214f04c1cedf8584bea7",
+    "dynamics.mjs": "9c3da947c6624deabcd0c06ca142b8a31e86ef5f333a73dc24ef90331a91a67e",
+    "protection.mjs": "cc1ef373f7ee78340b1588ffc6e098abd3acc4dbca06b461251fb0f0cebe72d8",
+    "filter-audit.mjs": "f18f2452cdf10ce91b7c6cde102a4c75c8deb9d5a25341e5c225d236e9376caa"
+  }
+}

@@ -1,0 +1,801 @@
+[
+  {
+    "job": "tower",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 307,
+    "buildings": 0,
+    "movers": 3,
+    "schema": "risknav-live-4",
+    "scene": "tower",
+    "profile": "field",
+    "sceneSeed": 60301,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 117,
+      "steps": 786432,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 747.8742750052867,
+    "meanSpeed": 7.79035703130507,
+    "peak": 10.975327866676125,
+    "minFree": 0.7917610681262415,
+    "collisions": 0,
+    "interventions": 433,
+    "decisions": 960,
+    "arrivals": 4,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 95.6,
+      "label": "安全干预 · 净空",
+      "from": [
+        10.589975988063951,
+        -0.30851541318588194,
+        -2.975299744938137
+      ],
+      "to": [
+        10.791641778227973,
+        0.6876962276460261,
+        2.1308373308173065
+      ]
+    }
+  },
+  {
+    "job": "han",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 42,
+    "buildings": 16,
+    "movers": 4,
+    "schema": "risknav-live-4",
+    "scene": "han",
+    "profile": "field",
+    "sceneSeed": 60302,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 117,
+      "steps": 786432,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 847.5282736140351,
+    "meanSpeed": 8.828419516812867,
+    "peak": 11.018610696791777,
+    "minFree": 0.6240561333404766,
+    "collisions": 0,
+    "interventions": 135,
+    "decisions": 960,
+    "arrivals": 5,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 92.3,
+      "label": "安全干预 · 净空",
+      "from": [
+        -5.206388390834415,
+        1.7434983121518477,
+        3.9032193204956185
+      ],
+      "to": [
+        -10.601041431160825,
+        -0.24704372422494572,
+        2.9356295023063854
+      ]
+    }
+  },
+  {
+    "job": "endurance",
+    "requestedFrames": 36000,
+    "completed": true,
+    "frames": 36000,
+    "trees": 307,
+    "buildings": 0,
+    "movers": 3,
+    "schema": "risknav-live-4",
+    "scene": "tower",
+    "profile": "field",
+    "sceneSeed": 60301,
+    "taskSeed": 2026,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 117,
+      "steps": 786432,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 600,
+    "cap": 11,
+    "metres": 4675.663511919741,
+    "meanSpeed": 7.792772519866235,
+    "peak": 11.054690209213835,
+    "minFree": 0.5364725014083338,
+    "collisions": 0,
+    "interventions": 2531,
+    "decisions": 6000,
+    "arrivals": 37,
+    "failed": 0,
+    "changed": 4,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 598.9833333333333,
+      "label": "目标更新 · 42",
+      "p": [
+        8.332650921894482,
+        3.2828027887726376,
+        25.32364459154245
+      ],
+      "v": [
+        2.2181891830040183,
+        0.042315311983859814,
+        0.9835386682348299
+      ],
+      "target": [
+        -94.05081819975749,
+        2.8681807787210354,
+        21.047879066318274
+      ],
+      "old": [
+        9.154333628248423,
+        3.6054973839564757,
+        24.115088316611946
+      ],
+      "source": "random"
+    }
+  },
+  {
+    "job": "plaza",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 50,
+    "buildings": 16,
+    "movers": 4,
+    "schema": "risknav-live-4",
+    "scene": "plaza",
+    "profile": "field",
+    "sceneSeed": 60303,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 117,
+      "steps": 786432,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 911.8179257969716,
+    "meanSpeed": 9.498103393718454,
+    "peak": 11.067578387010514,
+    "minFree": 0.9456589214476556,
+    "collisions": 0,
+    "interventions": 130,
+    "decisions": 960,
+    "arrivals": 4,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 95.4,
+      "label": "安全干预 · 净空",
+      "from": [
+        7.43220752182622,
+        1.5108519341523208,
+        -2.973796114763071
+      ],
+      "to": [
+        8.427594726503633,
+        0.3433614883197407,
+        -6.719703202529323
+      ]
+    }
+  },
+  {
+    "job": "tiandi",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 60,
+    "buildings": 16,
+    "movers": 4,
+    "schema": "risknav-live-4",
+    "scene": "tiandi",
+    "profile": "field",
+    "sceneSeed": 60304,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 117,
+      "steps": 786432,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 885.4975753987708,
+    "meanSpeed": 9.223933077070528,
+    "peak": 11.040849409898087,
+    "minFree": 0.10898341836065673,
+    "collisions": 0,
+    "interventions": 84,
+    "decisions": 960,
+    "arrivals": 4,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 88.91666666666667,
+      "label": "目标更新 · 8",
+      "p": [
+        68.07420454128133,
+        3.1731512177315357,
+        5.530706567877446
+      ],
+      "v": [
+        1.450635417825516,
+        -0.7989710196594202,
+        -1.8375414092812257
+      ],
+      "target": [
+        -65.7681961520575,
+        3.27573418260718,
+        4.603426264831796
+      ],
+      "old": [
+        66.76535099511966,
+        3.2687744574526687,
+        4.927016635192558
+      ],
+      "source": "random"
+    }
+  },
+  {
+    "job": "tower",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 307,
+    "buildings": 0,
+    "movers": 3,
+    "schema": "risknav-live-4",
+    "scene": "tower",
+    "profile": "field",
+    "sceneSeed": 60301,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 238,
+      "steps": 1572864,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 784.542310642792,
+    "meanSpeed": 8.172315735862417,
+    "peak": 11.004546683936018,
+    "minFree": 0.6421696448064955,
+    "collisions": 0,
+    "interventions": 526,
+    "decisions": 960,
+    "arrivals": 4,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 95.4,
+      "label": "安全干预 · 净空",
+      "from": [
+        8.659432879708787,
+        -1.94015139346792,
+        2.875867964996189
+      ],
+      "to": [
+        8.978359589421679,
+        0.05141615339454928,
+        1.626484993263924
+      ]
+    }
+  },
+  {
+    "job": "han",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 42,
+    "buildings": 16,
+    "movers": 4,
+    "schema": "risknav-live-4",
+    "scene": "han",
+    "profile": "field",
+    "sceneSeed": 60302,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 238,
+      "steps": 1572864,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 878.106978797951,
+    "meanSpeed": 9.14694769581199,
+    "peak": 11.042255830246923,
+    "minFree": 0.8925986658574934,
+    "collisions": 0,
+    "interventions": 122,
+    "decisions": 960,
+    "arrivals": 5,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 93.5,
+      "label": "安全干预 · 净空",
+      "from": [
+        -10.776684363499516,
+        0.8940842710192045,
+        2.2052378850149155
+      ],
+      "to": [
+        -10.99050900932592,
+        -0.37034576608300723,
+        -0.4568497739145426
+      ]
+    }
+  },
+  {
+    "job": "endurance",
+    "requestedFrames": 36000,
+    "completed": true,
+    "frames": 36000,
+    "trees": 307,
+    "buildings": 0,
+    "movers": 3,
+    "schema": "risknav-live-4",
+    "scene": "tower",
+    "profile": "field",
+    "sceneSeed": 60301,
+    "taskSeed": 2026,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 238,
+      "steps": 1572864,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 600,
+    "cap": 11,
+    "metres": 4958.605113324086,
+    "meanSpeed": 8.264341855540144,
+    "peak": 11.042701542825172,
+    "minFree": 0.5478737023838478,
+    "collisions": 0,
+    "interventions": 2889,
+    "decisions": 6000,
+    "arrivals": 38,
+    "failed": 0,
+    "changed": 4,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 599.3,
+      "label": "安全干预 · 净空",
+      "from": [
+        7.241561125780052,
+        -0.5453709956059912,
+        8.280084085417922
+      ],
+      "to": [
+        5.342487885255478,
+        0.028988532742594275,
+        3.487437912837796
+      ]
+    }
+  },
+  {
+    "job": "plaza",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 50,
+    "buildings": 16,
+    "movers": 4,
+    "schema": "risknav-live-4",
+    "scene": "plaza",
+    "profile": "field",
+    "sceneSeed": 60303,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 238,
+      "steps": 1572864,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 894.2156668948516,
+    "meanSpeed": 9.314746530154704,
+    "peak": 11.044985862808081,
+    "minFree": 0.6670965487591847,
+    "collisions": 0,
+    "interventions": 181,
+    "decisions": 960,
+    "arrivals": 4,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 95.4,
+      "label": "安全干预 · 净空",
+      "from": [
+        -4.963066195997736,
+        -1.9080064142462796,
+        -3.4553254197103977
+      ],
+      "to": [
+        5.107873413362519,
+        0.44251865522250916,
+        3.237426294916474
+      ]
+    }
+  },
+  {
+    "job": "tiandi",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 60,
+    "buildings": 16,
+    "movers": 4,
+    "schema": "risknav-live-4",
+    "scene": "tiandi",
+    "profile": "field",
+    "sceneSeed": 60304,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 238,
+      "steps": 1572864,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 885.568411114614,
+    "meanSpeed": 9.224670949110562,
+    "peak": 11.04738299098584,
+    "minFree": 0.7393527756644422,
+    "collisions": 0,
+    "interventions": 114,
+    "decisions": 960,
+    "arrivals": 4,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 88.38333333333333,
+      "label": "目标更新 · 8",
+      "p": [
+        67.3613470041204,
+        3.132575887966645,
+        5.436199852303033
+      ],
+      "v": [
+        2.188372382986783,
+        -0.2331887490668571,
+        -1.006142847802395
+      ],
+      "target": [
+        -65.7681961520575,
+        3.27573418260718,
+        4.603426264831796
+      ],
+      "old": [
+        66.76535099511966,
+        3.2687744574526687,
+        4.927016635192558
+      ],
+      "source": "random"
+    }
+  },
+  {
+    "job": "tower",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 307,
+    "buildings": 0,
+    "movers": 3,
+    "schema": "risknav-live-4",
+    "scene": "tower",
+    "profile": "field",
+    "sceneSeed": 60301,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 359,
+      "steps": 1310720,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 795.9456022632208,
+    "meanSpeed": 8.291100023575217,
+    "peak": 10.996490144511348,
+    "minFree": 0.5695701541228659,
+    "collisions": 0,
+    "interventions": 595,
+    "decisions": 960,
+    "arrivals": 4,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 95,
+      "label": "安全干预 · 净空",
+      "from": [
+        -10.82314484870333,
+        -1.5663273879198338,
+        -1.9645700761201035
+      ],
+      "to": [
+        -9.893887860086817,
+        0.03992906051839116,
+        -4.807388377490078
+      ]
+    }
+  },
+  {
+    "job": "han",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 42,
+    "buildings": 16,
+    "movers": 4,
+    "schema": "risknav-live-4",
+    "scene": "han",
+    "profile": "field",
+    "sceneSeed": 60302,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 359,
+      "steps": 1310720,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 879.6754959465609,
+    "meanSpeed": 9.16328641611001,
+    "peak": 11.034174573945,
+    "minFree": 1.0521838164337034,
+    "collisions": 0,
+    "interventions": 170,
+    "decisions": 960,
+    "arrivals": 5,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 94.8,
+      "label": "安全干预 · 净空",
+      "from": [
+        -10.758242342419475,
+        0.9206819400147714,
+        2.2935173210099573
+      ],
+      "to": [
+        -10.984585846907398,
+        -1.6036668194040444,
+        -0.5821286558156108
+      ]
+    }
+  },
+  {
+    "job": "endurance",
+    "requestedFrames": 36000,
+    "completed": true,
+    "frames": 36000,
+    "trees": 307,
+    "buildings": 0,
+    "movers": 3,
+    "schema": "risknav-live-4",
+    "scene": "tower",
+    "profile": "field",
+    "sceneSeed": 60301,
+    "taskSeed": 2026,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 359,
+      "steps": 1310720,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 600,
+    "cap": 11,
+    "metres": 4802.340740041676,
+    "meanSpeed": 8.003901233402793,
+    "peak": 11.076746334515944,
+    "minFree": 0.4767472907385227,
+    "collisions": 0,
+    "interventions": 3418,
+    "decisions": 6000,
+    "arrivals": 37,
+    "failed": 0,
+    "changed": 4,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 599.9,
+      "label": "安全干预 · 净空",
+      "from": [
+        6.78732608063361,
+        1.4727118204307228,
+        -8.656338987998957
+      ],
+      "to": [
+        7.143027660741308,
+        -0.8846246363615826,
+        -8.365234954135152
+      ]
+    }
+  },
+  {
+    "job": "plaza",
+    "requestedFrames": 5760,
+    "completed": false,
+    "frames": 1444,
+    "trees": 50,
+    "buildings": 16,
+    "movers": 4,
+    "schema": "risknav-live-4",
+    "scene": "plaza",
+    "profile": "field",
+    "sceneSeed": 60303,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 359,
+      "steps": 1310720,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "collision",
+    "elapsed": 24.066666666666666,
+    "cap": 11,
+    "metres": 240.38785316367486,
+    "meanSpeed": 9.988414951399232,
+    "peak": 11.042713568299575,
+    "minFree": -0.04105045815356312,
+    "collisions": 1,
+    "interventions": 49,
+    "decisions": 241,
+    "arrivals": 1,
+    "failed": 1,
+    "changed": 1,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 24.066666666666666,
+      "label": "碰撞",
+      "err": 48.97762227884483,
+      "hit": {
+        "kind": "drone",
+        "id": 3,
+        "pos": [
+          -32.64725853384294,
+          2.939396707788019,
+          -0.6584404041303408
+        ],
+        "time": 24.066666666666666
+      }
+    }
+  },
+  {
+    "job": "tiandi",
+    "requestedFrames": 5760,
+    "completed": true,
+    "frames": 5760,
+    "trees": 60,
+    "buildings": 16,
+    "movers": 4,
+    "schema": "risknav-live-4",
+    "scene": "tiandi",
+    "profile": "field",
+    "sceneSeed": 60304,
+    "taskSeed": 1024,
+    "mode": "guard",
+    "model": {
+      "version": "fpv-4",
+      "seed": 359,
+      "steps": 1310720,
+      "noHistory": false
+    },
+    "controlHz": 10,
+    "physicsHz": 60,
+    "status": "flying",
+    "elapsed": 96,
+    "cap": 11,
+    "metres": 899.9742958278354,
+    "meanSpeed": 9.374732248206618,
+    "peak": 11.102855918509457,
+    "minFree": 0.5525302115391586,
+    "collisions": 0,
+    "interventions": 174,
+    "decisions": 960,
+    "arrivals": 4,
+    "failed": 0,
+    "changed": 3,
+    "invalid": 0,
+    "lastEvent": {
+      "time": 89.9,
+      "label": "安全干预 · 净空",
+      "from": [
+        -10.410499175341398,
+        -1.2330455479778948,
+        3.552676022411288
+      ],
+      "to": [
+        -10.544155179006253,
+        0.41432679224583296,
+        3.1338142192918164
+      ]
+    }
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "arrived": 105,
+    "collision": 66,
+    "timeout": 9,
+    "unreachable": 0,
+    "score": 0.43666666666666665,
+    "episodes": 180,
+    "additional_steps": 0,
+    "seconds": 4.798,
+    "source_sha256": "868855f8e96ba649a52e007ba68dd009898c4e0eebf623a0e31cdcd02a4333e4"
+  },
+  {
+    "arrived": 112,
+    "collision": 52,
+    "timeout": 16,
+    "unreachable": 0,
+    "score": 0.5066666666666667,
+    "episodes": 180,
+    "additional_steps": 262144,
+    "seconds": 79.553,
+    "source_sha256": "868855f8e96ba649a52e007ba68dd009898c4e0eebf623a0e31cdcd02a4333e4"
+  },
+  {
+    "arrived": 126,
+    "collision": 47,
+    "timeout": 7,
+    "unreachable": 0,
+    "score": 0.5955555555555556,
+    "episodes": 180,
+    "additional_steps": 524288,
+    "seconds": 185.086,
+    "source_sha256": "868855f8e96ba649a52e007ba68dd009898c4e0eebf623a0e31cdcd02a4333e4"
+  },
+  {
+    "arrived": 127,
+    "collision": 46,
+    "timeout": 7,
+    "unreachable": 0,
+    "score": 0.6033333333333333,
+    "episodes": 180,
+    "additional_steps": 786432,
+    "seconds": 252.377,
+    "source_sha256": "868855f8e96ba649a52e007ba68dd009898c4e0eebf623a0e31cdcd02a4333e4"
+  },
+  {
+    "arrived": 132,
+    "collision": 38,
+    "timeout": 10,
+    "unreachable": 0,
+    "score": 0.6488888888888888,
+    "episodes": 180,
+    "additional_steps": 1048576,
+    "seconds": 324.543,
+    "source_sha256": "868855f8e96ba649a52e007ba68dd009898c4e0eebf623a0e31cdcd02a4333e4"
+  }
+]

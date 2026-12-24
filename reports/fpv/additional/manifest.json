@@ -1,0 +1,108 @@
+{
+  "version": "fpv-4",
+  "split": "test",
+  "profile": "field",
+  "ids": [
+    "tower",
+    "plaza",
+    "tiandi"
+  ],
+  "maps": [
+    41001,
+    41002,
+    41003,
+    41004,
+    41005,
+    41006,
+    41007,
+    41008,
+    41009,
+    41010
+  ],
+  "methods": [
+    [
+      "geo",
+      0
+    ],
+    [
+      "ppo",
+      117
+    ],
+    [
+      "guided",
+      117
+    ],
+    [
+      "shield",
+      117
+    ],
+    [
+      "guard",
+      117
+    ],
+    [
+      "blind",
+      117
+    ],
+    [
+      "ppo",
+      238
+    ],
+    [
+      "guided",
+      238
+    ],
+    [
+      "shield",
+      238
+    ],
+    [
+      "guard",
+      238
+    ],
+    [
+      "blind",
+      238
+    ],
+    [
+      "ppo",
+      359
+    ],
+    [
+      "guided",
+      359
+    ],
+    [
+      "shield",
+      359
+    ],
+    [
+      "guard",
+      359
+    ],
+    [
+      "blind",
+      359
+    ]
+  ],
+  "selection": "0f078464ffe6a3e3609579659589f87100a3e46983946563930aba0673fc9f51",
+  "sources": {
+    "config.json": "becd20d49c8be90f3890b7ebed0cbd467e9bdcf5fce36818939e6569bd2f3d2f",
+    "scene.mjs": "e8ea99e48873a424f1b20879d4582ebe2abcc5ce6eb4214f04c1cedf8584bea7",
+    "dynamics.mjs": "9c3da947c6624deabcd0c06ca142b8a31e86ef5f333a73dc24ef90331a91a67e",
+    "navigator.mjs": "98e6f9ad6dbce2e2afe7a33e324bb9ceb2e52e8ec2e958b1849a447b455ffa72",
+    "tasks.mjs": "3c0cc3e37a431136294eb8bd28e982c892c973eaf9b2cdb1622f001cf06cb558",
+    "session.mjs": "2e53e5e31be6af6e287946fcfa8c1ea934b1859c6a4291b5f2b87ffb346b95fa",
+    "evaluate.mjs": "0b711277765f95c95218941950b4a5765db4866efd88747cccb29188125121e2",
+    "../world.mjs": "47fe8d8f29f1acc053ab7f4f9017ddd1bdd9e01bacd2ad37f0e44aa41db8b223"
+  },
+  "nTasks": 450,
+  "nEpisodes": 7200,
+  "invalidRejections": 7200,
+  "files": {
+    "tasks.json": "a5dc4f39814d511b8c6c7fa495b70999d4f687c14da55e037ad8245b5b00d001",
+    "episodes.csv": "a49e7ee4033d0fbf5a0eb6a2e8441203dabaf290082bf865e7df0c40c733e20a",
+    "examples.json.gz": "a6023ae6b559e86bd2f6fcb23464e37e3da5e6b5d47ed179cf7a06c9af60cd3e",
+    "interventions.json.gz": "e0008f840b038acd46b736a29836f68080af42ca753418d11d13688556de03aa"
+  }
+}

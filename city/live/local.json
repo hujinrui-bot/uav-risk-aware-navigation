@@ -1,0 +1,23 @@
+{
+  "experiment": "district-local-ppo-1",
+  "version": "fpv-4-local",
+  "seeds": [117, 238, 359],
+  "map_first": 11001,
+  "variants": 48,
+  "profiles": ["lanes","lanes","lanes","tower","tower","tiandi","han","plaza"],
+  "caps": [5,8,8,11,11,11,11],
+  "probability_change": 0.50,
+  "probability_gate": 0.48,
+  "budget": 2097152,
+  "interval": 262144,
+  "learning_rate": 0.00028,
+  "entropy": 0.00032,
+  "log_std": -1.12,
+  "gamma": 0.986,
+  "seed_offset": 4700000,
+  "validation_maps": [24001,24002,24003,24004],
+  "test_maps": [91001,91002,91003,91004,91005,91006,91007,91008,91009,91010],
+  "validation_modes": ["guided","guard"],
+  "selection_rule": "0.75*(guided arrival-0.4 collision)+0.25*(guard arrival-0.4 collision)-0.42*guard intervention. Max over positive steps. Higher validation score chooses exhibition seed; ties cheaper then lower seed. Never tune on final maps.",
+  "notes": "Local policy only. Static map provides waypoint. Geometric advice and prediction penalize the reward; commands in PPO training remain exclusively those of the sampled neural actor. Compare with and without intervention using the same weights."
+}

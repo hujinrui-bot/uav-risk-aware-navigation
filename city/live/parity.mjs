@@ -8,7 +8,8 @@ const actor=loadActor(JSON.parse(readFileSync(process.argv[2])));
 const samples=[];
 for(const id of ["tower","han","tiandi","plaza"]){
   for(const cap of [5,8,11]){
-    const r=session(scene(id,31019),actor.noHistory?"blind":"ppo",actor,cap,819,true,true);
+    const mode=process.argv.includes("--guided")&&cap>5?"guard":actor.noHistory?"blind":"ppo";
+    const r=session(scene(id,31019),mode,actor,cap,819,true,true);
     while(r.s.status==="flying"&&r.s.ticks<107){
       if(r.s.frame===105||r.s.frame===227)r.randomGoal();
       r.tick();

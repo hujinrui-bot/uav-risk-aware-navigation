@@ -1,0 +1,19 @@
+{
+  "experiment": "district-1",
+  "methods": ["geo","ppo","guided","shield","guard","blind"],
+  "seeds": [117,238,359],
+  "speeds": [5,8,11],
+  "profiles": ["tower","han","plaza","tiandi","lanes"],
+  "tasks": ["opposite","switch","near","special"],
+  "maps": [91001,91002,91003,91004,91005,91006,91007,91008,91009,91010],
+  "development": [33001,33002],
+  "subgoal_validation": [24001,24002,24003,24004],
+  "stop_seconds": 65,
+  "special": {
+    "tower": "Cross a changing lane of dynamic obstacles",
+    "han": "Retarget from the shop corridor to the river, then back",
+    "plaza": "Change destination across the island twice",
+    "tiandi": "Close the centre corridor during flight; keep the original goal",
+    "lanes": "Start at a free side alley and navigate through the blocks"
+  }
+}

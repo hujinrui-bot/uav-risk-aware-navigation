@@ -1,0 +1,268 @@
+[
+  {
+    "arrived": 464,
+    "collision": 57,
+    "timeout": 13,
+    "unreachable": 6,
+    "score": 0.7378526574900061,
+    "episodes": 540,
+    "groups": {
+      "ppo": {
+        "episodes": 180,
+        "arrival": 0.75,
+        "collision": 0.2222222222222222,
+        "intervention": 0
+      },
+      "guided": {
+        "episodes": 180,
+        "arrival": 0.8444444444444444,
+        "collision": 0.09444444444444444,
+        "intervention": 0
+      },
+      "guard": {
+        "episodes": 180,
+        "arrival": 0.9833333333333333,
+        "collision": 0,
+        "intervention": 0.1477521120103976
+      }
+    },
+    "additional_steps": 0,
+    "seconds": 13.963,
+    "source_sha256": "b0c9fd7a4c448f8d75c4c1daeaf8dfb3e8f31ef2b9ae8c170417745f95a1189d",
+    "optimizer": {}
+  },
+  {
+    "arrived": 468,
+    "collision": 60,
+    "timeout": 6,
+    "unreachable": 6,
+    "score": 0.7604980284628517,
+    "episodes": 540,
+    "groups": {
+      "ppo": {
+        "episodes": 180,
+        "arrival": 0.7222222222222222,
+        "collision": 0.2611111111111111,
+        "intervention": 0
+      },
+      "guided": {
+        "episodes": 180,
+        "arrival": 0.8944444444444445,
+        "collision": 0.07222222222222222,
+        "intervention": 0
+      },
+      "guard": {
+        "episodes": 180,
+        "arrival": 0.9833333333333333,
+        "collision": 0,
+        "intervention": 0.1279922721646995
+      }
+    },
+    "additional_steps": 262144,
+    "seconds": 126.594,
+    "source_sha256": "b0c9fd7a4c448f8d75c4c1daeaf8dfb3e8f31ef2b9ae8c170417745f95a1189d",
+    "optimizer": {
+      "train/entropy_loss": -0.9823583,
+      "train/value_loss": 126.1992583,
+      "train/approx_kl": 0.0045487,
+      "train/clip_fraction": 0.0269531,
+      "train/explained_variance": 0.6366271,
+      "train/std": 0.3394331
+    }
+  },
+  {
+    "arrived": 469,
+    "collision": 63,
+    "timeout": 2,
+    "unreachable": 6,
+    "score": 0.7657382505333741,
+    "episodes": 540,
+    "groups": {
+      "ppo": {
+        "episodes": 180,
+        "arrival": 0.7166666666666667,
+        "collision": 0.2777777777777778,
+        "intervention": 0
+      },
+      "guided": {
+        "episodes": 180,
+        "arrival": 0.9055555555555556,
+        "collision": 0.07222222222222222,
+        "intervention": 0
+      },
+      "guard": {
+        "episodes": 180,
+        "arrival": 0.9833333333333333,
+        "collision": 0,
+        "intervention": 0.11706796708320634
+      }
+    },
+    "additional_steps": 524288,
+    "seconds": 241.304,
+    "source_sha256": "b0c9fd7a4c448f8d75c4c1daeaf8dfb3e8f31ef2b9ae8c170417745f95a1189d",
+    "optimizer": {
+      "train/entropy_loss": -0.8379564,
+      "train/value_loss": 54.4169525,
+      "train/approx_kl": 0.0073575,
+      "train/clip_fraction": 0.0565186,
+      "train/explained_variance": 0.8191959,
+      "train/std": 0.3228087
+    }
+  },
+  {
+    "arrived": 468,
+    "collision": 65,
+    "timeout": 1,
+    "unreachable": 6,
+    "score": 0.7644632426248263,
+    "episodes": 540,
+    "groups": {
+      "ppo": {
+        "episodes": 180,
+        "arrival": 0.7,
+        "collision": 0.29444444444444445,
+        "intervention": 0
+      },
+      "guided": {
+        "episodes": 180,
+        "arrival": 0.9166666666666666,
+        "collision": 0.06666666666666667,
+        "intervention": 0
+      },
+      "guard": {
+        "episodes": 180,
+        "arrival": 0.9833333333333333,
+        "collision": 0,
+        "intervention": 0.11865653346408433
+      }
+    },
+    "additional_steps": 786432,
+    "seconds": 359.515,
+    "source_sha256": "b0c9fd7a4c448f8d75c4c1daeaf8dfb3e8f31ef2b9ae8c170417745f95a1189d",
+    "optimizer": {
+      "train/entropy_loss": -0.7231295,
+      "train/value_loss": 71.8088222,
+      "train/approx_kl": 0.0076876,
+      "train/clip_fraction": 0.0784912,
+      "train/explained_variance": 0.7872406,
+      "train/std": 0.3118371
+    }
+  },
+  {
+    "arrived": 469,
+    "collision": 64,
+    "timeout": 1,
+    "unreachable": 6,
+    "score": 0.7695648787978502,
+    "episodes": 540,
+    "groups": {
+      "ppo": {
+        "episodes": 180,
+        "arrival": 0.7222222222222222,
+        "collision": 0.2722222222222222,
+        "intervention": 0
+      },
+      "guided": {
+        "episodes": 180,
+        "arrival": 0.9055555555555556,
+        "collision": 0.07777777777777778,
+        "intervention": 0
+      },
+      "guard": {
+        "episodes": 180,
+        "arrival": 0.9777777777777777,
+        "collision": 0.005555555555555556,
+        "intervention": 0.10587364264560711
+      }
+    },
+    "additional_steps": 1048576,
+    "seconds": 466.418,
+    "source_sha256": "b0c9fd7a4c448f8d75c4c1daeaf8dfb3e8f31ef2b9ae8c170417745f95a1189d",
+    "optimizer": {
+      "train/entropy_loss": -0.5887183,
+      "train/value_loss": 62.3131297,
+      "train/approx_kl": 0.0064939,
+      "train/clip_fraction": 0.0808594,
+      "train/explained_variance": 0.7779018,
+      "train/std": 0.2988603
+    }
+  },
+  {
+    "arrived": 467,
+    "collision": 62,
+    "timeout": 5,
+    "unreachable": 6,
+    "score": 0.7615528352666633,
+    "episodes": 540,
+    "groups": {
+      "ppo": {
+        "episodes": 180,
+        "arrival": 0.7222222222222222,
+        "collision": 0.26666666666666666,
+        "intervention": 0
+      },
+      "guided": {
+        "episodes": 180,
+        "arrival": 0.8888888888888888,
+        "collision": 0.07777777777777778,
+        "intervention": 0
+      },
+      "guard": {
+        "episodes": 180,
+        "arrival": 0.9833333333333333,
+        "collision": 0,
+        "intervention": 0.10976544534723287
+      }
+    },
+    "additional_steps": 1310720,
+    "seconds": 574.803,
+    "source_sha256": "b0c9fd7a4c448f8d75c4c1daeaf8dfb3e8f31ef2b9ae8c170417745f95a1189d",
+    "optimizer": {
+      "train/entropy_loss": -0.4815481,
+      "train/value_loss": 85.6874253,
+      "train/approx_kl": 0.0079971,
+      "train/clip_fraction": 0.0638672,
+      "train/explained_variance": 0.7523018,
+      "train/std": 0.2895883
+    }
+  },
+  {
+    "arrived": 471,
+    "collision": 62,
+    "timeout": 1,
+    "unreachable": 6,
+    "score": 0.7758584794782805,
+    "episodes": 540,
+    "groups": {
+      "ppo": {
+        "episodes": 180,
+        "arrival": 0.7222222222222222,
+        "collision": 0.2722222222222222,
+        "intervention": 0
+      },
+      "guided": {
+        "episodes": 180,
+        "arrival": 0.9111111111111111,
+        "collision": 0.07222222222222222,
+        "intervention": 0
+      },
+      "guard": {
+        "episodes": 180,
+        "arrival": 0.9833333333333333,
+        "collision": 0,
+        "intervention": 0.1024908627414847
+      }
+    },
+    "additional_steps": 1572864,
+    "seconds": 685.538,
+    "source_sha256": "b0c9fd7a4c448f8d75c4c1daeaf8dfb3e8f31ef2b9ae8c170417745f95a1189d",
+    "optimizer": {
+      "train/entropy_loss": -0.3617226,
+      "train/value_loss": 68.6471135,
+      "train/approx_kl": 0.0079252,
+      "train/clip_fraction": 0.0824463,
+      "train/explained_variance": 0.7945884,
+      "train/std": 0.2788902
+    }
+  }
+]
