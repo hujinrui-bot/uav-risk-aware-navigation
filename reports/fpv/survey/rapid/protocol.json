@@ -1,0 +1,158 @@
+{
+  "role": "single exposed layout; simulation stress test only",
+  "map": "survey",
+  "seed": 80501,
+  "cellSize": 0.36,
+  "center": [
+    93.06056291130821,
+    -526.6580199267062
+  ],
+  "angle": 1.8130886762505136,
+  "buildings": 104,
+  "trees": 30,
+  "movers": 4,
+  "shapes": "cbf1f0e4601ffdcfdb4c33bb50818e1366f6ee4c929c0b6e71336c9537d1ce11",
+  "starts": [
+    {
+      "name": "穿过主巷",
+      "from": [
+        -92,
+        -15
+      ],
+      "to": [
+        90,
+        -3
+      ]
+    },
+    {
+      "name": "沿街转入支巷",
+      "from": [
+        86,
+        -2.1
+      ],
+      "to": [
+        -90,
+        27
+      ]
+    },
+    {
+      "name": "跨区绕行",
+      "from": [
+        -92,
+        23
+      ],
+      "to": [
+        88,
+        28
+      ]
+    },
+    {
+      "name": "巷口折返",
+      "from": [
+        87,
+        29
+      ],
+      "to": [
+        -87,
+        -12
+      ]
+    }
+  ],
+  "dynamics": [
+    15311,
+    15312,
+    15313,
+    15314
+  ],
+  "changes": [
+    309,
+    403
+  ],
+  "physicsHz": 60,
+  "controls": [
+    [
+      "geo",
+      0,
+      "geometry"
+    ],
+    [
+      "ppo",
+      117,
+      "fpv-4"
+    ],
+    [
+      "guided",
+      117,
+      "fpv-4-local"
+    ],
+    [
+      "guard",
+      117,
+      "fpv-4-local"
+    ],
+    [
+      "ppo",
+      238,
+      "fpv-4"
+    ],
+    [
+      "guided",
+      238,
+      "fpv-4-local"
+    ],
+    [
+      "guard",
+      238,
+      "fpv-4-local"
+    ],
+    [
+      "ppo",
+      359,
+      "fpv-4"
+    ],
+    [
+      "guided",
+      359,
+      "fpv-4-local"
+    ],
+    [
+      "guard",
+      359,
+      "fpv-4-local"
+    ]
+  ],
+  "rules": "Invalid click at frame 45; in switch tasks request goals (index+1) and (index+2) mod 4. Success requires all scheduled changes and arrival at final goal. No restart.",
+  "source": {
+    "survey.mjs": "593ce3a58b28d848803923065a49db60374e42bb5b05370792fa489ddd4b96a2",
+    "alleys.mjs": "0e8d33af3f2626f0b7a9e288deb8a30c128da144a6115c8958315a5dc285fc1c",
+    "survey-tour.mjs": "5f63d8b0668f437baddeec4f319fef0be6c35b972c8f66dc166b5e3631479735",
+    "survey-eval.mjs": "38f4eea243be7bd56f9bab190bf34e6abaedd3d8fa63230b683e0d04860811b3",
+    "session.mjs": "2e53e5e31be6af6e287946fcfa8c1ea934b1859c6a4291b5f2b87ffb346b95fa",
+    "scene.mjs": "e8ea99e48873a424f1b20879d4582ebe2abcc5ce6eb4214f04c1cedf8584bea7",
+    "dynamics.mjs": "9c3da947c6624deabcd0c06ca142b8a31e86ef5f333a73dc24ef90331a91a67e",
+    "navigator.mjs": "98e6f9ad6dbce2e2afe7a33e324bb9ceb2e52e8ec2e958b1849a447b455ffa72",
+    "districts.mjs": "4ac36bc2ca818c859af7dab27921041e333a5a5bb2d9b6fe5cdbc817e586cc1b"
+  },
+  "selection": "fa38c3e55de42004bfe238e4c7cf28f7db8345f65811cebbfcce38d00c726e0e",
+  "surveyed": {
+    "id": "survey",
+    "seconds": 100,
+    "seed": 1024,
+    "start": 0,
+    "cap": 11,
+    "changes": [
+      [
+        41.15,
+        2
+      ],
+      [
+        64.55,
+        3
+      ],
+      [
+        86.35,
+        1
+      ]
+    ]
+  }
+}

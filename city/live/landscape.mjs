@@ -24,7 +24,7 @@ export function skyline(w){
     const top=h+ground(w,x,z);
     out.push({x,z,rings,h,low:-3,y:0,top,variant:rng(),distant:true});
   }
-  if(w.profile==="district"&&!["tower","han"].includes(w.id)){
+  if((w.profile==="district"||w.profile==="survey")&&!["tower","han"].includes(w.id)){
     // Fill missing coverage only outside the flight box. Never turn this
     // procedural facade ring into mapped or navigable geometry.
     const rng=random(w.seed+913);

@@ -165,7 +165,33 @@ class PlanningHTTPTests(unittest.TestCase):
         connection.close()
         return result
 
+    def test_film_ranges_support_seeking_but_only_for_published_media(self):
+        for page in ("/films.html", "/city/recordings.js", "/city/films.js", "/city/films.css"):
+            self.assertEqual(self.request("GET", page)[0], 200)
+        for key in ("housing", "survey", "waterfront", "woodland", "roundabout", "diversion", "long"):
+            self.assertEqual(self.request("GET", "/videos/"+key+".jpg")[2][:2], b"\xff\xd8")
+            url = "/videos/"+key+".mp4"
+            status, headers, data = self.request("GET", url, headers={"Range": "bytes=0-31"})
+            self.assertEqual(status, 206)
+            self.assertEqual(len(data), 32)
+            self.assertIn(b"ftyp", data)
+            self.assertEqual(dict(headers)["Content-Type"], "video/mp4")
+            size = int(dict(headers)["Content-Range"].split("/")[1])
+            self.assertGreater(size, 100000)
+            suffix = self.request("GET", url, headers={"Range": "bytes=-8"})
+            tail = self.request("GET", url, headers={"Range": f"bytes={size-8}-"})
+            self.assertEqual(tail[0], 206)
+            self.assertEqual(len(suffix[2]), 8)
+            self.assertEqual(suffix[2], tail[2])
+            for item in ("bytes=9-5", "bytes=-0", "bytes=11-12,14-15", "bytes=999999999999-"):
+                self.assertEqual(self.request("GET", url, headers={"Range": item})[0], 416)
+        self.assertEqual(self.request("GET", "/videos/unlisted.mp4")[0], 404)
+
     def test_http_validation_static_allowlist_and_body_limits(self):
+        self.assertEqual(self.request("GET", "/city/packs/program.js?v=test")[0], 200)
+        self.assertEqual(self.request("GET", "/city/packs/data-0.js")[0], 200)
+        self.assertEqual(self.request("GET", "/city/packs/private.js")[0], 404)
+        self.assertEqual(self.request("GET", "/city/packs/../flight.js")[0], 404)
         self.assertEqual(self.request("GET", "/")[0], 200)
         for path in ("/index.html", "/lab.html", "/city/flight.js", "/city/site.css",
                      "/telemetry.html", "/telemetry.css", "/telemetry.js",

@@ -13,7 +13,16 @@
   <h1><i data-ic="scan"></i>航迹<span>三维导航</span></h1>
   <div class="pick">
     <label title="切换场景"><i data-ic="map"></i>
-      <select id="scene" aria-label="选择场景"><option value="tower">黄鹤楼 · 林地</option><option value="han">楚河汉街 · 滨水</option><option value="plaza">光谷广场 · 环岛</option><option value="tiandi">光谷天地 · 商街</option><option value="lanes">武昌街坊 · 楼群</option></select>
+      <select id="scene" aria-label="选择场景">
+        <optgroup label="林地与街道">
+          <option value="tower">黄鹤楼 · 林地</option><option value="han">楚河汉街 · 滨水</option>
+          <option value="plaza">光谷广场 · 环岛</option><option value="tiandi">光谷天地 · 商街</option>
+        </optgroup>
+        <optgroup label="住宅区穿梭">
+          <option value="lanes">武昌街坊 · 楼群</option><option value="courts">错落里弄 · 支巷</option>
+          <option value="survey">蛇山北 · 地图巷道</option>
+        </optgroup>
+      </select>
     </label>
     <label title="切换导航控制器"><i data-ic="cpu"></i>
       <select id="mode" aria-label="导航控制器">
@@ -93,7 +102,7 @@
   <button id="random" title="随机可用目标" aria-label="随机可用目标"><i data-ic="random"></i><span>随机目标</span></button>
   <label class="toggle"><input type="checkbox" id="auto" checked>连续巡航</label>
   <output id="summary"></output>
-  <nav><a href="lab.html">二维对照</a><a href="telemetry.html">飞行记录</a><a href="https://github.com/hujinrui-bot/uav-risk-aware-navigation" target="_blank" rel="noopener" title="源代码" aria-label="源代码" data-ic="code"></a></nav>
+  <nav><a id="films" href="films.html">连续录像</a><a href="lab.html">二维对照</a><a href="telemetry.html">飞行记录</a><a href="https://github.com/hujinrui-bot/uav-risk-aware-navigation" target="_blank" rel="noopener" title="源代码" aria-label="源代码" data-ic="code"></a></nav>
 </footer>
 <dialog id="panel">
   <div class="dialogTop"><h2 id="title">实验详情</h2><button id="close" data-ic="close" title="关闭" aria-label="关闭"></button></div>
@@ -154,7 +163,8 @@
   </section>
   <section id="method" hidden>
     <h3>仿真范围</h3>
-    <p>五类 200 × 120 米试验区。武汉区域的公开轮廓提供尺度与方向参考，林木、路网、房屋与交通为人工近似。不是实景扫描、实机录像或可执行的飞控指令。新增自由任务与原独立测试分开计分。</p>
+    <p><a href="films.html">连续录像与净空记录</a> · <a href="lab.html">二维对照</a> · <a href="telemetry.html">只读飞行记录</a></p>
+    <p>六类 200 × 120 米合成试验区，以武汉区域公开轮廓为尺度参考。另设蛇山北地图巷道，104 个近景建筑轮廓和部分街道中心线源自公开地图，楼高、立面、植被与交通为模拟。不是实景扫描或实机录像。自由任务与独立测试分开计分。</p>
     <h3>任务判据</h3>
     <p>三维距离不超过 1.6 米且速率不超过 2.5 米每秒判定到达。地图坐标为试验场局部米制，右为正 X，下为正 Z。点选目标的相对地面高度为 3.25 米。</p>
     <p>青色虚线矩形为可从下方通行的架空层，橙色圆点为模拟行人，橙色箭头为车辆或动态无人机。光谷天地中街施工区关闭时按不通行处理。</p>

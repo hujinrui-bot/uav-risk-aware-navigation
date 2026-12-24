@@ -167,6 +167,14 @@ function floor(w,group,quality) {
     c.scale(n/242,n/242);c.translate(121,121);
     c.fillStyle=w.kind==="forest"?"black":"#00ff00";
     c.fillRect(-122,-122,244,244);
+    if(w.lines){
+      c.lineJoin="round";
+      for(const {path,width} of w.lines){
+        c.lineWidth=width;c.strokeStyle="#eb1300";c.beginPath();
+        for(const [x,z] of path)c.lineTo(x,z);
+        c.stroke();
+      }
+    }
     for(const r of w.roads) {
       c.fillStyle=r.walk?"#00ff00":"red";
       c.fillRect(r.x-r.rx,r.z-r.rz,r.rx*2,r.rz*2);
@@ -221,6 +229,18 @@ function floor(w,group,quality) {
       c.fillStyle=g;c.fillRect(x-r,z-r,r*2,r*2);
     }
     for(const b of [...w.buildings,...w.cars]){
+      if(b.rings){
+        c.beginPath();
+        for(const ring of b.rings){
+          c.moveTo(...ring[0]);for(const p of ring.slice(1))c.lineTo(...p);
+          c.closePath();
+        }
+        c.lineJoin="round";
+        for(const width of [6,4,2,1,.54]){
+          c.strokeStyle="#0d181a36";c.lineWidth=width;c.stroke();
+        }
+        continue;
+      }
       for(let r=.25;r<4;r+=.5){
         c.fillStyle="#10121224";c.fillRect(b.x-b.rx-r,b.z-b.rz-r,b.rx*2+2*r,b.rz*2+2*r);
       }
@@ -277,7 +297,7 @@ function city(w,k) {
   const buildings=w.buildings.map(o=>{
     const {x,z,rx,rz}=o,top=o.y+o.ry;
     const r=[[x-rx,z-rz],[x+rx,z-rz],[x+rx,z+rz],[x-rx,z+rz]];
-    return {x,z,low:o.y-o.ry,y:0,h:top,top,rings:[r],variant:o.variant,mall:w.id==="tiandi"&&z>0,design:o.design,rowHouse:o.rowHouse};
+    return {x,z,low:o.y-o.ry,y:0,h:top,top,rings:o.rings||[r],variant:o.variant,mall:w.id==="tiandi"&&z>0,design:o.design,rowHouse:o.rowHouse};
   });
   if(w.passages)for(const o of w.solids){
     if(o.kind!=="portal")continue;

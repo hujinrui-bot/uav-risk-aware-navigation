@@ -30,8 +30,15 @@ MODES = ("baseline", "risk")
 STATIC = {"/lab.html": ("index.html", "text/html"),
           "/app.js": ("app.js", "text/javascript"), "/style.css": ("style.css", "text/css"),
           "/flight.css": ("flight.css", "text/css")}
+FILMS = ("housing", "survey", "waterfront", "woodland", "roundabout", "diversion", "long")
+VIDEO_PATHS = {f"/videos/{film}.mp4" for film in FILMS}
 TELEMETRY_FILES = {
     "/index.html": "text/html", "/city/flight.js": "text/javascript", "/city/site.css": "text/css",
+    "/city/packs/program.js": "text/javascript",
+    **{f"/city/packs/{f.name}": "text/javascript" for f in (ROOT / "docs/city/packs").glob("data-*.js")
+       if f.stem.removeprefix("data-").isdigit()},
+    "/films.html": "text/html", "/city/recordings.js": "text/javascript", "/city/films.css": "text/css",
+    "/city/films.js": "text/javascript", **{f"/videos/{film}.jpg": "image/jpeg" for film in FILMS},
     "/telemetry.html": "text/html", "/telemetry.css": "text/css",
     "/telemetry.js": "text/javascript", "/results/telemetry/windows.js": "text/javascript",
     **{f"/icons/{icon}.svg": "image/svg+xml" for icon in (
@@ -340,7 +347,7 @@ def create_server(app, port=8792, host="127.0.0.1"):
             if content_type == "application/json":
                 payload = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
             self.send_response(status)
-            self.send_header("Content-Type", content_type + "; charset=utf-8")
+            self.send_header("Content-Type", content_type if content_type.startswith("image/") else content_type + "; charset=utf-8")
             self.send_header("Content-Length", str(len(payload)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
@@ -353,6 +360,44 @@ def create_server(app, port=8792, host="127.0.0.1"):
         def _host_allowed(self):
             port = self.server.server_port
             return self.headers.get("Host") in (f"127.0.0.1:{port}", f"localhost:{port}")
+
+        def _film(self, path):
+            file = ROOT / "docs" / path[1:]
+            if not file.is_file():
+                raise APIError("未找到录像", 404)
+            length = file.stat().st_size
+            start, end = 0, length-1
+            requested = self.headers.get("Range")
+            if requested is not None:
+                match = re.fullmatch(r"bytes=([0-9]{0,18})-([0-9]{0,18})", requested.strip())
+                if match:
+                    first, last = match.groups()
+                    if first:
+                        start, end = int(first), min(int(last), end) if last else end
+                    else:
+                        start = max(0, length-int(last or 0))
+                if not match or start > end:
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"bytes */{length}")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+            self.send_response(206 if requested is not None else 200)
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Type", "video/mp4")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Length", str(end-start+1))
+            if requested is not None:
+                self.send_header("Content-Range", f"bytes {start}-{end}/{length}")
+            self.end_headers()
+            with file.open("rb") as stream:
+                stream.seek(start)
+                while start <= end:
+                    data = stream.read(min(256*1024, end-start+1))
+                    if not data:
+                        break
+                    self.wfile.write(data)
+                    start += len(data)
 
         def _dispatch(self, post=False):
             try:
@@ -391,6 +436,8 @@ def create_server(app, port=8792, host="127.0.0.1"):
                 elif path in STATIC:
                     name, content_type = STATIC[path]
                     self._reply(200, (ROOT / "web" / name).read_bytes(), content_type)
+                elif path in VIDEO_PATHS:
+                    self._film(path)
                 elif path in TELEMETRY_FILES:
                     self._reply(200, (ROOT / "docs" / path[1:]).read_bytes(), TELEMETRY_FILES[path])
                 elif path == "/api/availability":

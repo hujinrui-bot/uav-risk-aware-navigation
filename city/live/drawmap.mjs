@@ -25,6 +25,24 @@ export function drawMap(canvas,get,onGoal) {
     c.fillStyle=w.kind==="forest"?"#273933":"#243238";
     c.fillRect(-100,-60,200,120);
     c.save();c.beginPath();c.rect(-100,-60,200,120);c.clip();
+    if(w.lines){
+      c.lineJoin="round";
+      for(const {path,width} of w.lines){
+        c.lineWidth=width;c.strokeStyle="#565657";c.beginPath();
+        for(const [x,z] of path)c.lineTo(x,z);
+        c.stroke();
+      }
+      for(const o of w.buildings){
+        c.beginPath();
+        for(const r of o.rings){
+          c.moveTo(...r[0]);
+          for(const p of r.slice(1))c.lineTo(...p);
+          c.closePath();
+        }
+        c.fillStyle=["#916d55","#859199","#757f7e","#656d72"][o.design];c.fill("evenodd");
+        c.strokeStyle="#cecdc9";c.lineWidth=.4;c.stroke();
+      }
+    }
     for(const r of w.roads){
       const x=Math.max(-100,r.x-r.rx),z=Math.max(-60,r.z-r.rz);
       c.fillStyle=r.walk?"#515052":"#121d23";c.fillRect(x,z,Math.min(100,r.x+r.rx)-x,Math.min(60,r.z+r.rz)-z);
@@ -66,7 +84,7 @@ export function drawMap(canvas,get,onGoal) {
     c.strokeStyle="#78908d";c.lineWidth=.5;
     c.strokeRect(-100,-60,200,120);
     for(const o of w.solids) {
-      if(o.kind==="tree")continue;
+      if(o.kind==="tree"||o.footprint!==undefined)continue;
       if(o.kind==="atrium"){
         c.fillStyle="#5a8c9b";c.strokeStyle="#c0d3dc";c.lineWidth=.76;
         c.beginPath();c.arc(o.x,o.z,o.r,0,Math.PI*2);c.fill();c.stroke();
@@ -180,6 +198,13 @@ export function drawMap(canvas,get,onGoal) {
     if(s.collision)marker(drone,18,null,"#ff855b");
     const m=zoom<2?20:10,y=canvas.clientHeight-15;
     ctx.fillStyle="#e6f4ef";ctx.font="11px system-ui";ctx.fillText(m+" m",14,y-6);ctx.fillRect(14,y,m*p.scale,1.6);
+    if(w.profile==="survey"){
+      ctx.font="10px system-ui";
+      const label="© OpenStreetMap 贡献者";
+      const left=canvas.clientWidth-ctx.measureText(label).width-15;
+      ctx.fillStyle="#11191cd9";ctx.fillRect(left-6,y-12,canvas.clientWidth-left+6,21);
+      ctx.fillStyle="#cef2ec";ctx.fillText(label,left,y+3);
+    }
   }
   const local=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
   function magnify(f,screen) {

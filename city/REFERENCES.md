@@ -40,4 +40,5 @@
 - EZ Tree 中的橡树树皮底色、法线与粗糙度来自 [Poly Haven / Bark Brown 02](https://polyhaven.com/a/bark_brown_02)，CC0。相机弱振动是跟随加速度的假设性支架响应，未标定为真实机型；没有添加生成式画面、随机抖动、光流插帧或遮挡性的运动模糊。
 - 新街区使用 EZ Tree 随附的 [Bark Willow 02](https://polyhaven.com/a/bark_willow_02) 树皮与四种叶片；[道具清单](textures/props-credits.json)列出苔岩、树桩、枯木、长椅、花箱与混凝土隔离墩的作者、CC0 链接及原文件校验值。使用 [meshoptimizer](https://github.com/zeux/meshoptimizer) 1.3.0（MIT）在[资源准备](props.mjs)时减面。外观网格不是逐三角形碰撞体；测距与判碰共同使用简化包围体。
 - [武昌街坊尺度样本](../docs/city/lanes.json)是从上述 OSM 数据中[提取](blocks.mjs)的 95 个建筑样本，作为派生地图数据同样按 ODbL 1.0 发布。它们用于估计尺寸与局部方向，**楼栋的分布、层高、门洞、店招、河岸、车流和行人位置均为模拟**。没有取得这五处地标可再发布的近景实景扫描数据。未把武汉的公开轮廓或手机照片当作实时激光地图。
+- “蛇山北 · 地图巷道”是近景数据使用的例外：[survey.mjs](live/survey.mjs) 从 [wuhan.json](../docs/city/wuhan.json) 的 tower 区旋转裁剪 104 个建筑轮廓及 8 条道路片段。房屋平面沿用 OSM 映射，部分高度是估计，门牌、墙面、树木、巷宽、路灯及交通均为模拟。0.36 m 覆盖方格只用于保守碰撞和测距，未把轮廓的精度等同于测绘精度。网站脚本包中的上述数据同样适用 ODbL。其他场景仍仅以场外地图和样本尺度为参考；[错落里弄](live/courts.mjs)使用程序化的错位楼行和庭院。
 - 软件与图标再分发声明见 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md)。本文献表不授予任何第三方飞行代码的复制权限。

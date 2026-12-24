@@ -19,6 +19,11 @@ function signs(){
       c.font="600 "+(names[i].length>4?109:126)+"px Microsoft YaHei, sans-serif";
       c.textAlign="center";c.textBaseline="middle";c.fillText(names[i],a+384,b+149);
       c.font="28px KaiTi, serif";c.fillText("武 汉     ·     "+(i<8?"江 城":"荆 楚"),a+384,b+259);
+      // Synthetic unit numbers occupy the unused last row of the sign atlas.
+      const left=i*128;
+      c.fillStyle=i%4===2?"#235547":"#174877";c.fillRect(left,1920,128,128);
+      c.strokeStyle="#ecedda";c.lineWidth=3;c.strokeRect(left+7,1927,114,114);
+      c.fillStyle="#f5f2db";c.font="bold 71px Arial,sans-serif";c.fillText(String(i+1),left+64,1981);
     }
   });
   return map;
@@ -127,6 +132,16 @@ const paint=`
     base=mix(base,base*vec3(.51,.59,.37),(1.-smoothstep(.0,1.15,moss*1.29+uv.y))*.65);
     float under=1.-smoothstep(.0,.31,abs(tile.y-.24));
     base*=1.-.23*under*step(tile.y,.24)*step(abs(tile.x-.5),.29)*(.74+stain);
+    float run=texture2D(uStone,uv*vec2(1.4,.04)+variant*4.).r;
+    float leaks=(1.-smoothstep(.0,.38,tile.y))*smoothstep(.25,.58,run);
+    base*=1.-leaks*.50;
+    if(style>6.5&&style<7.5){
+      vec2 grout=uv*vec2(3.45,6.9);
+      float seams=max(edge(fract(grout.x)-.5,.012),edge(fract(grout.y)-.5,.021));
+      base*=.92+.14*hsh(floor(grout+.5))-.30*seams;
+    }
+    float plinth=1.-smoothstep(.0,.045,uv.y-.47-.14*variant);
+    base=mix(base,stone*vec3(.48,.46,.42)*(.55+run),plinth);
   }
   if(traditional)base=mix(vec3(.19,.064,.023),stone,smoothstep(.82,1.,variant));
   base*=.76+.48*variant;
@@ -140,18 +155,36 @@ const paint=`
   float mullion=edge(tile.x-.5,.012)+edge(tile.y-.71,.012);
   if(home){
     mullion=edge(tile.x-.50,.011)+edge(tile.y-.626,.009);
+    if(style<5.5||style>7.5){
+      mullion=edge(abs(tile.x-.50)-.098,.009)+edge(tile.y-.61,.009);
+    }
+    if(bay<1.85)windowMask=0.;
     if(pick<.09){
       windowMask=0.;
       base=mix(base,base*.51+vec3(.064,.069,.06),step(opening,0.));
     }
     if(tile.y<.15)base*=.93;
-    if(uv.y<3.55 && style<8.5 && floor(scale.x)==floor(vPanel.w/bay*.5)){
+    if(uv.y<3.55 && style<8.5 && floor(scale.x)==floor(vPanel.w/bay*.5) && bay>2.12){
       float f=max(abs((tile.x-.5)*bay)-.77,abs(uv.y-1.34)-1.3);
       windowMask=0.;
       float slat=edge(fract(tile.x*10.)-.5,.056);
       vec3 door=mix(vec3(.032,.053,.047),vec3(.133,.064,.045),variant)*(.73+slat*.67);
+      if(style>6.5&&variant>.52){
+        float roll=edge(fract(uv.y*11.)-.5,.071);
+        door=mix(vec3(.16,.174,.173),vec3(.071,.092,.103),variant)*(1.+roll-.24*stone.r);
+      }else{
+        float pad=max(abs(abs((tile.x-.5)*bay)-.366)-.277,abs(fract(uv.y*.795)-.5)-.372);
+        door*=.70+.55*edge(pad,.017)+.22*step(pad,0.);
+      }
       base=mix(base,door,1.-smoothstep(-.02,0.,f));
       base+=vec3(.17,.12,.08)*edge(f,.056);
+      vec2 plate=vec2(((tile.x-.5)*bay-.99)/.297,(uv.y-2.14)/.23)+.5;
+      if(all(greaterThan(plate,vec2(0.)))&&all(lessThan(plate,vec2(1.)))&&bay>2.35){
+        float unit=floor(variant*23.99);
+        vec3 enamel=texture2D(uSigns,vec2((unit+plate.x)/24.,plate.y/16.)).rgb;
+        base=enamel*.72;
+        totalEmissiveRadiance+=enamel*.22;
+      }
       mullion=0.;rim=0.;
     }
   }
@@ -177,6 +210,14 @@ const paint=`
   }
   vec3 facadeNormal=normalize(cross(dFdx(vBuilding),dFdy(vBuilding)));
   vec3 reflected=glass(vBuilding,facadeNormal,pick,tile,room,retail);
+  if(home){
+    float voile=step(.76,pick)*step(tile.y,.58+.18*pick);
+    vec3 tint=mix(vec3(.96,.84,.67),vec3(.66,.83,.92),variant);
+    reflected*=tint*(.61+.47*pick);
+    reflected=mix(reflected,tint*(.083+.035*sin(tile.x*111.)),voile*.46);
+    if(pick>.933)reflected+=vec3(.245,.143,.058)*smoothstep(.24,.8,tile.y);
+    if(bay<1.85){rim=0.;mullion=0.;}
+  }
   vec3 frame=traditional?vec3(.23,.058,.018):vec3(.063,.067,.068);
   windowMask*=1.-clamp(mullion+rim,0.,1.);
   if(!roof){
@@ -246,22 +287,55 @@ export function architecture(w,k) {
       if(o.rowHouse){
         const count=Math.max(1,Math.round(len/3.46)),unit=len/count;
         const finish=variant<.34?0xc2b7a2:variant<.73?0x817b6f:0x464b4e;
-        board(.16,wall/2,.073,wall,.32,0x585858);
+        const shade=variant<.43?0x415351:variant<.71?0x675148:0x565b61;
+        const face=(u,dy,depth,l,t,d,c)=>k.box(edge(u,dy,depth),[l,t,d],c,angle);
+        if(!o.portal&&len>2.12&&variant<.78){
+          const at=variant<.49?.20:len-.20;
+          const pipe=variant>.29?0xa69e8c:0x656665;
+          k.rod(edge(at,.36,.107),edge(at,wall,.107),.053,pipe);
+          k.rod(edge(at,.36,.107),edge(at+.145,.15,.11),.055,pipe);
+          for(let h=.65;h<Math.min(wall,12);h+=2.7)face(at,h,.095,.164,.048,.165,shade);
+        }
         for(let h=3.55;h<wall-.48;h+=3.55)board(len/2,h,len,.084,.21,finish);
-        if(!o.portal){
+        if(!o.portal&&unit>1.85){
           const center=unit*(Math.floor(count*.5)+.5);
-          board(center,2.74,2.1,.113,.64,0x455151);
-          board(center,.09,1.9,.17,.65,0x898276);
+          if(unit>2.12){
+            board(center,2.74,2.1,.113,.53,shade);
+            board(center,.09,1.9,.17,.55,0x898276);
+            for(const sign of [-1,1]){
+              board(center+sign*.79,1.34,.071,2.68,.15,finish);
+              if(style<7||variant<=.52)face(center+sign*.08,1.24,.074,.023,.34,.072,0x9d9079);
+            }
+            if(variant<.48){
+              face(center-.97,1.62,.074,.254,.346,.124,shade);
+              face(center-.97,1.68,.139,.172,.086,.012,0x282b2a);
+              face(center-.97,1.80,.082,.292,.039,.175,finish);
+            }
+          }
           for(let u=0;u<count;u++){
             const mid=unit*(u+.5);
             for(let h=.91;h<wall-1.4;h+=3.55){
-              if(h<1&&u===Math.floor(count*.5))continue;
+              if(h<1&&u===Math.floor(count*.5)&&unit>2.12)continue;
               board(mid,h,.59*unit,.092,.315,finish);
-              if(h>4&&rng()<.25){
-                board(mid+unit*.22,h-.389,.83,.56,.53,0xd5d0bd);
-                for(let j=0;j<4;j++)board(mid+unit*.22,h-.50+.078*j,.67,.022,.57,0x586264);
+              if(h<6.3&&len>2.2){
+                for(const sign of [-1,1])board(mid+sign*.265*unit,h+.877,.052,1.74,.116,shade);
+                board(mid,h+1.74,.56*unit,.079,.165,shade);
               }
-              if(h<1&&rng()<.62)for(let j=0;j<8;j++)board(mid+(j-3.5)*.062*unit,1.77,.018,1.75,.14,0x5c635c);
+              if(h>4&&rng()<.25){
+                const a=mid+unit*(variant<.53?.22:-.22);
+                board(a,h-.389,.83,.56,.49,variant>.36?0xc6c3ae:0x959a90);
+                for(let j=0;j<6;j++)face(a-.06,h-.553+.062*j,.246,.53,.024,.014,0x586264);
+                face(a+.292,h-.235,.25,.11,.076,.013,0x415869);
+                for(const sign of [-1,1])face(a+sign*.30,h-.69,.117,.053,.05,.258,shade);
+              }else if(h>4&&h<10&&variant>.44&&rng()<.42){
+                face(mid,h-.04,.116,unit*.64,.135,.29,finish);
+                face(mid,h+.74,.222,unit*.626,.042,.048,shade);
+                for(let s=-4;s<=4;s++)face(mid+unit*.073*s,h+.35,.222,.025,.77,.029,shade);
+              }
+              if(h<1&&rng()<.62){
+                for(let j=0;j<8;j++)face(mid+(j-3.5)*.069*unit,1.77,.114,.018,1.75,.024,shade);
+                for(const v of [1.24,2.32])face(mid,v,.12,.546*unit,.029,.034,shade);
+              }
             }
           }
         }

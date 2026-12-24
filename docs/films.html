@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12181a">
+  <title>航迹 · 连续录像与决策核验</title>
+  <link rel="stylesheet" href="city/films.css">
+  <script defer src="city/recordings.js"></script>
+  <script defer src="city/films.js"></script>
+</head>
+<body>
+<header>
+  <a id="back" href="index.html" aria-label="三维飞行" title="三维飞行"><img src="icons/arrow-left.svg" alt=""></a>
+  <h1>航迹<span>连续录像</span></h1>
+  <a id="analysis" href="https://github.com/hujinrui-bot/uav-risk-aware-navigation/tree/main/reports/fpv/films">核验数据</a>
+  <a id="launch" href="index.html">进入同场景</a>
+</header>
+<main>
+  <section class="record" aria-labelledby="name">
+    <div class="movie">
+      <video controls playsinline preload="metadata" aria-label="连续飞行仿真录像"></video>
+      <p id="error" role="alert" hidden>录像未能加载 <button id="retry">重试</button></p>
+    </div>
+    <div class="heading">
+      <h2 id="name">连续飞行</h2>
+      <a id="save" download title="下载网页录像" aria-label="下载网页录像"><img src="icons/download.svg" alt=""><span></span></a>
+    </div>
+    <p id="meta"></p>
+    <dl>
+      <div><dt>总航程</dt><dd id="length"></dd></div>
+      <div><dt>最低净空</dt><dd id="min"></dd></div>
+      <div><dt>途中改点</dt><dd id="changes"></dd></div>
+      <div><dt>已到达</dt><dd id="arrivals"></dd></div>
+      <div><dt>碰撞</dt><dd id="hits"></dd></div>
+    </dl>
+    <div class="line"><h3>净空 <span>m</span></h3><output id="cursor"></output></div>
+    <canvas id="timeline" role="slider" tabindex="0" aria-label="录像时间" aria-valuemin="0" aria-valuenow="0"></canvas>
+    <div class="line">
+      <p id="events"></p>
+      <a href="#" id="trace">逐次决策</a>
+    </div>
+  </section>
+  <aside>
+    <h2>飞行任务</h2>
+    <div id="playlist"></div>
+    <p class="note">三维仿真 · 非实拍<br>画面逐帧导出，按仿真原速播放。图中净空按 10 Hz 记录，最低值按 60 Hz 计算。橙色表示自动改写，非人工操作。</p>
+    <a class="source" href="https://github.com/hujinrui-bot/uav-risk-aware-navigation/blob/main/city/REFERENCES.md">地图及素材来源</a>
+  </aside>
+</main>
+<noscript>此页面需要启用 JavaScript。</noscript>
+</body>
+</html>

@@ -10,6 +10,8 @@ import {inspector} from "./live/inspector.mjs";
 import {trace} from "./live/trace.mjs";
 import {interventions} from "./live/interventions.mjs";
 import {venues,district,districtSession,initialSeed} from "./live/districts.mjs";
+import {survey,streetFlight,starts} from "./live/survey.mjs";
+import {courts,courtFlight,courtNames} from "./live/courts.mjs";
 import {drawMap} from "./live/drawmap.mjs";
 import {liveView} from "./live/visual.mjs";
 import {distance,norm,clamp} from "./world.mjs";
@@ -29,8 +31,10 @@ let run,view,ready=false,paused=true,cap=11,dirty=true,drag=null;
 let timer,epoch=0,frames=0,fps=0,lastPaint=0,prior=0,acc=0,wasFlying=false;
 let actors,chosenTrial=null,loadID=0;
 const params=new URLSearchParams(location.search);
-if(Object.hasOwn(venues,params.get("scene")))$("scene").value=params.get("scene");
+if(Object.hasOwn(venues,params.get("scene"))||["courts","survey"].includes(params.get("scene")))$("scene").value=params.get("scene");
 let layout=/^(?:[0-9]|1[01])$/.test(params.get("layout"))?Number(params.get("layout")):0;
+const layoutsCount=()=>$("scene").value==="survey"?starts.length:12;
+if(layout>=layoutsCount())layout=0;
 function layouts(){
   const id=$("scene").value,el=$("layout");
   el.replaceChildren();
@@ -38,11 +42,13 @@ function layouts(){
     const item=new Option("测试地图 · "+chosenTrial.map,"test");
     item.disabled=true;el.add(item);
   }
-  for(let j=0;j<12;j++){
-    const label=venues[id][1+(initialSeed(id)+j)%3];
+  const shuffleLabel=id==="survey"?"同一地图更换起终点":"换一组障碍并重新开始";
+  $("shuffle").title=shuffleLabel;$("shuffle").setAttribute("aria-label",shuffleLabel);
+  for(let j=0;j<layoutsCount();j++){
+    const label=id==="survey"?starts[j].name:id==="courts"?courtNames[(80601+j)%3]:venues[id][1+(initialSeed(id)+j)%3];
     el.add(new Option(label+" · "+String(j+1).padStart(2,"0"),String(j)));
   }
-  if(id!=="lanes")el.add(new Option("原始长测场景","-1"));
+  if(!["lanes","survey","courts"].includes(id))el.add(new Option("原始长测场景","-1"));
   el.value=chosenTrial?"test":String(layout);
 }
 function controller(){
@@ -127,9 +133,13 @@ function fresh(autoplay){
   const [mode,actor]=controller();
   const id=$("scene").value;
   if(chosenTrial)run=trial(chosenTrial,actor);
+  else if(id==="survey")run=streetFlight(survey(),layout,mode,actor,cap,$("auto").checked);
+  else if(id==="courts")run=courtFlight(courts(80601+layout),mode,actor,cap,$("auto").checked);
   else if(layout===-1)run=session(scene(id),mode,actor,cap,1024,$("auto").checked);
   else run=districtSession(district(id,initialSeed(id)+layout),mode,actor,cap,1024,$("auto").checked);
   layouts();
+  const film=({lanes:"housing",survey:"survey",tower:"woodland",tiandi:"diversion",han:"waterfront",plaza:"roundabout"})[id];
+  $("films").href=film?"films.html#"+film:"films.html";
   view.load(run.s.w,Number($("quality").value));
   prior=performance.now();acc=0;frames=fps=0;epoch=prior;paused=!autoplay;ready=true;dirty=true;
   $("notice").hidden=true;$("loading").hidden=true;
@@ -144,7 +154,7 @@ async function boot(autoplay=false){
     for(const name of ["mode","play","quality","random","details","study","scene","layout","shuffle","gate","reset","auto"])$(name).disabled=true;
     for(const b of document.querySelectorAll("[data-v]"))b.disabled=true;
     $("loading").hidden=false;$("retry").hidden=true;$("progress").hidden=false;
-    $("progress").value=20;say("phase","载入场景材质");
+    $("progress").value=actors?20:74;say("phase","载入场景材质");
     await yieldUI();
     if(generation!==loadID)return;
     if(!actors){
@@ -155,7 +165,7 @@ async function boot(autoplay=false){
       }
     }
     if(!view)view=await liveView($("fpv"));
-    $("progress").value=70;say("phase","构建障碍与传感器");
+    $("progress").value=87;say("phase","构建障碍与传感器");
     await yieldUI();
     if(generation!==loadID)return;
     fresh(autoplay);view.draw(run.s);prior=epoch=performance.now();
@@ -165,6 +175,8 @@ async function boot(autoplay=false){
 }
 function refresh() {
   const s=run.s;
+  $("clock").dataset.frame=s.frame;
+  $("count").dataset.decisions=s.ticks;
   say("clock",clock(s.time));say("speed",norm(s.v).toFixed(1));
   say("height",(s.p[1]-ground(s.w,s.p[0],s.p[2])).toFixed(1));
   say("dist",distance(s.p,s.goal).toFixed(1));say("gap",metres(s.free));
@@ -208,7 +220,8 @@ $("reset").onclick=()=>boot();
 $("layout").onchange=()=>{chosenTrial=null;layout=Number($("layout").value);boot()};
 $("shuffle").onclick=()=>{
   chosenTrial=null;
-  layout=(Math.max(0,layout)+1+Math.floor(Math.random()*11))%12;
+  const n=layoutsCount();
+  layout=(Math.max(0,layout)+1+Math.floor(Math.random()*(n-1)))%n;
   boot();
 };
 $("gate").onclick=()=>{
@@ -276,6 +289,7 @@ $("close").onclick=()=>$("panel").close();
 $("panel").onclose=()=>{if(wasFlying)paused=false;prior=performance.now();if(ready)sync()};
 $("download").onclick=()=>{
   const r=snapshot(run);
+  if(["survey","courts"].includes(r.profile))r.scene=r.profile;
   r.audit=interventions(r.logs);
   const url=URL.createObjectURL(new Blob([JSON.stringify(r)],{type:"application/json"}));
   const a=document.createElement("a");a.href=url;a.download="flight-"+run.s.w.id+"-"+Date.now()+".json";a.click();

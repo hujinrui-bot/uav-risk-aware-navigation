@@ -1,0 +1,406 @@
+{
+  "defaultSeed": 238,
+  "results": [
+    {
+      "schema": "risknav-live-4",
+      "scene": "survey",
+      "profile": "survey",
+      "sceneSeed": 80501,
+      "taskSeed": 1024,
+      "mode": "guard",
+      "model": {
+        "version": "fpv-4-local",
+        "seed": 117,
+        "steps": 2097152,
+        "noHistory": false
+      },
+      "controlHz": 10,
+      "physicsHz": 60,
+      "status": "flying",
+      "elapsed": 100,
+      "cap": 11,
+      "metres": 701.6291726242854,
+      "meanSpeed": 7.016291726242854,
+      "peak": 11.00507605891773,
+      "minFree": 0.5207876463049153,
+      "collisions": 0,
+      "interventions": 357,
+      "decisions": 1000,
+      "arrivals": 3,
+      "failed": 0,
+      "changed": 3,
+      "invalid": 0,
+      "job": "survey",
+      "requestedFrames": 6000,
+      "completed": true,
+      "frames": 6000,
+      "trees": 30,
+      "buildings": 104,
+      "movers": 4,
+      "area": "地图街巷",
+      "study": "local",
+      "filter": "original",
+      "gateChanges": 0,
+      "portals": 0,
+      "audit": {
+        "decisions": 1000,
+        "edits": 357,
+        "retained": 643,
+        "clearance": 357,
+        "progress": 0,
+        "contactForecast": 69,
+        "filtered": 1000,
+        "longest": 22,
+        "bursts": 75
+      },
+      "targets": [
+        {
+          "time": 0,
+          "p": [
+            90,
+            3.205321721566831,
+            -3
+          ],
+          "number": 1,
+          "source": "map"
+        },
+        {
+          "time": 28.366666666666667,
+          "p": [
+            -90,
+            3.1603977940664745,
+            27
+          ],
+          "number": 2,
+          "source": "return"
+        },
+        {
+          "time": 41.15,
+          "p": [
+            88,
+            3.311056351161586,
+            28
+          ],
+          "number": 3,
+          "source": "timed"
+        },
+        {
+          "time": 56.449999999999996,
+          "p": [
+            -57.99799261987209,
+            3.2372823294832447,
+            42.384683944284916
+          ],
+          "number": 4,
+          "source": "random"
+        },
+        {
+          "time": 64.55,
+          "p": [
+            -87,
+            3.3681958465922897,
+            -12
+          ],
+          "number": 5,
+          "source": "timed"
+        },
+        {
+          "time": 86.35,
+          "p": [
+            -90,
+            3.1603977940664745,
+            27
+          ],
+          "number": 6,
+          "source": "timed"
+        },
+        {
+          "time": 91.86666666666666,
+          "p": [
+            77.21580545604229,
+            3.101558045844458,
+            2.276032254099846
+          ],
+          "number": 7,
+          "source": "random"
+        }
+      ],
+      "archive": "survey-117.json.gz",
+      "sha256": "e57c80536d22ccf63fb4289990508b12e04e07bcbef5b1b68470f5f657603b3a"
+    },
+    {
+      "schema": "risknav-live-4",
+      "scene": "survey",
+      "profile": "survey",
+      "sceneSeed": 80501,
+      "taskSeed": 1024,
+      "mode": "guard",
+      "model": {
+        "version": "fpv-4-local",
+        "seed": 238,
+        "steps": 3145728,
+        "noHistory": false
+      },
+      "controlHz": 10,
+      "physicsHz": 60,
+      "status": "flying",
+      "elapsed": 100,
+      "cap": 11,
+      "metres": 722.2667382467525,
+      "meanSpeed": 7.222667382467526,
+      "peak": 11.007107792165751,
+      "minFree": 0.5538268766249212,
+      "collisions": 0,
+      "interventions": 523,
+      "decisions": 1000,
+      "arrivals": 4,
+      "failed": 0,
+      "changed": 3,
+      "invalid": 0,
+      "job": "survey",
+      "requestedFrames": 6000,
+      "completed": true,
+      "frames": 6000,
+      "trees": 30,
+      "buildings": 104,
+      "movers": 4,
+      "area": "地图街巷",
+      "study": "local",
+      "filter": "original",
+      "gateChanges": 0,
+      "portals": 0,
+      "audit": {
+        "decisions": 1000,
+        "edits": 523,
+        "retained": 477,
+        "clearance": 523,
+        "progress": 0,
+        "contactForecast": 104,
+        "filtered": 1000,
+        "longest": 40,
+        "bursts": 72
+      },
+      "targets": [
+        {
+          "time": 0,
+          "p": [
+            90,
+            3.205321721566831,
+            -3
+          ],
+          "number": 1,
+          "source": "map"
+        },
+        {
+          "time": 26.95,
+          "p": [
+            -90,
+            3.1603977940664745,
+            27
+          ],
+          "number": 2,
+          "source": "return"
+        },
+        {
+          "time": 41.15,
+          "p": [
+            88,
+            3.311056351161586,
+            28
+          ],
+          "number": 3,
+          "source": "timed"
+        },
+        {
+          "time": 56.85,
+          "p": [
+            -57.99799261987209,
+            3.2372823294832447,
+            42.384683944284916
+          ],
+          "number": 4,
+          "source": "random"
+        },
+        {
+          "time": 64.55,
+          "p": [
+            -87,
+            3.3681958465922897,
+            -12
+          ],
+          "number": 5,
+          "source": "timed"
+        },
+        {
+          "time": 85.53333333333333,
+          "p": [
+            77.21580545604229,
+            3.101558045844458,
+            2.276032254099846
+          ],
+          "number": 6,
+          "source": "random"
+        },
+        {
+          "time": 86.35,
+          "p": [
+            -90,
+            3.1603977940664745,
+            27
+          ],
+          "number": 7,
+          "source": "timed"
+        },
+        {
+          "time": 91.36666666666666,
+          "p": [
+            93.334113702178,
+            3.1814311192695763,
+            11.045515030622482
+          ],
+          "number": 8,
+          "source": "random"
+        }
+      ],
+      "archive": "survey-238.json.gz",
+      "sha256": "6081bbb83c0e983ae0d2fdd49d298d02d5b66e2f012383e3bb22e39a5cecd48a"
+    },
+    {
+      "schema": "risknav-live-4",
+      "scene": "survey",
+      "profile": "survey",
+      "sceneSeed": 80501,
+      "taskSeed": 1024,
+      "mode": "guard",
+      "model": {
+        "version": "fpv-4-local",
+        "seed": 359,
+        "steps": 3407872,
+        "noHistory": false
+      },
+      "controlHz": 10,
+      "physicsHz": 60,
+      "status": "flying",
+      "elapsed": 100,
+      "cap": 11,
+      "metres": 744.9202530826375,
+      "meanSpeed": 7.4492025308263745,
+      "peak": 11.007971083277114,
+      "minFree": 0.559871269397177,
+      "collisions": 0,
+      "interventions": 392,
+      "decisions": 1000,
+      "arrivals": 4,
+      "failed": 0,
+      "changed": 3,
+      "invalid": 0,
+      "job": "survey",
+      "requestedFrames": 6000,
+      "completed": true,
+      "frames": 6000,
+      "trees": 30,
+      "buildings": 104,
+      "movers": 4,
+      "area": "地图街巷",
+      "study": "local",
+      "filter": "original",
+      "gateChanges": 0,
+      "portals": 0,
+      "audit": {
+        "decisions": 1000,
+        "edits": 392,
+        "retained": 608,
+        "clearance": 392,
+        "progress": 0,
+        "contactForecast": 61,
+        "filtered": 1000,
+        "longest": 26,
+        "bursts": 73
+      },
+      "targets": [
+        {
+          "time": 0,
+          "p": [
+            90,
+            3.205321721566831,
+            -3
+          ],
+          "number": 1,
+          "source": "map"
+        },
+        {
+          "time": 25.566666666666666,
+          "p": [
+            -90,
+            3.1603977940664745,
+            27
+          ],
+          "number": 2,
+          "source": "return"
+        },
+        {
+          "time": 41.15,
+          "p": [
+            88,
+            3.311056351161586,
+            28
+          ],
+          "number": 3,
+          "source": "timed"
+        },
+        {
+          "time": 57.13333333333333,
+          "p": [
+            -57.99799261987209,
+            3.2372823294832447,
+            42.384683944284916
+          ],
+          "number": 4,
+          "source": "random"
+        },
+        {
+          "time": 64.55,
+          "p": [
+            -87,
+            3.3681958465922897,
+            -12
+          ],
+          "number": 5,
+          "source": "timed"
+        },
+        {
+          "time": 85.36666666666666,
+          "p": [
+            77.21580545604229,
+            3.101558045844458,
+            2.276032254099846
+          ],
+          "number": 6,
+          "source": "random"
+        },
+        {
+          "time": 86.35,
+          "p": [
+            -90,
+            3.1603977940664745,
+            27
+          ],
+          "number": 7,
+          "source": "timed"
+        },
+        {
+          "time": 91.46666666666667,
+          "p": [
+            93.334113702178,
+            3.1814311192695763,
+            11.045515030622482
+          ],
+          "number": 8,
+          "source": "random"
+        }
+      ],
+      "archive": "survey-359.json.gz",
+      "sha256": "9c9709c5edb5b859b0ee2fb37b130cc4bdd3977e0946d88f9b1a12360d013551"
+    }
+  ]
+}

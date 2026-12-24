@@ -9,6 +9,8 @@ city/textures/*.json text eol=lf
 reports/fpv/** -text
 docs/city/*.json text eol=lf
 docs/city/flight.js text eol=lf -diff whitespace=-blank-at-eol linguist-generated=true
+docs/city/packs/*.js text eol=lf -diff whitespace=-blank-at-eol linguist-generated=true
+docs/city/recordings.js text eol=lf -diff linguist-generated=true
 docs/lab.html text eol=lf linguist-generated=true
 docs/city/site.css text eol=lf
 docs/index.html text eol=lf

@@ -25,16 +25,17 @@ OBS = 72
 class BrowserVec(VecEnv):
     """One bulk write/read per policy tick; no drawing or recorded observations."""
 
-    def __init__(self, seed, blind):
+    def __init__(self, seed, blind, *, worker="rollouts.mjs", channels=OBS):
         n = HP["envs"]
+        self.channels = channels
         self.child = subprocess.Popen(
-            ["node", str(BASE / "rollouts.mjs"), str(n), str(seed), "blind" if blind else "full"],
+            ["node", str(BASE / worker), str(n), str(seed), "blind" if blind else "full"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=1 << 20)
         self.request = np.zeros(2+n*3, dtype="<f4")
         self.recent = deque(maxlen=1024)
         self.phase = 0
         self.extended = False
-        super().__init__(n, spaces.Box(-np.inf, np.inf, (OBS,), np.float32),
+        super().__init__(n, spaces.Box(-np.inf, np.inf, (channels,), np.float32),
                          spaces.Box(-1., 1., (3,), np.float32))
 
     def close(self):
@@ -47,30 +48,30 @@ class BrowserVec(VecEnv):
         self.request[:2] = (self.phase, initialize)
         self.child.stdin.write(self.request.tobytes())
         self.child.stdin.flush()
-        size = self.num_envs * (OBS+6) * 4
+        size = self.num_envs * (self.channels+6) * 4
         buf = self.child.stdout.read(size)
         if len(buf) != size:
             raise RuntimeError("JS environment exited early")
-        data = np.frombuffer(buf, dtype="<f4").reshape(self.num_envs, OBS+6)
+        data = np.frombuffer(buf, dtype="<f4").reshape(self.num_envs, self.channels+6)
         if not np.isfinite(data).all():
             raise RuntimeError("Non-finite observation")
         return data
 
     def reset(self):
-        return self._exchange(1)[:, :OBS].copy()
+        return self._exchange(1)[:, :self.channels].copy()
 
     def step_async(self, actions):
         self.request[2:] = actions.reshape(-1)
 
     def step_wait(self):
         data = self._exchange()
-        done = data[:, OBS+1] > 0
+        done = data[:, self.channels+1] > 0
         infos = [{} for _ in range(self.num_envs)]
         for i in np.where(done)[0]:
-            code, ret, length, near, switched = map(float, data[i, OBS+1:])
+            code, ret, length, near, switched = map(float, data[i, self.channels+1:])
             self.recent.append([code == 1, code == 2, code == 3, ret, length, near, switched])
             infos[i]["episode"] = dict(r=ret, l=int(length))
-        return data[:, :OBS].copy(), data[:, OBS].copy(), done, infos
+        return data[:, :self.channels].copy(), data[:, self.channels].copy(), done, infos
 
     def get_attr(self, attr_name, indices=None):
         if attr_name == "render_mode":

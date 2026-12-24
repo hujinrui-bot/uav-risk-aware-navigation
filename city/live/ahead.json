@@ -1,0 +1,20 @@
+{
+  "version": "fpv-4-ahead",
+  "seeds": [117,238,359],
+  "start": 12001, "variants": 20,
+  "validation": [25001,25002,25003],
+  "test": [92001,92002,92003,92004,92005,92006,92007,92008,92009,92010],
+  "caps": [5,8,11],
+  "checks": ["opposite","switch","near","special"],
+  "layouts": ["lanes","courts"],
+  "extra": 24,
+  "interval": 262144,
+  "budget": 1572864,
+  "lr": 0.00019,
+  "log_std": -1.62,
+  "entropy": 0.00015,
+  "gamma": 0.985,
+  "rollout_seed": 6600000,
+  "selection": "Rank positive checkpoints by .62*guided + .38*guard - .52*guard_rate + .022*guard_speed where method = (arrivals - .75*collisions) / n and guard_speed is episode mean m/s with failures scored as zero. Keep earliest in a tie. Select one demo seed using validation only. Compare all three on fresh cases. No retuning after test.",
+  "notes": "Single previously inspected survey is not a held-out sample. Candidate risks use current inertial state, static map, and measured actors. No privileged future trajectories or safer commands supplied to the actor."
+}

@@ -3,7 +3,7 @@ import {chromium} from "playwright-core";
 import {spawn} from "node:child_process";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
-import {root,report} from "./models.mjs";
+import {root,report,checksum} from "./models.mjs";
 
 const quick=process.argv.includes("--quick"),native=process.argv.includes("--native");
 const fullscreen=process.argv.includes("--fullscreen"),studio=process.argv.includes("--studio")||fullscreen;
@@ -33,7 +33,8 @@ function stats(xs){
   const pct=x=>sorted[Math.max(0,Math.ceil(x*sorted.length)-1)];
   return {n:xs.length,average:mean(xs),p50:pct(.50),p95:pct(.95),p99:pct(.99),max:pct(1)};
 }
-const run={browser:browser.version(),viewport:res,forced:!native,fullscreen,rows:[]};
+const run={browser:browser.version(),viewport:res,forced:!native,fullscreen,rows:[],
+  bundleSHA256:checksum(join(root,"docs/city/flight.js"))};
 mkdirSync(output,{recursive:true});
 try{
   const page=await browser.newPage({viewport:{width:res[0],height:res[1]},acceptDownloads:true});
@@ -48,7 +49,7 @@ try{
     return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
   });
   console.log(run.browser,run.gpu,res);
-  for(const scene of (districts?["plaza","tiandi","lanes"]:["tower","han"]))for(const quality of (quick?[1,0]:[0,1,2])){
+  for(const scene of (districts?["plaza","tiandi","lanes","survey","courts"]:["tower","han"]))for(const quality of (quick?[1,0]:[0,1,2])){
     await page.locator("#scene").selectOption(scene);
     await page.locator("#loading").waitFor({state:"hidden",timeout:60000});
     await page.locator("#quality").selectOption(String(quality));
@@ -63,15 +64,16 @@ try{
       const frame=()=>new Promise(r=>requestAnimationFrame(r));
       let t=await frame(),warm=t;
       while(t-warm<1100)t=await frame();
-      const read=()=>Number(document.getElementById("count").innerText.split("/")[1]);
-      const count=read(),first=t,times=[];
+      const read=()=>Number(document.getElementById("count").dataset.decisions);
+      const physics=()=>Number(document.getElementById("clock").dataset.frame);
+      const count=read(),frames=physics(),first=t,times=[];
       while(t-first<ms){
         const v=await frame();
         times.push(v-t);
         t=v;
       }
       const surface=document.getElementById("fpv");
-      return {times,controlTicks:read()-count,seconds:(t-first)/1000,surface:[surface.width,surface.height],
+      return {times,controlTicks:read()-count,physicsTicks:physics()-frames,seconds:(t-first)/1000,surface:[surface.width,surface.height],
         state:document.getElementById("state").innerText};
     },quick?2200:10000);
     const used=samples.slice(base);
@@ -92,7 +94,7 @@ try{
       dtMs:stats(data.times),inferenceMs:stats(info.logs.slice(5).map(d=>d.inferenceMs)),
       deviceMiB:stats(used.map(s=>s[0])),gpuLoad:stats(used.map(s=>s[1])),model:info.model,
       slow25:data.times.filter(dt=>dt>25).length,slow50:data.times.filter(dt=>dt>50).length,
-      physicsWallHz:data.controlTicks*6/data.seconds,simulatedSeconds:info.elapsed,profile:info.profile,sceneSeed:info.sceneSeed};
+      physicsWallHz:data.physicsTicks/data.seconds,simulatedSeconds:info.elapsed,profile:info.profile,sceneSeed:info.sceneSeed};
     console.log([scene,quality,metric.fps.toFixed(1),metric.dtMs.p95.toFixed(2),
       metric.dtMs.p99.toFixed(2),metric.deviceMiB?.max,metric.controlWallHz.toFixed(2)].join(" "));
     run.rows.push(metric);

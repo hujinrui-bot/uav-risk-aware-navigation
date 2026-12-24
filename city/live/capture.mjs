@@ -1,5 +1,6 @@
 import {liveMission} from "./missions.mjs";
 import {tour} from "./tours.mjs";
+import {surveyTour} from "./survey-tour.mjs";
 import {drawMap} from "./drawmap.mjs";
 import {liveView} from "./visual.mjs";
 import {loadActor} from "./navigator.mjs";
@@ -51,7 +52,8 @@ function instrument(ctx,flight,chart){
   ctx.drawImage(chart,1495,755,365,237);
   ctx.fillStyle="#ffffff59";ctx.fillRect(56,1018,1808,3);
   ctx.fillStyle=mint;ctx.fillRect(56,1018,1808*s.frame/frames,3);
-  label("远景 © OpenStreetMap 贡献者 · OpenFreeMap / OpenMapTiles     材质 Poly Haven · EZ Tree     合成试验区",56,1052,16,secondary);
+  label(w.profile==="survey"?"轮廓 © OpenStreetMap 贡献者 · OpenFreeMap / OpenMapTiles     材质 Poly Haven · EZ Tree     立面及交通为模拟":
+    "远景 © OpenStreetMap 贡献者 · OpenFreeMap / OpenMapTiles     材质 Poly Haven · EZ Tree     合成试验区",56,1052,16,secondary);
 }
 
 async function start(){
@@ -64,7 +66,7 @@ async function start(){
   document.body.appendChild(chart);
   window.capture=async ({job,seconds,bitrate,quality})=>{
     const fps=60;
-    const flight=localNet?tour(job,actor,seconds):liveMission(job,actor,seconds);
+    const flight=job==="survey"?surveyTour(actor,seconds):localNet?tour(job,actor,seconds):liveMission(job,actor,seconds);
     const {s}=flight.run;
     const map=drawMap(chart,()=>flight.run,()=>{});
     view.load(s.w,quality);
