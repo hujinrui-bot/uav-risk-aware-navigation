@@ -22,9 +22,13 @@ def verify(entry):
         if key in entry and hashlib.sha256(file.read_bytes()).hexdigest() != entry[key]:
             raise ValueError("Checksum mismatch: " + file.name)
     modes = ["--guided"] if entry.get("guided") else []
+    channels = 72
+    if entry.get("ahead"):
+        modes = ["--ahead"]
+        channels += json.loads((HERE / "ahead.json").read_bytes())["extra"]
     samples = json.loads(subprocess.check_output(["node", str(HERE / "parity.mjs"), str(actor), *modes]))
     obs, recorded = [np.array(x, dtype=np.float32) for x in zip(*samples)]
-    if len(samples) < 500 or obs.shape[1] != 72 or recorded.shape[1] != 3:
+    if len(samples) < 500 or obs.shape[1] != channels or recorded.shape[1] != 3:
         raise ValueError("Incomplete observation sample")
     model = PPO.load(policy, device="cpu")
     if model.num_timesteps != json.loads(actor.read_bytes())["steps"]:
@@ -42,11 +46,17 @@ def verify(entry):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke", action="store_true")
-    parser.add_argument("--study", choices=["dense", "subgoal", "local"])
+    parser.add_argument("--study", choices=["dense", "subgoal", "local", "ahead"])
     args = parser.parse_args()
     torch.set_num_threads(2)
     if args.smoke:
         verify({"subdir": "ppo-117"})
+    elif args.study == "ahead":
+        out = ROOT / "reports/fpv/ahead"
+        selection = json.loads((out / "selection.json").read_bytes())["selected"]
+        rows = [verify(dict(subdir=f"ahead/ppo-{item['seed']}", actorSha256=item["sha256"],
+                            policySha256=item["policySha256"], ahead=True)) for item in selection]
+        (out / "parity.json").write_text(json.dumps(rows, indent=2)+"\n", encoding="ascii")
     elif args.study:
         out = ROOT / "reports/fpv" / args.study
         meta = json.loads((out / "models.json").read_bytes())
