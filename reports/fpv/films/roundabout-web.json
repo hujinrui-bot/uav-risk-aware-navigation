@@ -1,0 +1,14 @@
+{
+  "job": "roundabout",
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "frames": 6000,
+  "seconds": 100,
+  "source": "c7fc396b394003ffbf7309befc40ca63693f646c6f8485f6c5c40361edf0032e",
+  "sha256": "43727b890ed381a126290b4a863279ed167d4c20d68a863201d947b5172ac017",
+  "poster": "63422b6d78fca39de947aa679fce2076f2541d8e71a85ea4a1deb1ff06e1ec66",
+  "bytes": 38490896,
+  "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 1280x720, 3073 kb/s, 60 fps, 60 tbr, 15360 tbn (default)",
+  "fullDecode": true
+}
