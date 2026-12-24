@@ -51,7 +51,7 @@ main {max-width:1320px;width:100%;margin:0 auto}
     template = read("web/index.html")
     template = template.replace('<link rel="stylesheet" href="/style.css">', "<style>"+read("web/style.css")+"</style>")
     template = template.replace('<link rel="stylesheet" href="/flight.css">', "<style>"+read("web/flight.css")+extra+"</style>")
-    template = template.replace('<script src="/app.js" defer></script>', "")
+    template = template.replace('  <script src="/app.js" defer></script>', "")
     template = template.replace("</nav>", '<a href="https://github.com/hujinrui-bot/uav-risk-aware-navigation">源代码与复算</a></nav>')
     bootstrap = """
     (async () => {
@@ -71,7 +71,7 @@ main {max-width:1320px;width:100%;margin:0 auto}
     """
     script = bootstrap.replace("ARCHIVED_BYTES", encoded).replace("APPLICATION",read("web/app.js"))
     template = template.replace("</body>", "<script>"+script+"</script></body>")
-    (ROOT/"docs/index.html").write_text(template,encoding="utf-8")
+    (ROOT/"docs/lab.html").write_text(template,encoding="utf-8")
 
 
 if __name__ == "__main__":

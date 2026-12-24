@@ -1,0 +1,1309 @@
+[
+  {
+    "groups": {
+      "guided": {
+        "arrived": 176,
+        "collision": 41,
+        "timeout": 23,
+        "unreachable": 0,
+        "decisions": 65843,
+        "edits": 0,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 42,
+            "collision": 6,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10659,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "han": {
+            "arrived": 41,
+            "collision": 6,
+            "timeout": 1,
+            "unreachable": 0,
+            "decisions": 13121,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "plaza": {
+            "arrived": 44,
+            "collision": 4,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11365,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "tiandi": {
+            "arrived": 40,
+            "collision": 8,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12471,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "lanes": {
+            "arrived": 9,
+            "collision": 17,
+            "timeout": 22,
+            "unreachable": 0,
+            "decisions": 18227,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          }
+        },
+        "intervention": 0,
+        "score": 0.6649999999999999
+      },
+      "guard": {
+        "arrived": 240,
+        "collision": 0,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 62087,
+        "edits": 12278,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11174,
+            "edits": 1816,
+            "episodes": 48,
+            "intervention": 0.16252013603006982
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12159,
+            "edits": 946,
+            "episodes": 48,
+            "intervention": 0.07780245085944568
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11273,
+            "edits": 904,
+            "episodes": 48,
+            "intervention": 0.08019160826754192
+          },
+          "tiandi": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12608,
+            "edits": 1828,
+            "episodes": 48,
+            "intervention": 0.14498730964467005
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 14873,
+            "edits": 6784,
+            "episodes": 48,
+            "intervention": 0.45612855509984535
+          }
+        },
+        "intervention": 0.1977547634770564,
+        "score": 1
+      }
+    },
+    "arrived": 416,
+    "collision": 41,
+    "timeout": 23,
+    "score": 0.6656929993396362,
+    "episodes": 480,
+    "additional_steps": 0,
+    "seconds": 26.107,
+    "source_sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "optimizer": {}
+  },
+  {
+    "groups": {
+      "guided": {
+        "arrived": 191,
+        "collision": 42,
+        "timeout": 7,
+        "unreachable": 0,
+        "decisions": 56093,
+        "edits": 0,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 41,
+            "collision": 7,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10013,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "han": {
+            "arrived": 45,
+            "collision": 3,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11913,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "plaza": {
+            "arrived": 46,
+            "collision": 2,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10647,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "tiandi": {
+            "arrived": 45,
+            "collision": 3,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11967,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "lanes": {
+            "arrived": 14,
+            "collision": 27,
+            "timeout": 7,
+            "unreachable": 0,
+            "decisions": 11553,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          }
+        },
+        "intervention": 0,
+        "score": 0.7258333333333333
+      },
+      "guard": {
+        "arrived": 240,
+        "collision": 0,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 60197,
+        "edits": 7890,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10699,
+            "edits": 1277,
+            "episodes": 48,
+            "intervention": 0.11935694924759323
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11807,
+            "edits": 510,
+            "episodes": 48,
+            "intervention": 0.04319471499957652
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10851,
+            "edits": 681,
+            "episodes": 48,
+            "intervention": 0.06275919270113353
+          },
+          "tiandi": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12149,
+            "edits": 1303,
+            "episodes": 48,
+            "intervention": 0.1072516256482015
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 14691,
+            "edits": 4119,
+            "episodes": 48,
+            "intervention": 0.28037574024913214
+          }
+        },
+        "intervention": 0.13106965463395187,
+        "score": 1
+      }
+    },
+    "arrived": 431,
+    "collision": 42,
+    "timeout": 7,
+    "score": 0.7393257450537403,
+    "episodes": 480,
+    "additional_steps": 262144,
+    "seconds": 154.807,
+    "source_sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "optimizer": {
+      "train/entropy_loss": -0.48429,
+      "train/value_loss": 202.0906858,
+      "train/approx_kl": 0.0067719,
+      "train/clip_fraction": 0.093042,
+      "train/explained_variance": 0.8087296,
+      "train/std": 0.2848676
+    }
+  },
+  {
+    "groups": {
+      "guided": {
+        "arrived": 235,
+        "collision": 5,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 57960,
+        "edits": 0,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 44,
+            "collision": 4,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10046,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11563,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10558,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "tiandi": {
+            "arrived": 47,
+            "collision": 1,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11764,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 14029,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          }
+        },
+        "intervention": 0,
+        "score": 0.9708333333333333
+      },
+      "guard": {
+        "arrived": 240,
+        "collision": 0,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 58712,
+        "edits": 5975,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10603,
+            "edits": 1141,
+            "episodes": 48,
+            "intervention": 0.10761105347543148
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11617,
+            "edits": 349,
+            "episodes": 48,
+            "intervention": 0.030042179564431438
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10736,
+            "edits": 676,
+            "episodes": 48,
+            "intervention": 0.06296572280178837
+          },
+          "tiandi": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11930,
+            "edits": 1034,
+            "episodes": 48,
+            "intervention": 0.08667225481978207
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 13826,
+            "edits": 2775,
+            "episodes": 48,
+            "intervention": 0.20070880948936787
+          }
+        },
+        "intervention": 0.10176795203706226,
+        "score": 1
+      }
+    },
+    "arrived": 475,
+    "collision": 5,
+    "timeout": 0,
+    "score": 0.9353824601444338,
+    "episodes": 480,
+    "additional_steps": 524288,
+    "seconds": 269.861,
+    "source_sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "optimizer": {
+      "train/entropy_loss": 0.020759,
+      "train/value_loss": 85.1095792,
+      "train/approx_kl": 0.0097797,
+      "train/clip_fraction": 0.1286865,
+      "train/explained_variance": 0.7430913,
+      "train/std": 0.2427098
+    }
+  },
+  {
+    "groups": {
+      "guided": {
+        "arrived": 234,
+        "collision": 6,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 56243,
+        "edits": 0,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 44,
+            "collision": 4,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10056,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11413,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "plaza": {
+            "arrived": 47,
+            "collision": 1,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10224,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "tiandi": {
+            "arrived": 47,
+            "collision": 1,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11596,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12954,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          }
+        },
+        "intervention": 0,
+        "score": 0.965
+      },
+      "guard": {
+        "arrived": 240,
+        "collision": 0,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 57714,
+        "edits": 5352,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10585,
+            "edits": 1054,
+            "episodes": 48,
+            "intervention": 0.09957487009919698
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11514,
+            "edits": 359,
+            "episodes": 48,
+            "intervention": 0.03117943373284697
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10683,
+            "edits": 700,
+            "episodes": 48,
+            "intervention": 0.06552466535617336
+          },
+          "tiandi": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11839,
+            "edits": 938,
+            "episodes": 48,
+            "intervention": 0.07922966466762396
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 13093,
+            "edits": 2301,
+            "episodes": 48,
+            "intervention": 0.1757427633086382
+          }
+        },
+        "intervention": 0.09273313234223932,
+        "score": 1
+      }
+    },
+    "arrived": 474,
+    "collision": 6,
+    "timeout": 0,
+    "score": 0.9348020844162594,
+    "episodes": 480,
+    "additional_steps": 786432,
+    "seconds": 382.401,
+    "source_sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "optimizer": {
+      "train/entropy_loss": 0.4347881,
+      "train/value_loss": 85.9496295,
+      "train/approx_kl": 0.009673,
+      "train/clip_fraction": 0.129541,
+      "train/explained_variance": 0.5535221,
+      "train/std": 0.2155073
+    }
+  },
+  {
+    "groups": {
+      "guided": {
+        "arrived": 229,
+        "collision": 11,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 55697,
+        "edits": 0,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 41,
+            "collision": 7,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 9689,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11389,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "plaza": {
+            "arrived": 45,
+            "collision": 3,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10100,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "tiandi": {
+            "arrived": 47,
+            "collision": 1,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11610,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12909,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          }
+        },
+        "intervention": 0,
+        "score": 0.9358333333333333
+      },
+      "guard": {
+        "arrived": 240,
+        "collision": 0,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 57665,
+        "edits": 5269,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10537,
+            "edits": 972,
+            "episodes": 48,
+            "intervention": 0.09224636993451646
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11500,
+            "edits": 377,
+            "episodes": 48,
+            "intervention": 0.03278260869565217
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10779,
+            "edits": 795,
+            "episodes": 48,
+            "intervention": 0.0737545226829947
+          },
+          "tiandi": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11814,
+            "edits": 879,
+            "episodes": 48,
+            "intervention": 0.074403250380904
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 13035,
+            "edits": 2246,
+            "episodes": 48,
+            "intervention": 0.17230533179900268
+          }
+        },
+        "intervention": 0.09137258302263071,
+        "score": 1
+      }
+    },
+    "arrived": 469,
+    "collision": 11,
+    "timeout": 0,
+    "score": 0.9134985151304952,
+    "episodes": 480,
+    "additional_steps": 1048576,
+    "seconds": 499.375,
+    "source_sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "optimizer": {
+      "train/entropy_loss": 0.8635598,
+      "train/value_loss": 69.1541335,
+      "train/approx_kl": 0.0094256,
+      "train/clip_fraction": 0.1047852,
+      "train/explained_variance": 0.6083555,
+      "train/std": 0.1911352
+    }
+  },
+  {
+    "groups": {
+      "guided": {
+        "arrived": 228,
+        "collision": 12,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 55077,
+        "edits": 0,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 41,
+            "collision": 7,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 9832,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11379,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "plaza": {
+            "arrived": 44,
+            "collision": 4,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 9472,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "tiandi": {
+            "arrived": 47,
+            "collision": 1,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11537,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12857,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          }
+        },
+        "intervention": 0,
+        "score": 0.9299999999999999
+      },
+      "guard": {
+        "arrived": 240,
+        "collision": 0,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 57562,
+        "edits": 4758,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10559,
+            "edits": 939,
+            "episodes": 48,
+            "intervention": 0.0889288758405152
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11499,
+            "edits": 430,
+            "episodes": 48,
+            "intervention": 0.03739455604835203
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10669,
+            "edits": 772,
+            "episodes": 48,
+            "intervention": 0.07235917143124941
+          },
+          "tiandi": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11781,
+            "edits": 864,
+            "episodes": 48,
+            "intervention": 0.07333842627960276
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 13054,
+            "edits": 1753,
+            "episodes": 48,
+            "intervention": 0.13428834073847096
+          }
+        },
+        "intervention": 0.08265869844689204,
+        "score": 1
+      }
+    },
+    "arrived": 468,
+    "collision": 12,
+    "timeout": 0,
+    "score": 0.9127833466523053,
+    "episodes": 480,
+    "additional_steps": 1310720,
+    "seconds": 611.382,
+    "source_sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "optimizer": {
+      "train/entropy_loss": 1.1960778,
+      "train/value_loss": 71.9771166,
+      "train/approx_kl": 0.0112517,
+      "train/clip_fraction": 0.1484619,
+      "train/explained_variance": 0.5695391,
+      "train/std": 0.1739838
+    }
+  },
+  {
+    "groups": {
+      "guided": {
+        "arrived": 229,
+        "collision": 11,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 55077,
+        "edits": 0,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 43,
+            "collision": 5,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 9850,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11389,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "plaza": {
+            "arrived": 43,
+            "collision": 5,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 9421,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "tiandi": {
+            "arrived": 47,
+            "collision": 1,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11571,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12846,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          }
+        },
+        "intervention": 0,
+        "score": 0.9358333333333333
+      },
+      "guard": {
+        "arrived": 240,
+        "collision": 0,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 57600,
+        "edits": 5056,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10550,
+            "edits": 927,
+            "episodes": 48,
+            "intervention": 0.08786729857819905
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11504,
+            "edits": 428,
+            "episodes": 48,
+            "intervention": 0.037204450625869266
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10680,
+            "edits": 806,
+            "episodes": 48,
+            "intervention": 0.07546816479400749
+          },
+          "tiandi": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11838,
+            "edits": 900,
+            "episodes": 48,
+            "intervention": 0.07602635580334516
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 13028,
+            "edits": 1995,
+            "episodes": 48,
+            "intervention": 0.15313171630334663
+          }
+        },
+        "intervention": 0.08777777777777777,
+        "score": 1
+      }
+    },
+    "arrived": 469,
+    "collision": 11,
+    "timeout": 0,
+    "score": 0.9150083333333333,
+    "episodes": 480,
+    "additional_steps": 1572864,
+    "seconds": 728.214,
+    "source_sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "optimizer": {
+      "train/entropy_loss": 1.506492,
+      "train/value_loss": 63.5837273,
+      "train/approx_kl": 0.0113991,
+      "train/clip_fraction": 0.1650146,
+      "train/explained_variance": 0.6281782,
+      "train/std": 0.1591566
+    }
+  },
+  {
+    "groups": {
+      "guided": {
+        "arrived": 229,
+        "collision": 11,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 55284,
+        "edits": 0,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 41,
+            "collision": 7,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 9806,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11376,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "plaza": {
+            "arrived": 45,
+            "collision": 3,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 9723,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "tiandi": {
+            "arrived": 47,
+            "collision": 1,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11574,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12805,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          }
+        },
+        "intervention": 0,
+        "score": 0.9358333333333333
+      },
+      "guard": {
+        "arrived": 240,
+        "collision": 0,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 57585,
+        "edits": 5012,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10513,
+            "edits": 906,
+            "episodes": 48,
+            "intervention": 0.0861790164558166
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11494,
+            "edits": 456,
+            "episodes": 48,
+            "intervention": 0.03967287280320167
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10763,
+            "edits": 876,
+            "episodes": 48,
+            "intervention": 0.08138994704078789
+          },
+          "tiandi": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11815,
+            "edits": 885,
+            "episodes": 48,
+            "intervention": 0.07490478205670757
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 13000,
+            "edits": 1889,
+            "episodes": 48,
+            "intervention": 0.1453076923076923
+          }
+        },
+        "intervention": 0.08703655465833117,
+        "score": 1
+      }
+    },
+    "arrived": 469,
+    "collision": 11,
+    "timeout": 0,
+    "score": 0.915319647043501,
+    "episodes": 480,
+    "additional_steps": 1835008,
+    "seconds": 838.718,
+    "source_sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "optimizer": {
+      "train/entropy_loss": 1.7563597,
+      "train/value_loss": 57.9620586,
+      "train/approx_kl": 0.0112046,
+      "train/clip_fraction": 0.1615723,
+      "train/explained_variance": 0.7059261,
+      "train/std": 0.1490894
+    }
+  },
+  {
+    "groups": {
+      "guided": {
+        "arrived": 229,
+        "collision": 11,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 55306,
+        "edits": 0,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 42,
+            "collision": 6,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 9840,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11382,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "plaza": {
+            "arrived": 45,
+            "collision": 3,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 9720,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "tiandi": {
+            "arrived": 46,
+            "collision": 2,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11495,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 12869,
+            "edits": 0,
+            "episodes": 48,
+            "intervention": 0
+          }
+        },
+        "intervention": 0,
+        "score": 0.9358333333333333
+      },
+      "guard": {
+        "arrived": 240,
+        "collision": 0,
+        "timeout": 0,
+        "unreachable": 0,
+        "decisions": 57663,
+        "edits": 4934,
+        "episodes": 240,
+        "by": {
+          "tower": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10626,
+            "edits": 981,
+            "episodes": 48,
+            "intervention": 0.09232072275550536
+          },
+          "han": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11477,
+            "edits": 372,
+            "episodes": 48,
+            "intervention": 0.032412651389735994
+          },
+          "plaza": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 10687,
+            "edits": 833,
+            "episodes": 48,
+            "intervention": 0.0779451670253579
+          },
+          "tiandi": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 11819,
+            "edits": 903,
+            "episodes": 48,
+            "intervention": 0.07640240291056773
+          },
+          "lanes": {
+            "arrived": 48,
+            "collision": 0,
+            "timeout": 0,
+            "unreachable": 0,
+            "decisions": 13054,
+            "edits": 1845,
+            "episodes": 48,
+            "intervention": 0.14133598896889843
+          }
+        },
+        "intervention": 0.08556613426287221,
+        "score": 1
+      }
+    },
+    "arrived": 469,
+    "collision": 11,
+    "timeout": 0,
+    "score": 0.9159372236095937,
+    "episodes": 480,
+    "additional_steps": 2097152,
+    "seconds": 950.625,
+    "source_sha256": "866798a88fa4a168264d203474e92569a3f0a34446360a0cd3c28108bf65681b",
+    "optimizer": {
+      "train/entropy_loss": 1.9920303,
+      "train/value_loss": 69.9300509,
+      "train/approx_kl": 0.0099836,
+      "train/clip_fraction": 0.1477539,
+      "train/explained_variance": 0.6085228,
+      "train/std": 0.1391644
+    }
+  }
+]

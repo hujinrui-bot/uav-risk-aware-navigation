@@ -27,10 +27,11 @@ CONTROLLERS = {
     "ppo": "PPO 策略", "ppo_filter": "PPO + 安全过滤", "ppo_guided": "PPO + 路线引导",
 }
 MODES = ("baseline", "risk")
-STATIC = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"),
+STATIC = {"/lab.html": ("index.html", "text/html"),
           "/app.js": ("app.js", "text/javascript"), "/style.css": ("style.css", "text/css"),
           "/flight.css": ("flight.css", "text/css")}
 TELEMETRY_FILES = {
+    "/index.html": "text/html", "/city/flight.js": "text/javascript", "/city/site.css": "text/css",
     "/telemetry.html": "text/html", "/telemetry.css": "text/css",
     "/telemetry.js": "text/javascript", "/results/telemetry/windows.js": "text/javascript",
     **{f"/icons/{icon}.svg": "image/svg+xml" for icon in (
@@ -343,7 +344,7 @@ def create_server(app, port=8792, host="127.0.0.1"):
             self.send_header("Content-Length", str(len(payload)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+            self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
             if download:
                 self.send_header("Content-Disposition", f'attachment; filename="{download}.json"')
             self.end_headers()
@@ -385,6 +386,8 @@ def create_server(app, port=8792, host="127.0.0.1"):
                     except (ValueError, UnicodeError, RecursionError) as error:
                         raise APIError("请求不是有效的 JSON 对象") from error
                     self._reply(201, app.simulate(value, compare=path == "/api/compare"))
+                elif path == "/":
+                    self._reply(200, (ROOT / "docs/index.html").read_bytes(), "text/html")
                 elif path in STATIC:
                     name, content_type = STATIC[path]
                     self._reply(200, (ROOT / "web" / name).read_bytes(), content_type)

@@ -1,0 +1,121 @@
+{
+  "family": "local",
+  "maps": [
+    91001,
+    91002,
+    91003,
+    91004,
+    91005,
+    91006,
+    91007,
+    91008,
+    91009,
+    91010
+  ],
+  "episodes": 4200,
+  "selection": "fa38c3e55de42004bfe238e4c7cf28f7db8345f65811cebbfcce38d00c726e0e",
+  "perTask": 7,
+  "table": "731a713b5d95119eba42e5da48c6b6d8278d632a66977e910a77d31a71157a32",
+  "tasks": "de63dbc551c1c8a91d750ec01c33389aecc6f3c3857a69f46da2ba22f5137144",
+  "models": [
+    [
+      "geo",
+      0,
+      0
+    ],
+    [
+      "guided",
+      117,
+      2097152
+    ],
+    [
+      "guard",
+      117,
+      2097152
+    ],
+    [
+      "guided",
+      238,
+      3145728
+    ],
+    [
+      "guard",
+      238,
+      3145728
+    ],
+    [
+      "guided",
+      359,
+      3407872
+    ],
+    [
+      "guard",
+      359,
+      3407872
+    ]
+  ],
+  "logs": {
+    "tower-91001.json.gz": "0d351afb97efc27be90b610333734b35a28cf71df3e329fb867da6cdabcb2e5c",
+    "tower-91002.json.gz": "b4d42ee65d2b7f5a2dd42043af64144ca7fd48f033d778d3b5ff6418611274fa",
+    "tower-91003.json.gz": "ce7131f9ab9f2fb9884017659f9b6ba87bdc2e2f7c883f2cbf581589ac23436c",
+    "tower-91004.json.gz": "a0d5cba82298e5d1678ffcfcac15298b0fc1d2ff2a1547b7f0f8658b11a224e9",
+    "tower-91005.json.gz": "e174cb0b16070884b7724ddd756df434ec0ef845bd398de15e808d7e9309001a",
+    "tower-91006.json.gz": "97fe4f62c2ff60ffa59271ce65b680068b4733f4df9aab3f2701584202088308",
+    "tower-91007.json.gz": "4f1b1c75629c2bdd31f06ee01bed0a353480104ee866e597d4a147610cb3ada4",
+    "tower-91008.json.gz": "719a328e8187218d78c4a9ee72b9b9486a9e0107bb2272128e2528ae814a8a58",
+    "tower-91009.json.gz": "343367650458d1d68ede0e389e44f82bbd842313f6fe2de29d84a5ab14d64595",
+    "tower-91010.json.gz": "465548617e39bf2cb37823bc953e3bf6074c41e9242a1860738a26b1cda4ed20",
+    "han-91001.json.gz": "d6a198124c588084d8241c760d73cdf53c081c1af2450c9a63c3f6a07f06fcec",
+    "han-91002.json.gz": "6500153d439931c02b835863c0babec898e8111bf36407395306be3f4247df1c",
+    "han-91003.json.gz": "3b36ad7a4e852fd6d6d19375540e7a38684b6c9164e73502740bafdf8687c4df",
+    "han-91004.json.gz": "8f7cf318a66353eda25f7f24950af0e66596609803d4ffd93c4dcf745a36c93b",
+    "han-91005.json.gz": "142525f5c5e01d34a59ab20e51e02ee1620d9cf70a9157e76270421a8f79bd64",
+    "han-91006.json.gz": "24f4a22f6df866a3bc4b67403c5e920729416e3a1345399a2067aef12fc74e31",
+    "han-91007.json.gz": "46482bcfb6c2c6a59687aca79efa28fc985ef8b142a5c393345becd993e2ec7b",
+    "han-91008.json.gz": "73b401e5bba6fbcb838ca3270d9c329144686c93f23aa961bfd78d3e2cd3f531",
+    "han-91009.json.gz": "90c818f8d23acc820d48fb0e392d815ffb4780c6bdb048df92fdad6e82d7afc9",
+    "han-91010.json.gz": "7ca782c8941322f41ecc4f8bddfb6b4573af6608ba78c58b3952a799ec0ac890",
+    "plaza-91001.json.gz": "f4379c5f73400a1910dd51949d0eb1f000d9f7cfeab72e15a7f4347cc6f08002",
+    "plaza-91002.json.gz": "43c3ec0a65898436d450f566cb1943fec0bfa776f9565dbccf16aa10c8a06eab",
+    "plaza-91003.json.gz": "7e35b79d192c6d3e2ca8b8bbb9d6aeb7412ba7fdb00ed1947dee0f6e4aa1e4b3",
+    "plaza-91004.json.gz": "3f26523bbb883cb63c03137e572bb9ed6e761154f589a13bf42cac8af47b1344",
+    "plaza-91005.json.gz": "6228c3dcc56e67b163523c8cdad86181a3b4f15dff61bbe9eeeb2e1ce3f58964",
+    "plaza-91006.json.gz": "bfcc01ba490f8df290e504fdbab53cd4274ac8319c3f1bc1081a144489a11c30",
+    "plaza-91007.json.gz": "885f2086a46988383afecbbdeb121c5af9aa6a68d3fba0a0ef96b797550da5cb",
+    "plaza-91008.json.gz": "6056bb8b5c07e67fd831de1d98e6fd7c891f3c13f28f6278f9a18fed18b63be5",
+    "plaza-91009.json.gz": "60edefc904e6ba77bf9fe2596f191b1f1aed00a9ed8cca6f35c9ef5b2605ab65",
+    "plaza-91010.json.gz": "8b461413e7651deaea2ac716baef06a4830b4c5423a29cf22aee35f84a88c685",
+    "tiandi-91001.json.gz": "3f133b1df2a54a13e556beceaefb4cff7850fa19ddfa3bf963bb9ac38b337320",
+    "tiandi-91002.json.gz": "139a0a839b969d53ae21fdae068b5637419bea7bf5c97df31ca97152bb05edce",
+    "tiandi-91003.json.gz": "1f9ead984834be7180f37d1e7c71bf5468ef2e30509f2daaef3e3a8549a845bc",
+    "tiandi-91004.json.gz": "11a88cb371e44b325f8f7472b1d4514bfe30cbcaa350dcc09f22540c1db1ea00",
+    "tiandi-91005.json.gz": "36c2ecc597d8a8268d67817f09cf11b7361edfd1c77cb2ae3bc2c97a535f393d",
+    "tiandi-91006.json.gz": "c4f240d7c508694109f3aeeb6ef8f7512a32f21592d2574f2052695a54a7cb52",
+    "tiandi-91007.json.gz": "f83a8340336f58e06e14f1d1618fc177acb0cdc2da387cfc35191663eb13b028",
+    "tiandi-91008.json.gz": "b47614d72bd460a3df1bf1fadafed0889ba76cd1ecc1b338177fe1b454d69df9",
+    "tiandi-91009.json.gz": "9696618a7ade038e90ca8dc1429098609688b8c8911e62f8376ae3e974e6686d",
+    "tiandi-91010.json.gz": "5ab458e1b554f56f70194e5e7c7a317864046b86ea7ef3450a1588f52817c881",
+    "lanes-91001.json.gz": "e4ade72be54ae31b7c278f7466b1b8aa0c8d66e94a6bc9cb68e9721b130b2764",
+    "lanes-91002.json.gz": "61f0a3d87421fd02353a15be463ddce63eefb10e59c2ab0ae697ef25792dcaab",
+    "lanes-91003.json.gz": "3391c15147a79cde463dac2e4e4426f394425a205b0870f83f6d665d0b2da212",
+    "lanes-91004.json.gz": "6092910ac4144585f84a60981b930c765e7b818b76598306b5fba6affdc23a6e",
+    "lanes-91005.json.gz": "0e25554b7b290a5556bf2e66d23d9fe867eca724e0c0d7fc6f311157dad7384d",
+    "lanes-91006.json.gz": "f9d5add4d3ae52a016ef54704f0ce357d051f9c1ee7aa2d5e006bcbdaa61c52a",
+    "lanes-91007.json.gz": "9c8ac708ce8479c694fa3c796abc7a64180ac1cd778b7fc3e0d7216c64c8d866",
+    "lanes-91008.json.gz": "64bdeadd74b22a153e57debbee33f6785963a532c9952f8b2e38fda3b4364705",
+    "lanes-91009.json.gz": "3f6504f28117055b3225f8036a7218d7ad780ad76c560a1888620125c8655494",
+    "lanes-91010.json.gz": "3f0dc568a1a73a6d480427be1d949a207eb80b45762ed82a6c5d92e7078916f4"
+  },
+  "sources": {
+    "district-protocol.json": "140d25ea924715e3c7e41f3c79dd8ffede76d49c567c238012c0ccf7b9bc03c1",
+    "district-trials.mjs": "40bcaffa41bcaa97c23dedc2cccbdfcd3866151ab9ecc78247835cd943f535c1",
+    "district-eval.mjs": "0aafbd7104d8f967bb35b3bee9e92fe6c661b4ab2f8ecb7ca9ebe5ddd9e3a9f1",
+    "districts.mjs": "4ac36bc2ca818c859af7dab27921041e333a5a5bb2d9b6fe5cdbc817e586cc1b",
+    "scene.mjs": "e8ea99e48873a424f1b20879d4582ebe2abcc5ce6eb4214f04c1cedf8584bea7",
+    "dynamics.mjs": "9c3da947c6624deabcd0c06ca142b8a31e86ef5f333a73dc24ef90331a91a67e",
+    "session.mjs": "2e53e5e31be6af6e287946fcfa8c1ea934b1859c6a4291b5f2b87ffb346b95fa",
+    "navigator.mjs": "98e6f9ad6dbce2e2afe7a33e324bb9ceb2e52e8ec2e958b1849a447b455ffa72",
+    "../world.mjs": "47fe8d8f29f1acc053ab7f4f9017ddd1bdd9e01bacd2ad37f0e44aa41db8b223",
+    "../../docs/city/lanes.json": "432f903f25888b5a07da3c4760e85018bd59d429cc48810ffab06fc478803eee"
+  }
+}

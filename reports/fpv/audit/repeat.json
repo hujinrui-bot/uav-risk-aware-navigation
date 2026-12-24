@@ -1,0 +1,41 @@
+{
+  "node": "v24.15.0",
+  "workers": 3,
+  "order": "reversed maps, tasks, modes and model seeds, fresh world per run",
+  "archives": {
+    "district": "bb08bef22725284dff0c84551df2418e5e11a5ec6d27d14b44ec2d170d5f191c",
+    "local": "c132303c70d7e8ac6c3d3e9e9631ba8074404443c7e9e1114a02687a1a52b0f3"
+  },
+  "audit": "672882f3b0b37b671754a8b03806978ca47216de7d922642979617f132261413",
+  "total": 13800,
+  "matching": 13799,
+  "outcomesChanged": 0,
+  "tolerance": "status and interventions exact, time and minimum clearance absolute error < 0.001",
+  "columns": [
+    "status",
+    "seconds",
+    "minFree",
+    "interventions",
+    "metres (audit only)"
+  ],
+  "differences": [
+    {
+      "family": "local",
+      "key": "tower.91002.opposite.8.geo.0",
+      "ok": false,
+      "actual": [
+        "arrived",
+        24.2,
+        0.8619804128571769,
+        8,
+        185.1208678513967
+      ],
+      "archived": [
+        "arrived",
+        24.133,
+        1.155,
+        8
+      ]
+    }
+  ]
+}

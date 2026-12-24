@@ -167,7 +167,8 @@ class PlanningHTTPTests(unittest.TestCase):
 
     def test_http_validation_static_allowlist_and_body_limits(self):
         self.assertEqual(self.request("GET", "/")[0], 200)
-        for path in ("/telemetry.html", "/telemetry.css", "/telemetry.js",
+        for path in ("/index.html", "/lab.html", "/city/flight.js", "/city/site.css",
+                     "/telemetry.html", "/telemetry.css", "/telemetry.js",
                      "/results/telemetry/windows.js", "/icons/play.svg"):
             self.assertEqual(self.request("GET", path)[0], 200)
         self.assertEqual(self.request("GET", "/runs/v102-ros1.json")[0], 404)

@@ -1,0 +1,23 @@
+[
+  {
+    "subdir": "local/ppo-117",
+    "steps": 2097152,
+    "observations": 1284,
+    "max_error": 1.7881393432617188e-07,
+    "mean_error": 2.1289244145350494e-08
+  },
+  {
+    "subdir": "local/ppo-238",
+    "steps": 3145728,
+    "observations": 1284,
+    "max_error": 1.7881393432617188e-07,
+    "mean_error": 2.388775754980088e-08
+  },
+  {
+    "subdir": "local/ppo-359",
+    "steps": 3407872,
+    "observations": 1284,
+    "max_error": 2.384185791015625e-07,
+    "mean_error": 3.067264131573211e-08
+  }
+]

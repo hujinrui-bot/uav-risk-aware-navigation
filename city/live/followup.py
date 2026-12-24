@@ -162,11 +162,48 @@ def make_index(study, d):
         assert sum(len(row[-1]) for row in payload["records"]) == d.interventions.sum()
     terminals = {f"{r.task}.{r.mode}.{r.seed}":
                  [r.end, round(r.elapsed, 3), round(r.minFree, 3), r.interventions] for r in d.itertuples()}
-    groups = {}
-    for mode, g in d.groupby("mode"):
-        groups[mode] = [len(g), g.success.mean(), g.collision.mean(), g.interventions.sum()/g.decisions.sum()]
-    data = dict(results=terminals, methods=groups)
+    def summary(rows):
+        return {mode: [len(g), g.success.mean(), g.collision.mean(), g.interventions.sum()/g.decisions.sum()]
+                for mode, g in rows.groupby("mode")}
+
+    data = dict(results=terminals, methods=summary(d),
+                scenes={scene: summary(g) for scene, g in d.groupby("scene")},
+                speeds={f"{scene}.{cap}": summary(g) for (scene, cap), g in d.groupby(["scene", "cap"])})
     (folder/"index.json").write_text(json.dumps(data, separators=(",", ":"))+"\n", encoding="ascii")
+
+
+def compare_geometry(a, b):
+    # The raw second measurement stays in local/episodes.csv. Aggregate the
+    # original baseline exactly once; never choose the better of two runs.
+    def geo(d):
+        return d[d["mode"] == "geo"].drop(columns="version").set_index("task").sort_index()
+
+    left, right = geo(a), geo(b)
+    pd.testing.assert_index_equal(left.index, right.index)
+    columns = ["map", "scene", "scenario", "cap", "seed", "end", "cause",
+               "scheduled", "changed", "invalid", "closed"]
+    pd.testing.assert_frame_equal(left[columns], right[columns])
+    differing = left.compare(right, result_names=("district", "local"))
+    if differing.empty:
+        return []
+    audit = read(OUT/"audit/repeat.json")
+    assert audit["total"] == len(a)+len(b) and not audit["outcomesChanged"]
+    for family in ("district", "local"):
+        assert checksum(OUT/family/"index.json") == audit["archives"][family]
+    recorded = {x["key"] for x in audit["differences"] if x["key"].endswith(".geo.0")}
+    assert recorded == {key+".geo.0" for key in differing.index}
+    rows = ["", "### 重复基线核对", "",
+            "两次几何运行的任务、成功判据和结局相同，以下连续量未能逐项复现。"
+            "第一次作为对照，第二次仍保留在本目录逐回合表。具体原因尚未确定。"
+            "另按相反顺序重建每张地图，并从实时入口复算全部记录，"
+            "见[核验明细](../audit/repeat.json)。", "",
+            "| 任务 | 轮次 | 耗时 (s) | 航程 (m) | 最小净空 (m) | 干预 |",
+            "|---|---|---:|---:|---:|---:|"]
+    for key in differing.index:
+        for group, table in [("原始对照", left), ("专项复测", right)]:
+            r = table.loc[key]
+            rows.append(f"| {key} | {group} | {r.elapsed:.4f} | {r.path:.4f} | {r.minFree:.4f} | {r.interventions} |")
+    return rows
 
 
 def summarize(study):
@@ -178,8 +215,7 @@ def summarize(study):
     if study == "local":
         match = collect("district")
         assert checksum(folder/"tasks.json") == checksum(OUT/"district"/"tasks.json")
-        pd.testing.assert_frame_equal(match[match["mode"] == "geo"].drop(columns="version").reset_index(drop=True),
-                                      d[d["mode"] == "geo"].drop(columns="version").reset_index(drop=True))
+        repeated = compare_geometry(match, d)
         d = pd.concat([match, d[d["mode"] != "geo"]], ignore_index=True)
         pairs += comparisons(d, "local", "base")
     elif study == "filter":
@@ -205,6 +241,7 @@ def summarize(study):
     if study == "local":
         lines += ["", "本页比较表合并了[旧模型的同题记录](../district/episodes.csv)和专项模型。"
                   "重复计算的几何结果只列一次。专项网络只用于给定子目标，不把裸策略结果归于专项网络。"]
+        lines += repeated
     if study in ("local", "dense", "subgoal"):
         curves(folder, study)
         lines += ["", "[检查点与哈希](models.json) · [训练记录](training.csv) · [导出校验](parity.json)",

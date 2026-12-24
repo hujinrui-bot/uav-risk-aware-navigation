@@ -1,0 +1,39 @@
+{
+  "version": "fpv-4-local",
+  "defaultSeed": 238,
+  "selection": "0.75*(guided arrival-0.4 collision)+0.25*(guard arrival-0.4 collision)-0.42*guard intervention. Max over positive steps. Higher validation score chooses exhibition seed; ties cheaper then lower seed. Never tune on final maps.",
+  "config": "a19584f2ac308766ca193e7f2a2cbce53023e27871fe038a2ee608428c283934",
+  "source": "2bd7e36a4b3e93ec63b8edba4b9a386a57e6ab8f6e8ad2adb97538dbea1891ff",
+  "validation": [
+    24001,
+    24002,
+    24003,
+    24004
+  ],
+  "selected": [
+    {
+      "seed": 117,
+      "steps": 2097152,
+      "base": 1310720,
+      "sha256": "d1135a71a1792328992ea5c8fe068deb5e1b29e5027b4717852a861d9320903b",
+      "policySha256": "136566e35d508d57f6a868eac6fd96cf7b3b0a49833d79c0fb80b3abae458040",
+      "score": 0.9200984474604155
+    },
+    {
+      "seed": 238,
+      "steps": 3145728,
+      "base": 2621440,
+      "sha256": "24a291a5b256a6aa71fa22936d281ddb9b2b79b031968e1166dc76ea2b94c704",
+      "policySha256": "e62bf6a3e92d751344a4ded5308ee6539e70a347eff84ba1e9624976042b5536",
+      "score": 0.9353824601444338
+    },
+    {
+      "seed": 359,
+      "steps": 3407872,
+      "base": 2359296,
+      "sha256": "a0dd1bf8979ea8de48a91a6eaf877111809ded152e5c5b29d1e55060f4f8d52a",
+      "policySha256": "fa3a94fca3fd6b701ebb9496ab2f2c48cc4d694618037dbcddc37501f994890c",
+      "score": 0.9227462026192412
+    }
+  ]
+}

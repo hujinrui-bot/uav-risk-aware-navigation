@@ -1,0 +1,13 @@
+{
+  "archives": {
+    "woodland-238.json.gz": "fdbd40f8e35b2f7284b6694ca6b34a8597273d12903da7ca02a3cc0b3751198c",
+    "waterfront-238.json.gz": "df29fb84033b99051c72aa36765c6795f605e5a19c3f79855edfad6d0738e9a5",
+    "roundabout-238.json.gz": "b4ea6d06accd0bdc800ad25223d597f0bdf8f8d546c45f4f9f4ab0e43dc52f2d",
+    "diversion-238.json.gz": "a0ae8b8585c75e3ab1f7a6abf5b4c9cb23dae7e892be220bc2519f91c8f6503e",
+    "housing-238.json.gz": "073383e18fe99d1aef56a3420dff78c2f2cd5278138237b9fd63babfe406d264",
+    "long-238.json.gz": "58f84840bf6a4b0c1533cbf31fc3f7cc4ac31bf06dda5ec8f9bd30f14b8a7291"
+  },
+  "source": "99d66c60f2ba458a7c71102b9cfe6ffc09999bf00f9a616e675e06ddae056a9c",
+  "selection": "fa38c3e55de42004bfe238e4c7cf28f7db8345f65811cebbfcce38d00c726e0e",
+  "results": "caeadc25c604ce92c8e6c75424588d813f2d9b4c23de09915013c02d5d656c40"
+}

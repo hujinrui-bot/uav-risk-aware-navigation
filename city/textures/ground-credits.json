@@ -1,0 +1,59 @@
+{
+  "grass": {
+    "page": "https://polyhaven.com/a/grass_bermuda_01",
+    "authors": {
+      "Rico Cilliers": "All"
+    },
+    "files": [
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_bermuda_01/grass_bermuda_01_1k.gltf",
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/grass_bermuda_01/grass_bermuda_01.bin",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_bermuda_01/grass_bermuda_01_diff_1k.jpg",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_bermuda_01/grass_bermuda_01_alpha_1k.jpg"
+    ],
+    "license": "CC0-1.0"
+  },
+  "fern": {
+    "page": "https://polyhaven.com/a/fern_02",
+    "authors": {
+      "Rob Tuytel": "scanning",
+      "Rico Cilliers": "modeling"
+    },
+    "files": [
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf",
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/fern_02/fern_02.bin",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_diff_1k.jpg",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_alpha_1k.jpg"
+    ],
+    "license": "CC0-1.0"
+  },
+  "earth": {
+    "page": "https://polyhaven.com/a/forest_floor",
+    "authors": {
+      "eye-candy.xyz": "All"
+    },
+    "files": [
+      "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_floor/forest_floor_nor_gl_1k.jpg"
+    ],
+    "license": "CC0-1.0"
+  },
+  "pavement": {
+    "page": "https://polyhaven.com/a/rectangular_paving",
+    "authors": {
+      "Dimitrios Savva": "All"
+    },
+    "files": [
+      "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_paving/rectangular_paving_nor_gl_1k.jpg"
+    ],
+    "license": "CC0-1.0"
+  },
+  "asphalt": {
+    "page": "https://polyhaven.com/a/asphalt_02",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "files": [
+      "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg"
+    ],
+    "license": "CC0-1.0"
+  }
+}
