@@ -1,0 +1,81 @@
+{
+  "schema": "risknav-live-4",
+  "scene": "survey",
+  "profile": "survey",
+  "sceneSeed": 80501,
+  "taskSeed": 1024,
+  "mode": "guard",
+  "model": {
+    "version": "fpv-4-local",
+    "seed": 238,
+    "steps": 3145728,
+    "noHistory": false
+  },
+  "controlHz": 10,
+  "physicsHz": 60,
+  "status": "flying",
+  "elapsed": 100,
+  "cap": 11,
+  "metres": 722.2667382467525,
+  "meanSpeed": 7.222667382467526,
+  "peak": 11.007107792165751,
+  "minFree": 0.5538268766249212,
+  "collisions": 0,
+  "interventions": 523,
+  "decisions": 1000,
+  "arrivals": 4,
+  "failed": 0,
+  "changed": 3,
+  "invalid": 0,
+  "job": "survey",
+  "requestedFrames": 6000,
+  "completed": true,
+  "frames": 6000,
+  "trees": 30,
+  "buildings": 104,
+  "movers": 4,
+  "area": "地图街巷",
+  "study": "local",
+  "filter": "original",
+  "gateChanges": 0,
+  "portals": 0,
+  "audit": {
+    "decisions": 1000,
+    "edits": 523,
+    "retained": 477,
+    "clearance": 523,
+    "progress": 0,
+    "contactForecast": 104,
+    "filtered": 1000,
+    "longest": 40,
+    "bursts": 72
+  },
+  "quality": 2,
+  "config": {
+    "codec": "avc1.64002a",
+    "width": 1920,
+    "height": 1080,
+    "avc": {
+      "format": "annexb"
+    },
+    "framerate": 60,
+    "bitrate": 18000000,
+    "hardwareAcceleration": "prefer-hardware",
+    "latencyMode": "realtime"
+  },
+  "wallSeconds": 45.992000000000004,
+  "bytes": 224697676,
+  "decode": {
+    "frames": 6000,
+    "seconds": 100,
+    "info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt709/bt709/iec61966-2-1, progressive), 1920x1080, 17973 kb/s, 60 fps, 60 tbr, 1200k tbn (default)",
+    "fullDecode": true
+  },
+  "parity": {
+    "decisions": 1000,
+    "maxAbsoluteError": 7.771561172376096e-16
+  },
+  "bundle": "9e9c720c9753a36a180522879e261e243341817a544c14be9ea688fed4b63c67",
+  "videoSha256": "c757b0aaae3b97909773f5c42e7af87e7363db83139de72e97ca096f202c62fa",
+  "traceSha256": "6657515a875916487b15d36a881c405405110c26d6fc0fa06ab9ae101940c7af"
+}
