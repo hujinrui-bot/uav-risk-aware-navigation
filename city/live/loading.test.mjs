@@ -35,9 +35,21 @@ try{
   await page.goto(url);
   await page.locator("#loading").waitFor({state:"hidden",timeout:24000});
   assert.equal(hits,2);assert.equal(launched,1);
+  assert.deepEqual(await page.evaluate(()=>["core","study","full","preview"].map(flightLoaded)),
+    [true,false,false,true]);
   await page.locator("#play").click();
   await page.waitForFunction(()=>Number(document.getElementById("count").dataset.decisions)>8);
   assert.ok(await page.locator("#model").innerText().then(x=>x.includes("PPO")));
+  await page.locator("#play").click();
+  const state=await page.locator("#clock").getAttribute("data-frame");
+  await page.locator("#quality").selectOption("2");
+  await page.waitForFunction(()=>flightLoaded("full")&&!document.getElementById("quality").disabled);
+  assert.equal(await page.locator("#quality").inputValue(),"2");
+  assert.equal(await page.locator("#clock").getAttribute("data-frame"),state);
+  await page.locator("#study").click();
+  await page.locator("#experiment").waitFor({state:"visible"});
+  assert.equal(await page.evaluate(()=>flightLoaded("study")),true);
+  await page.locator("#close").click();
   scenario="damaged";hits=0;
   await page.goto(url);
   await page.locator("#retry").waitFor({state:"visible",timeout:10000});
@@ -45,11 +57,12 @@ try{
   assert.match(await page.locator("#phase").innerText(),/data-0\.js/);
   assert.equal(await page.evaluate(()=>window.tainted),undefined);
   assert.equal(await page.locator("#play").isDisabled(),true);
-  assert.equal(launched,1);
+  // A browser may preload the renderer before data passes integrity checks.
+  assert.equal(await page.evaluate(()=>flightLoaded("core")),false);
   scenario="healthy";
   await page.locator("#retry").click();
   await page.locator("#loading").waitFor({state:"hidden",timeout:24000});
-  assert.equal(launched,2);
+  assert.ok(launched>=2);
   assert.equal(await page.locator("#scene").inputValue(),"survey");
   assert.deepEqual(errors,[]);
   console.log("Recovered from dropped part; corrupt part rejected; manual reload and inference OK.");

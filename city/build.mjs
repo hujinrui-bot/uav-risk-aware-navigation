@@ -29,8 +29,8 @@ const built=await build({
         if(dev)return {contents:"null",loader:"json"};
         const folder=resolve(root,"reports/fpv");
         const files=["district","local"].map(key=>JSON.parse(readFileSync(resolve(folder,key,"index.json"))));
-        return {contents:"export default {base:"+delivery.emit("district-trials",files[0])+
-          ",local:"+delivery.emit("local-trials",files[1])+"}",loader:"js"};
+        return {contents:"export default {get base(){return "+delivery.emit("district-trials",files[0],"study")+
+          "},get local(){return "+delivery.emit("local-trials",files[1],"study")+"}}",loader:"js"};
       });
       builder.onLoad({filter:/.*/,namespace:"weights"},()=>{
         const entries=plan.selected.map(entry=>{

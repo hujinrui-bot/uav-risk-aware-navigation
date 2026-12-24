@@ -1,6 +1,6 @@
 import {checkTrial} from "./trial.mjs";
-import test from "../../reports/fpv/test/index.json";
-import extra from "../../reports/fpv/additional/index.json";
+import getTest from "../../reports/fpv/test/index.json";
+import getExtra from "../../reports/fpv/additional/index.json";
 import config from "./config.json";
 import protocol from "./district-protocol.json";
 import {venues} from "./districts.mjs";
@@ -24,6 +24,7 @@ const kinds={direct:"远目标",reverse:"反向改点",cross:"连续三次改点
 const special={tower:"移动通道",han:"往返水岸",plaza:"跨岛改点",tiandi:"途中封路",lanes:"楼群穿巷"};
 
 export function inspector(start) {
+  const test=getTest(),extra=getExtra();
   const names=Object.fromEntries(Array.from($("mode").options,o=>[o.value,o.text]));
   const scenes={};
   if(archives){

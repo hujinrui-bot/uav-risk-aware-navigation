@@ -1,6 +1,6 @@
 import * as T from "three";
 import {kit,mesh,pi,vec,canvasTexture} from "../shapes.mjs";
-import {textures,prepareSurfaces} from "../surfaces.mjs";
+import {textures,prepareSurfaces,materialTexture} from "../surfaces.mjs";
 import {cinema} from "../cinema.mjs";
 import {architecture} from "../architecture.mjs";
 import {yellowCrane,theatre,galaxy} from "../landmarks.mjs";
@@ -26,7 +26,7 @@ const cached={};
 async function resources(){
   await Promise.all([prepareSurfaces(),...Object.entries({oak,ash,bark,barkN,barkR,aspen,pine,willow,willowN}).map(async ([id,url])=>{
     if(cached[id])return;
-    const map=await new T.TextureLoader().loadAsync(url);
+    const map=await materialTexture(url);
     map.wrapS=map.wrapT=T.RepeatWrapping;
     map.colorSpace=id.endsWith("N")||id==="barkR"?T.NoColorSpace:T.SRGBColorSpace;
     map.anisotropy=8;map.userData.shared=true;

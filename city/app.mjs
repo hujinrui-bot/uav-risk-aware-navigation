@@ -14,6 +14,7 @@ import {survey,streetFlight,starts} from "./live/survey.mjs";
 import {courts,courtFlight,courtNames} from "./live/courts.mjs";
 import {drawMap} from "./live/drawmap.mjs";
 import {liveView} from "./live/visual.mjs";
+import {refineTextures} from "./surfaces.mjs";
 import {distance,norm,clamp} from "./world.mjs";
 
 const $=id=>document.getElementById(id);
@@ -69,7 +70,8 @@ function release(){
   const item=$("layout").selectedOptions[0];
   item.text="自由任务 · "+run.s.w.seed;
 }
-const experiments=inspector(config=>{
+let experiments;
+function launch(config){
   wasFlying=false;
   $("panel").close();
   chosenTrial=config;
@@ -79,7 +81,7 @@ const experiments=inspector(config=>{
   $("auto").checked=false;
   setCap(config.cap);
   boot(true);
-});
+}
 function notice(text,bad=false) {
   clearTimeout(timer);$("notice").hidden=false;
   say("notice",text);$("notice").classList.toggle("bad",bad);
@@ -199,11 +201,13 @@ function tick(t) {
       while(acc>=DT&&!paused){
         run.tick();acc-=DT;
         if(run.s.status!=="flying"){
-          run.verdict=experiments.verify(run);
+          run.verdict=experiments?.verify(run)||"";
           const cause=run.s.collision?" · "+collisionNames[run.s.collision.kind]:"";
           paused=true;sync();notice(stateNames[run.s.status]+cause+run.verdict,run.s.status!=="arrived");
         }
       }
+      $("clock").dataset.frame=run.s.frame;
+      $("count").dataset.decisions=run.s.ticks;
       if(run.s.goalId!==old&&!paused){sync();notice((run.trial?"实验改点 · ":"已到达 · 新目标 ")+run.s.goalId)}
       if(closed!==run.s.w.closed&&!paused){sync();notice(run.s.w.closed?"实验封路 · 中街":"实验恢复通行 · 中街")}
       dirty=true;
@@ -236,9 +240,35 @@ $("auto").onchange=()=>{if(ready){release();run.continuous=$("auto").checked;run
 $("mode").onchange=()=>{
   if(ready){release();run.select(...controller());sync();refresh();notice("控制器已更新")}
 };
-$("quality").onchange=()=>{
+let desiredQuality=Number($("quality").value);
+let refinement;
+$("quality").onchange=async()=>{
   if(!ready)return;
-  try{view.load(run.s.w,+$("quality").value);dirty=true;prior=performance.now()}catch(e){error(e)}
+  const value=+$("quality").value;
+  if(value===2){
+    const generation=loadID;
+    $("quality").value=String(desiredQuality);
+    $("quality").disabled=true;
+    try{
+      if(!globalThis.flightLoaded("full")){
+        notice("下载高清材质");
+        await globalThis.flightLoad("full",(n,total)=>{
+          if(generation===loadID)notice("高清材质 · "+Math.floor(n/total*100)+"%");
+        });
+        if(generation!==loadID)return;
+      }
+      refinement??=refineTextures().finally(()=>{refinement=null});
+      await refinement;
+      if(generation!==loadID)return;
+      $("quality").value=String(value);
+      notice("高清材质已载入");
+    }catch(e){
+      if(generation===loadID)notice("高清材质载入失败，可重新选择精细画质",true);
+      return;
+    }finally{if(ready&&generation===loadID)$("quality").disabled=false}
+  }
+  desiredQuality=value;
+  try{view.load(run.s.w,value);dirty=true;prior=performance.now()}catch(e){error(e)}
 };
 $("random").onclick=()=>choose();
 $("zoomIn").onclick=()=>mini.magnify(1.45);
@@ -283,7 +313,26 @@ function modal(method,study=false){
   $("panel").showModal();
   $("panel").scrollTop=0;
 }
-$("study").onclick=()=>modal(false,true);
+$("study").onclick=async()=>{
+  if(!ready)return;
+  const id=loadID;
+  if(!experiments){
+    $("study").disabled=true;
+    try{
+      if(!globalThis.flightLoaded("study")){
+        notice("载入独立测试记录");
+        await globalThis.flightLoad("study",(n,total)=>{
+          if(id===loadID)notice("实验档案 · "+Math.floor(n/total*100)+"%");
+        });
+      }
+      if(id!==loadID)return;
+      actors={base:models.entries.map(loadActor),local:models.specialized.map(specialist)};
+      experiments=inspector(launch);
+    }catch(e){if(id===loadID)notice("实验档案加载失败，可重试 · "+e.message,true);return}
+    finally{if(ready&&id===loadID)$("study").disabled=false}
+  }
+  if(!$("panel").open)modal(false,true);
+};
 $("details").onclick=()=>modal(false);$("about").onclick=()=>modal(true);
 $("close").onclick=()=>$("panel").close();
 $("panel").onclose=()=>{if(wasFlying)paused=false;prior=performance.now();if(ready)sync()};
