@@ -1,0 +1,14 @@
+{
+  "job": "waterfront",
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "frames": 6000,
+  "seconds": 100,
+  "source": "2b017c2df294ae61872d67cffac737ab8bf18556cb002d2a46041b7d0fd738fb",
+  "sha256": "9d3e4b5f4032a3501f324446c7df239f690026cbc33ce1efd619f484169027a2",
+  "poster": "ebbc072e901c256d41633374364cb75329a290743f285859f149fd349e59546f",
+  "bytes": 38519334,
+  "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 1280x720, 3075 kb/s, 60 fps, 60 tbr, 15360 tbn (default)",
+  "fullDecode": true
+}
