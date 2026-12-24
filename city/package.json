@@ -1,0 +1,32 @@
+{
+  "name": "risknav-wuhan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "map": "node map.mjs",
+    "test": "node --test live/live.test.mjs",
+    "test:browser": "node live/browser-test.mjs",
+    "select": "node live/models.mjs",
+    "evaluate": "node live/evaluate.mjs",
+    "stress": "node live/evaluate.mjs --additional",
+    "endurance": "node live/endurance.mjs",
+    "bench": "node live/benchmark.mjs",
+    "record": "node live/record.mjs"
+  },
+  "dependencies": {
+    "@dgreenheck/ez-tree": "1.1.0",
+    "ngraph.path": "1.6.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "2.0.4",
+    "esbuild": "0.25.11",
+    "lucide-static": "0.468.0",
+    "pbf": "4.0.1",
+    "playwright-core": "1.56.1",
+    "pngjs": "7.0.0",
+    "polygon-clipping": "0.15.7"
+  }
+}

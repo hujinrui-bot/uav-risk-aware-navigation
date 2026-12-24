@@ -1,0 +1,273 @@
+[
+  {
+    "steps": 0,
+    "phase": 0,
+    "elapsed_s": 0.76,
+    "validation": {
+      "arrived": 0,
+      "timeout": 45,
+      "collision": 3,
+      "episodes": 48,
+      "changes": 24,
+      "progress": 0.0058603215396014555,
+      "score": -0.02353491961509964,
+      "meanTicks": 224
+    }
+  },
+  {
+    "steps": 131072,
+    "phase": 1,
+    "elapsed_s": 9.934,
+    "validation": {
+      "arrived": 31,
+      "timeout": 0,
+      "collision": 17,
+      "episodes": 48,
+      "changes": 23,
+      "progress": 0.7362325849209294,
+      "score": 0.6882248128968991,
+      "meanTicks": 95.47916666666667
+    },
+    "train_tail": {
+      "arrive": 0.88477,
+      "hit": 0.11426,
+      "timeout": 0.00098,
+      "return": 50.90367,
+      "length": 75.69434,
+      "min_free": 1.78607,
+      "switch": 0.0
+    },
+    "optimizer": {
+      "train/entropy_loss": -2.19066,
+      "train/value_loss": 26.885388,
+      "train/approx_kl": 0.004164,
+      "train/clip_fraction": 0.040234,
+      "train/explained_variance": 0.757927,
+      "train/std": 0.502583
+    }
+  },
+  {
+    "steps": 262144,
+    "phase": 2,
+    "elapsed_s": 21.662,
+    "validation": {
+      "arrived": 35,
+      "timeout": 2,
+      "collision": 11,
+      "episodes": 48,
+      "changes": 23,
+      "progress": 0.8153175702198783,
+      "score": 0.8413293925549695,
+      "meanTicks": 99.6875
+    },
+    "train_tail": {
+      "arrive": 0.85645,
+      "hit": 0.13672,
+      "timeout": 0.00684,
+      "return": 65.98185,
+      "length": 71.37402,
+      "min_free": 1.60769,
+      "switch": 0.16992
+    },
+    "optimizer": {
+      "train/entropy_loss": -2.104886,
+      "train/value_loss": 46.551948,
+      "train/approx_kl": 0.006146,
+      "train/clip_fraction": 0.042358,
+      "train/explained_variance": 0.824098,
+      "train/std": 0.48858
+    }
+  },
+  {
+    "steps": 393216,
+    "phase": 2,
+    "elapsed_s": 33.055,
+    "validation": {
+      "arrived": 34,
+      "timeout": 3,
+      "collision": 11,
+      "episodes": 48,
+      "changes": 22,
+      "progress": 0.8067599276899461,
+      "score": 0.8183566485891532,
+      "meanTicks": 102.04166666666667
+    },
+    "train_tail": {
+      "arrive": 0.86328,
+      "hit": 0.10938,
+      "timeout": 0.02734,
+      "return": 73.83967,
+      "length": 76.38672,
+      "min_free": 1.58747,
+      "switch": 0.21875
+    },
+    "optimizer": {
+      "train/entropy_loss": -2.023629,
+      "train/value_loss": 34.523195,
+      "train/approx_kl": 0.00901,
+      "train/clip_fraction": 0.060815,
+      "train/explained_variance": 0.87825,
+      "train/std": 0.475186
+    }
+  },
+  {
+    "steps": 524288,
+    "phase": 3,
+    "elapsed_s": 45.879,
+    "validation": {
+      "arrived": 37,
+      "timeout": 5,
+      "collision": 6,
+      "episodes": 48,
+      "changes": 23,
+      "progress": 0.8401631891463789,
+      "score": 0.9308741306199281,
+      "meanTicks": 110.72916666666667
+    },
+    "train_tail": {
+      "arrive": 0.83008,
+      "hit": 0.15332,
+      "timeout": 0.0166,
+      "return": 81.39937,
+      "length": 87.14062,
+      "min_free": 1.25831,
+      "switch": 0.53906
+    },
+    "optimizer": {
+      "train/entropy_loss": -1.969911,
+      "train/value_loss": 59.75487,
+      "train/approx_kl": 0.006817,
+      "train/clip_fraction": 0.063184,
+      "train/explained_variance": 0.798683,
+      "train/std": 0.466496
+    }
+  },
+  {
+    "steps": 655360,
+    "phase": 3,
+    "elapsed_s": 61.752,
+    "validation": {
+      "arrived": 35,
+      "timeout": 2,
+      "collision": 11,
+      "episodes": 48,
+      "changes": 22,
+      "progress": 0.8163876034596115,
+      "score": 0.841596900864903,
+      "meanTicks": 99.25
+    },
+    "train_tail": {
+      "arrive": 0.83008,
+      "hit": 0.14844,
+      "timeout": 0.02148,
+      "return": 82.45748,
+      "length": 84.99219,
+      "min_free": 1.26702,
+      "switch": 0.54102
+    },
+    "optimizer": {
+      "train/entropy_loss": -1.895288,
+      "train/value_loss": 49.613722,
+      "train/approx_kl": 0.015625,
+      "train/clip_fraction": 0.097437,
+      "train/explained_variance": 0.810529,
+      "train/std": 0.456189
+    }
+  },
+  {
+    "steps": 786432,
+    "phase": 3,
+    "elapsed_s": 74.494,
+    "validation": {
+      "arrived": 36,
+      "timeout": 1,
+      "collision": 11,
+      "episodes": 48,
+      "changes": 22,
+      "progress": 0.838389262049339,
+      "score": 0.8679306488456682,
+      "meanTicks": 98.20833333333333
+    },
+    "train_tail": {
+      "arrive": 0.85059,
+      "hit": 0.13184,
+      "timeout": 0.01758,
+      "return": 84.98817,
+      "length": 86.02246,
+      "min_free": 1.31529,
+      "switch": 0.52832
+    },
+    "optimizer": {
+      "train/entropy_loss": -1.799667,
+      "train/value_loss": 42.355641,
+      "train/approx_kl": 0.011392,
+      "train/clip_fraction": 0.106567,
+      "train/explained_variance": 0.848498,
+      "train/std": 0.439776
+    }
+  },
+  {
+    "steps": 917504,
+    "phase": 3,
+    "elapsed_s": 87.157,
+    "validation": {
+      "arrived": 34,
+      "timeout": 1,
+      "collision": 13,
+      "episodes": 48,
+      "changes": 22,
+      "progress": 0.8129652052271085,
+      "score": 0.8032413013067772,
+      "meanTicks": 96.14583333333333
+    },
+    "train_tail": {
+      "arrive": 0.84766,
+      "hit": 0.14062,
+      "timeout": 0.01172,
+      "return": 83.29509,
+      "length": 85.97559,
+      "min_free": 1.26915,
+      "switch": 0.51953
+    },
+    "optimizer": {
+      "train/entropy_loss": -1.682353,
+      "train/value_loss": 49.437645,
+      "train/approx_kl": 0.013859,
+      "train/clip_fraction": 0.108008,
+      "train/explained_variance": 0.827393,
+      "train/std": 0.424577
+    }
+  },
+  {
+    "steps": 1048576,
+    "phase": 3,
+    "elapsed_s": 99.404,
+    "validation": {
+      "arrived": 36,
+      "timeout": 1,
+      "collision": 11,
+      "episodes": 48,
+      "changes": 22,
+      "progress": 0.817174574303702,
+      "score": 0.8626269769092589,
+      "meanTicks": 100.85416666666667
+    },
+    "train_tail": {
+      "arrive": 0.83496,
+      "hit": 0.14062,
+      "timeout": 0.02441,
+      "return": 83.00611,
+      "length": 86.70605,
+      "min_free": 1.28529,
+      "switch": 0.5459
+    },
+    "optimizer": {
+      "train/entropy_loss": -1.538962,
+      "train/value_loss": 51.789873,
+      "train/approx_kl": 0.008515,
+      "train/clip_fraction": 0.096729,
+      "train/explained_variance": 0.786767,
+      "train/std": 0.405214
+    }
+  }
+]

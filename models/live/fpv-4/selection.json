@@ -1,0 +1,553 @@
+{
+  "version": "fpv-4",
+  "validationMaps": [
+    21001,
+    21002,
+    21003,
+    21004
+  ],
+  "default": {
+    "phase": "base",
+    "family": "ppo",
+    "seed": 117,
+    "subdir": "ppo-117",
+    "steps": 786432,
+    "validation": {
+      "arrived": 41,
+      "timeout": 4,
+      "collision": 3,
+      "episodes": 48,
+      "changes": 23,
+      "progress": 0.9192695191133708,
+      "score": 1.0589840464450093,
+      "meanTicks": 116.125
+    },
+    "actorSha256": "c86a3942417ab7d0ab7e25218e6123f5e9c4e7ee35bed36250c5bed7c9459d4f",
+    "policySha256": "79c0d25157a92b586345143b79491b810c684bf48b967ef47fdf276c1701ef94",
+    "challenge": {
+      "episodes": 120,
+      "arrived": 100,
+      "collision": 16,
+      "timeout": 4,
+      "unreachable": 0
+    },
+    "rank": 133.4
+  },
+  "blind": {
+    "phase": "encounter",
+    "family": "blind",
+    "seed": 117,
+    "subdir": "encounter/blind-117",
+    "steps": 1572864,
+    "validation": {
+      "arrived": 42,
+      "timeout": 2,
+      "collision": 4,
+      "episodes": 48,
+      "changes": 23,
+      "progress": 0.9230818429192894,
+      "score": 1.072437127396489,
+      "meanTicks": 110.35416666666667
+    },
+    "actorSha256": "299666990bef4766901ca95e929ce5390b7f6a27603c221fed121a141fdc4393",
+    "policySha256": "3f6e5f97a3eeec4a28216e29516263fa670adcddebfe8aec0128be46a577718d",
+    "challenge": {
+      "episodes": 120,
+      "arrived": 92,
+      "collision": 25,
+      "timeout": 3,
+      "unreachable": 0
+    },
+    "rank": 122.4
+  },
+  "selected": [
+    {
+      "phase": "base",
+      "family": "ppo",
+      "seed": 117,
+      "subdir": "ppo-117",
+      "steps": 786432,
+      "validation": {
+        "arrived": 41,
+        "timeout": 4,
+        "collision": 3,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.9192695191133708,
+        "score": 1.0589840464450093,
+        "meanTicks": 116.125
+      },
+      "actorSha256": "c86a3942417ab7d0ab7e25218e6123f5e9c4e7ee35bed36250c5bed7c9459d4f",
+      "policySha256": "79c0d25157a92b586345143b79491b810c684bf48b967ef47fdf276c1701ef94",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 100,
+        "collision": 16,
+        "timeout": 4,
+        "unreachable": 0
+      },
+      "rank": 133.4
+    },
+    {
+      "phase": "encounter",
+      "family": "ppo",
+      "seed": 238,
+      "subdir": "encounter/ppo-238",
+      "steps": 1572864,
+      "validation": {
+        "arrived": 41,
+        "timeout": 4,
+        "collision": 3,
+        "episodes": 48,
+        "changes": 24,
+        "progress": 0.90539757035253,
+        "score": 1.0555160592547992,
+        "meanTicks": 114.02083333333333
+      },
+      "actorSha256": "890c6c743b7b81f0bd67430d48dd508b7f4aa4496040a5b7f5c35229ee59cb07",
+      "policySha256": "65a2952fb2c2cfac3030005f3aed289f965f325153e8b0166e59fc33b397d1b1",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 99,
+        "collision": 20,
+        "timeout": 1,
+        "unreachable": 0
+      },
+      "rank": 130.8
+    },
+    {
+      "phase": "encounter",
+      "family": "ppo",
+      "seed": 359,
+      "subdir": "encounter/ppo-359",
+      "steps": 1310720,
+      "validation": {
+        "arrived": 37,
+        "timeout": 3,
+        "collision": 8,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.8203074697308077,
+        "score": 0.9092435340993686,
+        "meanTicks": 105.3125
+      },
+      "actorSha256": "868855f8e96ba649a52e007ba68dd009898c4e0eebf623a0e31cdcd02a4333e4",
+      "policySha256": "a620252ebef419dd3faaea98b95697df7cd924dfe2f0e9a03a7199d1e5a2bb5d",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 91,
+        "collision": 26,
+        "timeout": 3,
+        "unreachable": 0
+      },
+      "rank": 114.4
+    },
+    {
+      "phase": "encounter",
+      "family": "blind",
+      "seed": 117,
+      "subdir": "encounter/blind-117",
+      "steps": 1572864,
+      "validation": {
+        "arrived": 42,
+        "timeout": 2,
+        "collision": 4,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.9230818429192894,
+        "score": 1.072437127396489,
+        "meanTicks": 110.35416666666667
+      },
+      "actorSha256": "299666990bef4766901ca95e929ce5390b7f6a27603c221fed121a141fdc4393",
+      "policySha256": "3f6e5f97a3eeec4a28216e29516263fa670adcddebfe8aec0128be46a577718d",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 92,
+        "collision": 25,
+        "timeout": 3,
+        "unreachable": 0
+      },
+      "rank": 122.4
+    },
+    {
+      "phase": "encounter",
+      "family": "blind",
+      "seed": 238,
+      "subdir": "encounter/blind-238",
+      "steps": 1310720,
+      "validation": {
+        "arrived": 41,
+        "timeout": 4,
+        "collision": 3,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.9168782549838969,
+        "score": 1.0583862304126408,
+        "meanTicks": 111.79166666666667
+      },
+      "actorSha256": "6627014479568aedd14588f2903f2f59d3bbd22b0e020c2841257452e5632f3d",
+      "policySha256": "b064597881ab199cb0b528ea4e367f1bb02174f66d5ac173424a0bd741141275",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 98,
+        "collision": 21,
+        "timeout": 1,
+        "unreachable": 0
+      },
+      "rank": 129.4
+    },
+    {
+      "phase": "encounter",
+      "family": "blind",
+      "seed": 359,
+      "subdir": "encounter/blind-359",
+      "steps": 2097152,
+      "validation": {
+        "arrived": 41,
+        "timeout": 2,
+        "collision": 5,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.8918118322102219,
+        "score": 1.0354529580525555,
+        "meanTicks": 112.6875
+      },
+      "actorSha256": "49a86449551f0036827cfd2469344760f77f6d9e4fa220240f32f8ed367699cf",
+      "policySha256": "b9ef161f081dc1d99161b4f78fc40c4e3c58f85fe0d93bdf870f0c1654db577b",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 100,
+        "collision": 17,
+        "timeout": 3,
+        "unreachable": 0
+      },
+      "rank": 132.2
+    }
+  ],
+  "candidates": [
+    {
+      "phase": "base",
+      "family": "ppo",
+      "seed": 117,
+      "subdir": "ppo-117",
+      "steps": 786432,
+      "validation": {
+        "arrived": 41,
+        "timeout": 4,
+        "collision": 3,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.9192695191133708,
+        "score": 1.0589840464450093,
+        "meanTicks": 116.125
+      },
+      "actorSha256": "c86a3942417ab7d0ab7e25218e6123f5e9c4e7ee35bed36250c5bed7c9459d4f",
+      "policySha256": "79c0d25157a92b586345143b79491b810c684bf48b967ef47fdf276c1701ef94",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 100,
+        "collision": 16,
+        "timeout": 4,
+        "unreachable": 0
+      },
+      "rank": 133.4
+    },
+    {
+      "phase": "encounter",
+      "family": "ppo",
+      "seed": 117,
+      "subdir": "encounter/ppo-117",
+      "steps": 1310720,
+      "validation": {
+        "arrived": 42,
+        "timeout": 4,
+        "collision": 2,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.9079116686043721,
+        "score": 1.0853112504844264,
+        "meanTicks": 112.16666666666667
+      },
+      "actorSha256": "1ae49e58fb3e3dc122ff5400af10996b578ebd4ccac4ac9d294512d2fd535626",
+      "policySha256": "b55394f1059d373b1aa71fe07fcb4c63c809b2fdd97d025282319095df3735a0",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 94,
+        "collision": 25,
+        "timeout": 1,
+        "unreachable": 0
+      },
+      "rank": 125.2
+    },
+    {
+      "phase": "base",
+      "family": "ppo",
+      "seed": 238,
+      "subdir": "ppo-238",
+      "steps": 917504,
+      "validation": {
+        "arrived": 41,
+        "timeout": 3,
+        "collision": 4,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.8991600132813032,
+        "score": 1.0456233366536591,
+        "meanTicks": 114.16666666666667
+      },
+      "actorSha256": "c0e79ad384406f4a7b2fb0588512c0d5cec41e9c84d06aa2e353b0f280ed1302",
+      "policySha256": "8279afad5a5bf78351bfa6675ede1eaa0733672616dce8d59393e2533dd72cd0",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 94,
+        "collision": 25,
+        "timeout": 1,
+        "unreachable": 0
+      },
+      "rank": 123.4
+    },
+    {
+      "phase": "encounter",
+      "family": "ppo",
+      "seed": 238,
+      "subdir": "encounter/ppo-238",
+      "steps": 1572864,
+      "validation": {
+        "arrived": 41,
+        "timeout": 4,
+        "collision": 3,
+        "episodes": 48,
+        "changes": 24,
+        "progress": 0.90539757035253,
+        "score": 1.0555160592547992,
+        "meanTicks": 114.02083333333333
+      },
+      "actorSha256": "890c6c743b7b81f0bd67430d48dd508b7f4aa4496040a5b7f5c35229ee59cb07",
+      "policySha256": "65a2952fb2c2cfac3030005f3aed289f965f325153e8b0166e59fc33b397d1b1",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 99,
+        "collision": 20,
+        "timeout": 1,
+        "unreachable": 0
+      },
+      "rank": 130.8
+    },
+    {
+      "phase": "base",
+      "family": "ppo",
+      "seed": 359,
+      "subdir": "ppo-359",
+      "steps": 524288,
+      "validation": {
+        "arrived": 37,
+        "timeout": 5,
+        "collision": 6,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.8401631891463789,
+        "score": 0.9308741306199281,
+        "meanTicks": 110.72916666666667
+      },
+      "actorSha256": "b542736970819430c3d88adac271cbf6e13bb49fcf3e64951ebf2d1ad8209ca5",
+      "policySha256": "17e4706303c97ef091a7d7a2bd19d7f376c78ef540db312d2222e01658507f34",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 77,
+        "collision": 37,
+        "timeout": 6,
+        "unreachable": 0
+      },
+      "rank": 96.8
+    },
+    {
+      "phase": "encounter",
+      "family": "ppo",
+      "seed": 359,
+      "subdir": "encounter/ppo-359",
+      "steps": 1310720,
+      "validation": {
+        "arrived": 37,
+        "timeout": 3,
+        "collision": 8,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.8203074697308077,
+        "score": 0.9092435340993686,
+        "meanTicks": 105.3125
+      },
+      "actorSha256": "868855f8e96ba649a52e007ba68dd009898c4e0eebf623a0e31cdcd02a4333e4",
+      "policySha256": "a620252ebef419dd3faaea98b95697df7cd924dfe2f0e9a03a7199d1e5a2bb5d",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 91,
+        "collision": 26,
+        "timeout": 3,
+        "unreachable": 0
+      },
+      "rank": 114.4
+    },
+    {
+      "phase": "base",
+      "family": "blind",
+      "seed": 117,
+      "subdir": "blind-117",
+      "steps": 917504,
+      "validation": {
+        "arrived": 38,
+        "timeout": 3,
+        "collision": 7,
+        "episodes": 48,
+        "changes": 22,
+        "progress": 0.8693291924128695,
+        "score": 0.9506656314365508,
+        "meanTicks": 105.125
+      },
+      "actorSha256": "7b96403e7312bd493bd6fef2e016bae5f61db8cb5c6d23b53150dec68f67f1bf",
+      "policySha256": "88fc06c25e44d53235673ec2a81c0950541baab8622461678a3e6cb367ce0d19",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 94,
+        "collision": 26,
+        "timeout": 0,
+        "unreachable": 0
+      },
+      "rank": 118.8
+    },
+    {
+      "phase": "encounter",
+      "family": "blind",
+      "seed": 117,
+      "subdir": "encounter/blind-117",
+      "steps": 1572864,
+      "validation": {
+        "arrived": 42,
+        "timeout": 2,
+        "collision": 4,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.9230818429192894,
+        "score": 1.072437127396489,
+        "meanTicks": 110.35416666666667
+      },
+      "actorSha256": "299666990bef4766901ca95e929ce5390b7f6a27603c221fed121a141fdc4393",
+      "policySha256": "3f6e5f97a3eeec4a28216e29516263fa670adcddebfe8aec0128be46a577718d",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 92,
+        "collision": 25,
+        "timeout": 3,
+        "unreachable": 0
+      },
+      "rank": 122.4
+    },
+    {
+      "phase": "base",
+      "family": "blind",
+      "seed": 238,
+      "subdir": "blind-238",
+      "steps": 1048576,
+      "validation": {
+        "arrived": 38,
+        "timeout": 2,
+        "collision": 8,
+        "episodes": 48,
+        "changes": 22,
+        "progress": 0.857272287051769,
+        "score": 0.9393180717629422,
+        "meanTicks": 108.35416666666667
+      },
+      "actorSha256": "7dff229a4a8db8292a60e00b221be36d871e00810650122463c71247190d025c",
+      "policySha256": "8e294ebb4e2d679ba64a33c29d0d3983fad049f94fff992588a9ecb302788f45",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 94,
+        "collision": 21,
+        "timeout": 5,
+        "unreachable": 0
+      },
+      "rank": 120.4
+    },
+    {
+      "phase": "encounter",
+      "family": "blind",
+      "seed": 238,
+      "subdir": "encounter/blind-238",
+      "steps": 1310720,
+      "validation": {
+        "arrived": 41,
+        "timeout": 4,
+        "collision": 3,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.9168782549838969,
+        "score": 1.0583862304126408,
+        "meanTicks": 111.79166666666667
+      },
+      "actorSha256": "6627014479568aedd14588f2903f2f59d3bbd22b0e020c2841257452e5632f3d",
+      "policySha256": "b064597881ab199cb0b528ea4e367f1bb02174f66d5ac173424a0bd741141275",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 98,
+        "collision": 21,
+        "timeout": 1,
+        "unreachable": 0
+      },
+      "rank": 129.4
+    },
+    {
+      "phase": "base",
+      "family": "blind",
+      "seed": 359,
+      "subdir": "blind-359",
+      "steps": 655360,
+      "validation": {
+        "arrived": 40,
+        "timeout": 2,
+        "collision": 6,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.8873056361437274,
+        "score": 1.0051597423692653,
+        "meanTicks": 108.6875
+      },
+      "actorSha256": "1489c8be95e1f7dc002250a6086087815d9490d15562cc3166067cc6c8713b26",
+      "policySha256": "d749546d5e0aa1cbbca5f3a19306d3379372f166212f9bb76c1a4f7af94c478d",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 80,
+        "collision": 40,
+        "timeout": 0,
+        "unreachable": 0
+      },
+      "rank": 101.6
+    },
+    {
+      "phase": "encounter",
+      "family": "blind",
+      "seed": 359,
+      "subdir": "encounter/blind-359",
+      "steps": 2097152,
+      "validation": {
+        "arrived": 41,
+        "timeout": 2,
+        "collision": 5,
+        "episodes": 48,
+        "changes": 23,
+        "progress": 0.8918118322102219,
+        "score": 1.0354529580525555,
+        "meanTicks": 112.6875
+      },
+      "actorSha256": "49a86449551f0036827cfd2469344760f77f6d9e4fa220240f32f8ed367699cf",
+      "policySha256": "b9ef161f081dc1d99161b4f78fc40c4e3c58f85fe0d93bdf870f0c1654db577b",
+      "challenge": {
+        "episodes": 120,
+        "arrived": 100,
+        "collision": 17,
+        "timeout": 3,
+        "unreachable": 0
+      },
+      "rank": 132.2
+    }
+  ]
+}

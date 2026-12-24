@@ -1,0 +1,30 @@
+{
+  "version": "fpv-4",
+  "seeds": [117, 238, 359],
+  "encounter": {
+    "extra_steps": 1048576,
+    "validation_interval": 262144,
+    "lr": 0.00022,
+    "entropy": 0.001
+  },
+  "train": {
+    "envs": 64,
+    "rollout": 128,
+    "batch": 512,
+    "epochs": 5,
+    "layers": [128, 96],
+    "gamma": 0.99,
+    "gae": 0.95,
+    "clip": 0.2,
+    "lr": 0.0004,
+    "entropy": 0.002,
+    "initial_log_std": -0.62,
+    "max_kl": 0.035,
+    "stage_steps": [0, 65536, 196608, 393216],
+    "validation_interval": 131072,
+    "budget": 1048576
+  },
+  "validation_maps": [21001, 21002, 21003, 21004],
+  "test_maps": [41001, 41002, 41003, 41004, 41005, 41006, 41007, 41008, 41009, 41010],
+  "speed_caps": [5, 8, 11]
+}

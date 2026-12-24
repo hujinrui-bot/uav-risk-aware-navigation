@@ -10,5 +10,6 @@ runs/
 *.db3
 *.ulg
 *.tlog
+node_modules/
 Evaluation_Results/
 MLPmini_Results/

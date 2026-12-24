@@ -2,6 +2,14 @@
 *.py text eol=lf
 *.md text eol=lf
 *.js text eol=lf
+*.mjs text eol=lf
+city/**/config.json text eol=lf
+reports/fpv/** -text
+docs/city/*.json text eol=lf
+*.webp binary
+*.jpg binary
+*.mp4 binary
+*.gz binary
 docs/results/** -text
 models/** -text
 *.gif binary
