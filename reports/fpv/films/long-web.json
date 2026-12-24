@@ -1,0 +1,14 @@
+{
+  "job": "long",
+  "width": 960,
+  "height": 540,
+  "fps": 60,
+  "frames": 36000,
+  "seconds": 600,
+  "source": "e1eb19ee6922ddfa13a14fbe6cffde9c6f2f77d387f1053fc3f4f89dab59ff0e",
+  "sha256": "d1aa2e93ee0fe3e99d3efe5e96109163ffecf0906e6c12d2726d295a003c4bbd",
+  "poster": "5022e363c43996d55f6a548450cd2c09cff46143fe201265641db90360cc0d55",
+  "bytes": 87586124,
+  "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 960x540, 1162 kb/s, 60 fps, 60 tbr, 15360 tbn (default)",
+  "fullDecode": true
+}
