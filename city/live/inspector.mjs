@@ -1,4 +1,5 @@
 import {checkTrial} from "./trial.mjs";
+import {local,translate} from "../flight-copy.mjs";
 import getTest from "../../reports/fpv/test/index.json";
 import getExtra from "../../reports/fpv/additional/index.json";
 import config from "./config.json";
@@ -14,7 +15,7 @@ const fields=["testScene","testMap","testCase","testSpeed","testSeed","testMode"
 function options(name,values){
   const el=$(name),prev=el.value;
   const pairs=Array.isArray(values)?values.map(x=>[String(x),x]):Object.entries(values);
-  el.replaceChildren(...pairs.map(([key,title])=>new Option(String(title),key)));
+  el.replaceChildren(...pairs.map(([key,title])=>new Option(translate(String(title)),key)));
   if(pairs.some(([key])=>key===prev))el.value=prev;
 }
 const groups={
@@ -25,12 +26,17 @@ const special={tower:"移动通道",han:"往返水岸",plaza:"跨岛改点",tian
 
 export function inspector(start) {
   const test=getTest(),extra=getExtra();
-  const names=Object.fromEntries(Array.from($("mode").options,o=>[o.value,o.text]));
+  const names={};
   const scenes={};
   if(archives){
     for(const id of protocol.profiles)scenes["district_"+id]=venues[id][0]+" · "+special[id];
   }
-  options("testScene",{...scenes,...groups});
+  function translateTrials(){
+    for(const o of $("mode").options)names[o.value]=o.text;
+    options("testScene",{...scenes,...groups});
+    configure();
+  }
+  translateTrials();
   options("testSpeed",config.speed_caps);
   options("testSeed",config.seeds);
   function configure(){
@@ -59,7 +65,7 @@ export function inspector(start) {
     const scope=$("scope").value;
     const pick=x=>scope==="all"?x.methods:scope==="scene"?x.scenes[id]:x.speeds[id+"."+cap];
     const local=pick(archives.local);
-    const label=scope==="all"?"五类街区":venues[id][0]+(scope==="speed"?" "+cap+" m/s":"");
+    const label=scope==="all"?"五类街区":translate(venues[id][0])+(scope==="speed"?" "+cap+" m/s":"");
     // The two releases repeat the same geometric run. Count it just once.
     return [label,{"local-guard":local.guard,"local-guided":local.guided,...pick(archives.base)}];
   }
@@ -67,10 +73,10 @@ export function inspector(start) {
     const task=read();
     $("testSeed").disabled=task.mode==="geo";
     const [result,time,free,count]=task.expected;
-    $("expected").textContent="归档："+status[result]+" · "+time.toFixed(2)+" s · 净空 "+free.toFixed(3)+" m · 干预 "+count;
+    $("expected").textContent=local("归档：","Archived: ")+translate(status[result])+" · "+time.toFixed(2)+local(" s · 净空 "," s · Clearance ")+free.toFixed(3)+local(" m · 干预 "," m · Overrides ")+count;
     const [label,methods]=table(task);
     const countRows=Object.values(methods).reduce((a,r)=>a+r[0],0);
-    $("testHeading").textContent=label+" · "+countRows.toLocaleString("zh-CN")+" 回合";
+    $("testHeading").textContent=translate(label)+" · "+countRows.toLocaleString("en-GB")+local(" 回合"," runs");
     $("testTable").replaceChildren();
     for(const [kind,[n,success,collision,assist]] of Object.entries(methods)){
       const row=document.createElement("tr");
@@ -109,13 +115,16 @@ export function inspector(start) {
     $("examples").value="encounter";
   }
   choose(data[$("examples").value]);
+  const verdict=ok=>ok?local(" · 与归档一致"," · Matches archive"):local(" · 与归档不同"," · Archive differs");
   return {
     update,
+    translate:translateTrials,
+    verdict:run=>verdict(checkTrial(run,run.trial.expected)),
     verify(run){
       if(!run.trial)return "";
       const ok=checkTrial(run,run.trial.expected);
       run.event(ok?"复算与归档一致":"复算与归档不同",{trial:run.trial.key,expected:run.trial.expected});
-      return ok?" · 与归档一致":" · 与归档不同";
+      return verdict(ok);
     }
   };
 }

@@ -1,4 +1,6 @@
 import {icons} from "./icons.mjs";
+import {english,local,translate,targetHint} from "./flight-copy.mjs";
+import {rotorSound} from "./rotors.mjs";
 import {scene,ground} from "./live/scene.mjs";
 import {DT} from "./live/dynamics.mjs";
 import {session,snapshot} from "./live/session.mjs";
@@ -34,27 +36,33 @@ let run,view,ready=false,paused=true,cap=11,dirty=true,drag=null;
 let timer,epoch=0,frames=0,fps=0,lastPaint=0,prior=0,acc=0,wasFlying=false;
 let actors,chosenTrial=null,loadID=0;
 const params=new URLSearchParams(location.search);
+const audio=rotorSound($("sound"),icons,()=>notice(local("声音不可用，飞行不受影响","Sound unavailable. Flight can continue."),true));
+const unlockAudio=()=>audio.unlock();
+$("map").addEventListener("pointerup",unlockAudio);
+$("map").addEventListener("keydown",e=>{if(e.key==="Enter")unlockAudio()});
+for(const key of ["play","launchTest","random"])$(key).addEventListener("click",unlockAudio);
 if(Object.hasOwn(venues,params.get("scene"))||["courts","dense","homes","survey"].includes(params.get("scene")))$("scene").value=params.get("scene");
 let layout=/^(?:[0-9]|1[01])$/.test(params.get("layout"))?Number(params.get("layout")):0;
 const layoutsCount=()=>$("scene").value==="survey"?starts.length:12;
 if(layout>=layoutsCount())layout=0;
-function layouts(){
+function layouts(freeMap=false){
   const id=$("scene").value,el=$("layout");
   el.replaceChildren();
-  if(chosenTrial){
-    const item=new Option("测试地图 · "+chosenTrial.map,"test");
+  if(chosenTrial||freeMap){
+    const name=chosenTrial?local("测试地图 · ","Trial map · ")+chosenTrial.map:local("自由任务 · ","Free flight · ")+run.s.w.seed;
+    const item=new Option(name,"test");
     item.disabled=true;el.add(item);
   }
-  const shuffleLabel=id==="survey"?"同一地图更换起终点":"换一组障碍并重新开始";
+  const shuffleLabel=id==="survey"?local("同一地图更换起终点","Change start and target"):local("换一组障碍并重新开始","Shuffle layout and restart");
   $("shuffle").title=shuffleLabel;$("shuffle").setAttribute("aria-label",shuffleLabel);
   for(let j=0;j<layoutsCount();j++){
     const label=id==="survey"?starts[j].name:id==="courts"?courtNames[(80601+j)%3]:
       id==="dense"?denseNames[(80621+j-80601+3)%3]:id==="homes"?homeNames[(81401+j)%3]:
         venues[id][1+(initialSeed(id)+j)%3];
-    el.add(new Option(label+" · "+String(j+1).padStart(2,"0"),String(j)));
+    el.add(new Option(translate(label)+" · "+String(j+1).padStart(2,"0"),String(j)));
   }
-  if(!["lanes","survey","courts","dense","homes"].includes(id))el.add(new Option("原始长测场景","-1"));
-  el.value=chosenTrial?"test":String(layout);
+  if(!["lanes","survey","courts","dense","homes"].includes(id))el.add(new Option(local("原始长测场景","Endurance layout"),"-1"));
+  el.value=chosenTrial||freeMap?"test":String(layout);
 }
 function controller(){
   const key=$("mode").value,local=key.startsWith("local-");
@@ -63,7 +71,7 @@ function controller(){
   const seed=chosenTrial?.seed||(local?models.localSeed:models.defaultSeed);
   const group=local?actors.local:actors.base;
   const actor=group.find(a=>a.seed===seed&&a.noHistory===(mode==="blind"));
-  if(!actor)throw Error("找不到所选模型");
+  if(!actor)throw Error(local("找不到所选模型","Selected model not found"));
   return [mode,actor];
 }
 function release(){
@@ -71,8 +79,7 @@ function release(){
   run.release();
   run.verdict="";
   chosenTrial=null;
-  const item=$("layout").selectedOptions[0];
-  item.text="自由任务 · "+run.s.w.seed;
+  layouts(true);
 }
 let experiments;
 function launch(config){
@@ -88,20 +95,34 @@ function launch(config){
 }
 function notice(text,bad=false) {
   clearTimeout(timer);$("notice").hidden=false;
-  say("notice",text);$("notice").classList.toggle("bad",bad);
+  say("notice",translate(text));$("notice").classList.toggle("bad",bad);
   timer=setTimeout(()=>{$("notice").hidden=true},3150);
 }
 function error(e) {
   console.error(e);paused=true;ready=false;
+  audio.update(null,false);
+  hint("invalid",local("请重新加载","Reload to retry."));
   $("loading").hidden=false;$("retry").hidden=false;$("progress").hidden=true;
-  say("phase","运行异常 · "+String(e.message||e).slice(0,165));$("play").disabled=true;
+  say("phase",local("运行异常 · ","Simulation error · ")+String(e.message||e).slice(0,165));$("play").disabled=true;
+}
+const statesEN={flying:"In flight",arrived:"Arrived",collision:"Collision",unreachable:"No route",timeout:"Timed out"};
+const stateName=s=>(english()?statesEN:stateNames)[s.status];
+let hintTimer;
+function hint(tone,message){
+  clearTimeout(hintTimer);
+  $("mapGuide").dataset.tone=tone;
+  say("guideText",message);
+}
+function guide(){
+  hint(...targetHint(ready?run?.s:null,paused,run?.trial));
 }
 function sync(){
   if(!run)return;
   const s=run.s;
   const active=s.status==="flying",wait=paused&&active;
-  const label=wait?(s.time?"已暂停":"待起飞"):stateNames[s.status];
-  const title=!active?label:paused?(s.time?"继续":"开始飞行"):"暂停";
+  guide();
+  const label=wait?(s.time?local("已暂停","Paused"):local("待起飞","Ready")):stateName(s);
+  const title=!active?label:paused?(s.time?local("继续","Resume"):local("开始飞行","Start flight")):local("暂停","Pause");
   document.body.dataset.state=wait?"paused":active||s.status==="arrived"?"active":"error";
   say("state",label);say("task",label+" · "+s.goalId);
   const btn=$("play");
@@ -112,28 +133,44 @@ function sync(){
   $("random").disabled=s.status==="collision";
   say("goal","X "+s.goal[0].toFixed(1)+" m    Z "+s.goal[2].toFixed(1)+" m");
   const family=run.actor?.version==="fpv-4-local"?"4L":"4";
-  say("model",run.mode==="geo"?"几何基线":"PPO "+family+" · "+run.actor.seed+(run.actor.noHistory?" B":""));
-  $("model").title=run.model()?[run.actor.version,run.actor.seed,run.actor.steps+" 步"].join(" / "):"无神经网络";
+  say("model",run.mode==="geo"?local("几何基线","Geometric"):"PPO "+family+" · "+run.actor.seed+(run.actor.noHistory?" B":""));
+  $("model").title=run.model()?[run.actor.version,run.actor.seed,run.actor.steps+local(" 步"," steps")].join(" / "):local("无神经网络","No neural network");
   $("trialState").hidden=!run.trial;
   $("gate").hidden=!s.w.gate;
   $("gate").disabled=s.status==="collision";
   $("gate").setAttribute("aria-pressed",String(!!s.w.closed));
-  $("gate").querySelector("span").textContent=s.w.closed?"解除封路":"封闭中街";
-  if(run.trial)say("trialState","独立测试 · "+run.trial.map+" · "+run.trial.cap+" m/s"+(run.verdict||""));
+  $("gate").querySelector("span").textContent=s.w.closed?local("解除封路","Open road"):local("封闭中街","Close road");
+  if(run.trial)say("trialState",local("独立测试 · ","Trial · ")+run.trial.map+" · "+run.trial.cap+" m/s"+(run.verdict||""));
 }
 function choose(x,z){
   if(!ready)return;
-  if(run.s.status==="collision"){notice("发生碰撞，请重置任务",true);return}
+  if(run.s.status==="collision"){notice(local("发生碰撞，请重置任务","Collision. Reset the flight first."),true);return}
   const before=run.s.goalId,initial=run.s.time===0;
   const ok=x===undefined?run.randomGoal():run.setGoal(x,z);
-  if(!ok){notice("目标位于障碍物内或安全范围外，原目标保留",true);return}
+  if(!ok){
+    hint("invalid",local("此处不可选，请点选空地","Blocked. Pick a clear spot."));
+    hintTimer=setTimeout(guide,3500);
+    notice(local("目标位于障碍物内或安全范围外，原目标保留","Not enough clearance. Target unchanged."),true);
+    return;
+  }
   release();
   run.s.pathId=null;
   if(initial||$("play").disabled){paused=false;prior=epoch=performance.now();frames=0}
-  notice("目标已更新 · "+(before+1)+(paused?"  已暂停":""));
+  notice(local("目标已更新 · ","Target updated · ")+(before+1)+(paused?local("  已暂停"," · Paused"):""));
   dirty=true;sync();refresh();
 }
 const mini=drawMap($("map"),()=>run||{},choose);
+$("language").disabled=false;
+$("language").onclick=()=>{
+  audio.label();
+  $("notice").hidden=true;
+  if(ready){
+    layouts($("layout").value==="test"&&!chosenTrial);
+    if(experiments)experiments.translate();
+    if(run.verdict)run.verdict=experiments.verdict(run);
+    sync();refresh();
+  }else guide();
+};
 
 function fresh(autoplay){
   const [mode,actor]=controller();
@@ -159,11 +196,11 @@ const yieldUI=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame
 async function boot(autoplay=false){
   const generation=++loadID;
   try{
-    ready=false;paused=true;
+    ready=false;paused=true;guide();audio.update(null,false);
     for(const name of ["mode","play","quality","random","details","study","scene","layout","shuffle","gate","reset","auto"])$(name).disabled=true;
     for(const b of document.querySelectorAll("[data-v]"))b.disabled=true;
     $("loading").hidden=false;$("retry").hidden=true;$("progress").hidden=false;
-    $("progress").value=actors?20:74;say("phase","载入场景材质");
+    $("progress").value=actors?20:74;say("phase",local("载入场景材质","Loading materials"));
     await yieldUI();
     if(generation!==loadID)return;
     if(!actors){
@@ -174,7 +211,7 @@ async function boot(autoplay=false){
       }
     }
     if(!view)view=await liveView($("fpv"));
-    $("progress").value=87;say("phase","构建障碍与传感器");
+    $("progress").value=87;say("phase",local("构建障碍与传感器","Building obstacles and sensors"));
     await yieldUI();
     if(generation!==loadID)return;
     fresh(autoplay);view.draw(run.s);prior=epoch=performance.now();
@@ -193,7 +230,7 @@ function refresh() {
   say("min",metres(Number.isFinite(s.minFree)?s.minFree:s.free)+" m");
   say("hits",run.collisions);say("count",s.interventions+" / "+s.ticks);
   say("heading",String(Math.round((s.yaw*180/Math.PI+450)%360)%360).padStart(3,"0")+"°");
-  say("summary","已到达 "+run.arrivals+"   ·   航程 "+s.distance.toFixed(0)+" m");
+  say("summary",local("已到达 ","Reached ")+run.arrivals+"   ·   "+local("航程 ","")+s.distance.toFixed(0)+" m");
   say("fps",fps&&!paused?fps+" FPS":"");
   mini.paint();
 }
@@ -210,16 +247,17 @@ function tick(t) {
         if(run.s.status!=="flying"){
           run.verdict=experiments?.verify(run)||"";
           const cause=run.s.collision?" · "+collisionNames[run.s.collision.kind]:"";
-          paused=true;sync();notice(stateNames[run.s.status]+cause+run.verdict,run.s.status!=="arrived");
+          paused=true;sync();notice(stateName(run.s)+translate(cause)+run.verdict,run.s.status!=="arrived");
         }
       }
       $("clock").dataset.frame=run.s.frame;
       $("count").dataset.decisions=run.s.ticks;
-      if(run.s.goalId!==old&&!paused){sync();notice((run.trial?"实验改点 · ":"已到达 · 新目标 ")+run.s.goalId)}
-      if(closed!==run.s.w.closed&&!paused){sync();notice(run.s.w.closed?"实验封路 · 中街":"实验恢复通行 · 中街")}
+      if(run.s.goalId!==old&&!paused){sync();notice((run.trial?local("实验改点 · ","Trial target · "):local("已到达 · 新目标 ","Arrived · Next target "))+run.s.goalId)}
+      if(closed!==run.s.w.closed&&!paused){sync();notice(run.s.w.closed?local("实验封路 · 中街","Road closed"):local("实验恢复通行 · 中街","Road reopened"))}
       dirty=true;
       if(t-epoch>=1000){fps=Math.round(frames*1000/(t-epoch));frames=0;epoch=t}
     }
+    audio.update(run.s,!paused);
     if(dirty){
       view.draw(run.s);frames++;dirty=false;
       if(paused||t-lastPaint>80){refresh();lastPaint=t}
@@ -245,7 +283,7 @@ $("retry").onclick=()=>location.reload();
 $("play").onclick=()=>{paused=!paused;prior=epoch=performance.now();frames=0;fps=0;sync();refresh()};
 $("auto").onchange=()=>{if(ready){release();run.continuous=$("auto").checked;run.event("连续巡航",{on:run.continuous});sync()}};
 $("mode").onchange=()=>{
-  if(ready){release();run.select(...controller());sync();refresh();notice("控制器已更新")}
+  if(ready){release();run.select(...controller());sync();refresh();notice(local("控制器已更新","Controller updated"))}
 };
 let desiredQuality=Number($("quality").value);
 let refinement;
@@ -258,9 +296,9 @@ $("quality").onchange=async()=>{
     $("quality").disabled=true;
     try{
       if(!globalThis.flightLoaded("full")){
-        notice("下载高清材质");
+        notice(local("下载高清材质","Loading HD textures"));
         await globalThis.flightLoad("full",(n,total)=>{
-          if(generation===loadID)notice("高清材质 · "+Math.floor(n/total*100)+"%");
+          if(generation===loadID)notice(local("高清材质 · ","HD textures · ")+Math.floor(n/total*100)+"%");
         });
         if(generation!==loadID)return;
       }
@@ -268,9 +306,9 @@ $("quality").onchange=async()=>{
       await refinement;
       if(generation!==loadID)return;
       $("quality").value=String(value);
-      notice("高清材质已载入");
+      notice(local("高清材质已载入","HD textures loaded"));
     }catch(e){
-      if(generation===loadID)notice("高清材质载入失败，可重新选择精细画质",true);
+      if(generation===loadID)notice(local("高清材质载入失败，可重新选择精细画质","HD textures failed. Select High to retry."),true);
       return;
     }finally{if(ready&&generation===loadID)$("quality").disabled=false}
   }
@@ -283,7 +321,7 @@ $("zoomOut").onclick=()=>mini.magnify(1/1.45);
 $("bounds").onclick=()=>mini.reset();$("locate").onclick=()=>mini.center();
 $("expand").onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await $("fpv").parentNode.requestFullscreen()}
-  catch{notice("当前浏览器不支持全屏",true)}
+  catch{notice(local("当前浏览器不支持全屏","Full screen unavailable"),true)}
 };
 function setCap(value){
   cap=value;
@@ -298,7 +336,7 @@ function modal(method,study=false){
   if(!run&&!method)return;
   wasFlying=!paused;paused=true;
   $("method").hidden=!method;$("report").hidden=method||study;$("experiment").hidden=!study;
-  say("title",study?"独立测试与复跑":method?"研究说明":"飞行详情");
+  say("title",study?local("独立测试与复跑","Independent trials"):method?local("研究说明","About the study"):local("飞行详情","Flight details"));
   if(study)experiments.update();
   if(!method&&!study) {
     const r=snapshot(run);
@@ -308,11 +346,11 @@ function modal(method,study=false){
       "任务失败":r.failed,"最小净空":metres(r.minFree)+" m","总决策":r.decisions,
       "训练步数":r.model?r.model.steps.toLocaleString():"无","控制周期":"100 ms","积分频率":"60 Hz"})){
       const pair=document.createElement("div"),term=document.createElement("dt"),val=document.createElement("dd");
-      term.textContent=key;val.textContent=v;pair.append(term,val);dl.append(pair);
+      term.textContent=translate(key);val.textContent=translate(v);pair.append(term,val);dl.append(pair);
     }
     $("events").replaceChildren(...r.events.slice(-60).reverse().map(e=>{
       const li=document.createElement("li");
-      li.textContent=clock(e.time)+"."+Math.floor((e.time%1)*10+1e-6)+"   "+e.label+(e.hit?" · "+collisionNames[e.hit.kind]:"");
+      li.textContent=clock(e.time)+"."+Math.floor((e.time%1)*10+1e-6)+"   "+translate(e.label)+(e.hit?" · "+translate(collisionNames[e.hit.kind]):"");
       return li;
     }));
     trace(r.logs,r.status);
@@ -327,15 +365,15 @@ $("study").onclick=async()=>{
     $("study").disabled=true;
     try{
       if(!globalThis.flightLoaded("study")){
-        notice("载入独立测试记录");
+        notice(local("载入独立测试记录","Loading independent trials"));
         await globalThis.flightLoad("study",(n,total)=>{
-          if(id===loadID)notice("实验档案 · "+Math.floor(n/total*100)+"%");
+          if(id===loadID)notice(local("实验档案 · ","Trial archive · ")+Math.floor(n/total*100)+"%");
         });
       }
       if(id!==loadID)return;
       actors={base:models.entries.map(loadActor),local:models.specialized.map(specialist)};
       experiments=inspector(launch);
-    }catch(e){if(id===loadID)notice("实验档案加载失败，可重试 · "+e.message,true);return}
+    }catch(e){if(id===loadID)notice(local("实验档案加载失败，可重试 · ","Could not load trial archive · ")+e.message,true);return}
     finally{if(ready&&id===loadID)$("study").disabled=false}
   }
   if(!$("panel").open)modal(false,true);
@@ -367,7 +405,7 @@ fpv.onpointermove=e=>{
   view.angles[0]=drag[2]-(e.clientX-drag[0])*.004;view.angles[1]=clamp(drag[3]+(e.clientY-drag[1])*.004,-1.1,1.1);dirty=true;
 };
 fpv.onpointerup=fpv.onpointercancel=()=>{drag=null;if(view){view.angles[0]=view.angles[1]=0;dirty=true}};
-fpv.addEventListener("webglcontextlost",e=>{e.preventDefault();error(Error("显卡上下文中断"))});
+fpv.addEventListener("webglcontextlost",e=>{e.preventDefault();error(Error(local("显卡上下文中断","WebGL context lost")))});
 new ResizeObserver(()=>{if(ready){view.resize();mini.paint();dirty=true}}).observe(fpv.parentNode);
 requestAnimationFrame(tick);
 boot();

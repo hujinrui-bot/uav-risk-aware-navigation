@@ -64,6 +64,12 @@ try{
   await page.locator("#loading").waitFor({state:"hidden",timeout:24000});
   assert.ok(launched>=2);
   assert.equal(await page.locator("#scene").inputValue(),"survey");
+  // A blocked audio device must not prevent policy execution.
+  await page.evaluate(()=>{window.AudioContext=undefined});
+  await page.locator("#play").click();
+  await page.waitForFunction(()=>Number(document.getElementById("count").dataset.decisions)>8);
+  assert.equal(await page.locator("#sound").isDisabled(),true);
+  assert.equal(await page.locator("#sound").getAttribute("aria-pressed"),"false");
   assert.deepEqual(errors,[]);
-  console.log("Recovered from dropped part; corrupt part rejected; manual reload and inference OK.");
+  console.log("Recovered from dropped part; corrupt part rejected; manual reload and inference without audio OK.");
 }finally{await browser.close()}

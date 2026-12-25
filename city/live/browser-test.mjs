@@ -16,7 +16,7 @@ const browser=await chromium.launch({headless:true,channel:process.env.BROWSER_C
 const results=[];
 try{
   for(const [width,height] of [[1440,900],[1366,768],[1920,1080],[390,844],[320,740]]){
-    const page=await browser.newPage({viewport:{width,height},acceptDownloads:true});
+    const page=await browser.newPage({viewport:{width,height},locale:"zh-CN",acceptDownloads:true});
     const errors=[];
     page.on("pageerror",e=>{errors.push(e.message);console.log(e)});
     page.on("console",m=>{if(m.type()==="error"){errors.push(m.text());console.log(m.text().slice(0,1150))}});

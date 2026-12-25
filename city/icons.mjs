@@ -24,4 +24,7 @@ import previous from "lucide-static/icons/skip-back.svg";
 import next from "lucide-static/icons/skip-forward.svg";
 import layout from "lucide-static/icons/dices.svg";
 import barrier from "lucide-static/icons/construction.svg";
-export const icons={play,pause,focus,locate,save,full,fit,chart,random,reset,scan,close,plus,minus,right,code,map,cpu,monitor,info,crosshair,flask,previous,next,layout,barrier};
+import pointer from "lucide-static/icons/mouse-pointer-click.svg";
+import volume from "lucide-static/icons/volume-2.svg";
+import muted from "lucide-static/icons/volume-x.svg";
+export const icons={play,pause,focus,locate,save,full,fit,chart,random,reset,scan,close,plus,minus,right,code,map,cpu,monitor,info,crosshair,flask,previous,next,layout,barrier,pointer,volume,muted};

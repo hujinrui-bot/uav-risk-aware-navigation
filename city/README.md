@@ -8,6 +8,9 @@
 
 ## 最短路径
 
+- **English live view**: Non-Chinese browsers default to English on first visit. Use the language switch or open `docs/index.html?scene=homes&lang=en`. Click or tap an open spot on the target map to fly. Choose another spot to redirect the drone in flight. Blocked targets leave the current mission unchanged.
+- **旋翼声**：首次交互起飞时启用 Web Audio，可用顶部扬声器静音。四个合成声源和气流噪声根据仿真速度、加速度、姿态和转向速率变化。暂停、打开详情、切到后台或任务停止时淡出。这不是实机转速测量或录音，不影响策略，也不会为已有录像配音。
+
 - **演示者**：完整检出仓库后双击 [docs/index.html](../docs/index.html)；不能只拿走这个 HTML。浏览器需启用 JavaScript、WebGL 2、硬件加速，推荐近期桌面 Edge 或 Chrome。已内置纹理、地图和确定性推理参数，无后台、云账户或外部 API。直接点右侧地图的空隙即可起飞。再次点选不改变当前位置和动量；换布局、换场景或显式重置才开启新任务。没有路径、超时和碰撞会停止。飞行中切换网络或限速会记录事件，不能继续沿用原实验的预期成绩。
 - **审阅者**：先在“复跑实验”选“街坊楼间穿行”，比较仅引导与全保护；再选“街道碰撞 · 仅过滤”。场景和任务由编号重新生成，归档只供对照结局、时间、净空与干预数。点击“飞行详情”查看原始神经动作、速度请求、执行指令、触发原因和三层扇区，下载该次 JSON。失败后日志保留到换场或手动重置。
 - **录像**：打开 [docs/films.html](../docs/films.html)，可逐段选择、在净空图上定位时间、下载网页副本。橙线表示改写；最低值取 60 Hz 的实测仿真值，图中采样点只有 10 Hz。不同码率的网页视频不作论文成绩来源。
@@ -60,6 +63,7 @@ npm.cmd test --prefix city
 npm.cmd run build --prefix city
 npm.cmd run test:loading --prefix city
 npm.cmd run test:browser --prefix city
+npm.cmd run test:visitor --prefix city
 npm.cmd run test:films --prefix city
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -q
 ```

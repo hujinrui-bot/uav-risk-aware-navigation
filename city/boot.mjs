@@ -1,5 +1,8 @@
 // Data packs are classic scripts locally, JSON payloads over HTTP. Loading
 // never evaluates a string. The same bytes work under the local server CSP.
+import {setupLanguage} from "./language.mjs";
+setupLanguage();
+const en=document.documentElement.lang==="en-GB";
 const list=FLIGHT_PARTS,offline=location.protocol==="file:";
 const $=id=>document.getElementById(id);
 const phase=$("phase"),progress=$("progress"),retry=$("retry");
@@ -19,7 +22,7 @@ function script(item,url){
     tag.async=true;tag.src=url;
     if(!offline)tag.integrity=item.integrity;
     const slow=item!==program?null:setTimeout(()=>{
-      retry.hidden=false;toast("三维引擎下载较慢，正在等待");
+      retry.hidden=false;toast(en?"Still loading the 3D engine":"三维引擎下载较慢，正在等待");
     },22000);
     const finish=ok=>{
       clearTimeout(slow);
@@ -40,23 +43,23 @@ async function request(item,url,mark){
   try{
     reset();
     const res=await fetch(url,{signal:controller.signal});
-    if(!res.ok||!res.body)throw Error("资源状态 "+res.status);
+    if(!res.ok||!res.body)throw Error("HTTP "+res.status);
     const reader=res.body.getReader(),data=new Uint8Array(item.size);
     let used=0;
     for(;;){
       const {value,done}=await reader.read();
       if(done)break;
       reset();
-      if(used+value.length>item.size)throw Error("资源长度不匹配");
+      if(used+value.length>item.size)throw Error(en?"Unexpected file size":"资源长度不匹配");
       data.set(value,used);used+=value.length;mark(used);
     }
-    if(used!==item.size)throw Error("文件不完整");
+    if(used!==item.size)throw Error(en?"Incomplete file":"文件不完整");
     const digest=await crypto.subtle.digest("SHA-256",data);
     if("sha256-"+btoa(String.fromCharCode(...new Uint8Array(digest)))!==item.integrity)
-      throw Error("文件校验失败");
+      throw Error(en?"Integrity check failed":"文件校验失败");
     const source=new TextDecoder().decode(data);
     const prefix="globalThis.registerFlightData(";
-    if(!source.startsWith(prefix)||!source.endsWith(");\n"))throw Error("数据格式不符");
+    if(!source.startsWith(prefix)||!source.endsWith(");\n"))throw Error(en?"Invalid data":"数据格式不符");
     register(JSON.parse(source.slice(prefix.length,-3)));
   }finally{clearTimeout(timer)}
 }
@@ -113,18 +116,18 @@ async function start(){
     document.head.appendChild(tag);
   }
   const pace=(n,total)=>{
-    toast("场景与策略 · "+(n/1e6).toFixed(2)+" / "+(total/1e6).toFixed(2)+" MB");
+    toast((en?"Scene and policy · ":"场景与策略 · ")+(n/1e6).toFixed(2)+" / "+(total/1e6).toFixed(2)+" MB");
     progress.value=5+Math.round(59*n/total);
   };
   const slow=setTimeout(()=>{retry.hidden=false},24000);
   try{
     await Promise.all([pack("core",pace),...(offline?[pack("study"),pack("full")]:[pack("preview")])]);
-    retry.hidden=true;progress.value=68;toast("载入三维引擎");
+    retry.hidden=true;progress.value=68;toast(en?"Loading 3D engine":"载入三维引擎");
   }finally{clearTimeout(slow)}
   await get(program,()=>{});
 }
 start().catch(e=>{
-  toast((offline?"请检查项目文件是否完整":"资源下载失败")+" · "+e.message);
+  toast((en?(offline?"Check the project files":"Download failed"):(offline?"请检查项目文件是否完整":"资源下载失败"))+" · "+e.message);
   retry.hidden=false;progress.hidden=true;
   $("play").disabled=true;
 });

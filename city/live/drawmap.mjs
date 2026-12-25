@@ -181,7 +181,9 @@ export function drawMap(canvas,get,onGoal) {
       const clear=valid(w,atGround(w,x,z),s.time)&&s.status!=="collision";
       const tint=clear?"#aaffd7":"#ff926d";
       marker(hover,7,"#0b141a66",tint);
-      const label=s.status==="collision"?"需重置":clear?"X "+x.toFixed(1)+"  Z "+z.toFixed(1)+" m":"不可选";
+      const en=document.documentElement.lang==="en-GB";
+      const label=s.status==="collision"?(en?"Reset first":"需重置"):clear?
+        (en?"Set target":"设为目标")+" · X "+x.toFixed(1)+"  Z "+z.toFixed(1)+" m":(en?"Blocked":"不可选");
       ctx.font="12px Consolas, Microsoft YaHei";
       const width=ctx.measureText(label).width+14;
       const left=clamp(hover[0]+13,5,canvas.clientWidth-width-5);
@@ -200,7 +202,7 @@ export function drawMap(canvas,get,onGoal) {
     ctx.fillStyle="#e6f4ef";ctx.font="11px system-ui";ctx.fillText(m+" m",14,y-6);ctx.fillRect(14,y,m*p.scale,1.6);
     if(w.profile==="survey"){
       ctx.font="10px system-ui";
-      const label="© OpenStreetMap 贡献者";
+      const label=document.documentElement.lang==="en-GB"?"© OpenStreetMap contributors":"© OpenStreetMap 贡献者";
       const left=canvas.clientWidth-ctx.measureText(label).width-15;
       ctx.fillStyle="#11191cd9";ctx.fillRect(left-6,y-12,canvas.clientWidth-left+6,21);
       ctx.fillStyle="#cef2ec";ctx.fillText(label,left,y+3);

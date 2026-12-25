@@ -53,4 +53,50 @@ optgroup{background:var(--surface)}
 #trace dd{white-space:pre-wrap;font-size:14px}#trace small{font-size:12px}
 .scrub{display:flex;gap:10px;align-items:center}.scrub input{flex:1;min-width:0;margin:0}
 #sweep{width:100%}
+#mapGuide{display:flex;align-items:center;gap:9px;background:#163632;color:var(--teal);font-weight:600;font-size:13px;line-height:18px;padding:7px 15px;min-height:36px}
+#mapGuide svg{width:17px;height:17px}
+#mapGuide[data-tone=invalid]{background:#432c23;color:#ffbb92}
+#mapGuide[data-tone=paused]{background:#392f1b;color:var(--gold)}
+#language{font-size:13px;font-weight:600;border:1px solid var(--line);min-width:43px}
+#sound[aria-pressed=true]{color:var(--teal)}
+html:lang(en){font-family:"Segoe UI",system-ui,sans-serif}
+html:lang(en) .legend{gap:12px;padding-inline:13px}
+html:lang(en) .mission dt{font-size:12px}
+html:lang(en) .pick label:first-child{max-width:215px}
+html:lang(en) .pick label:last-child{max-width:192px}
+html:lang(en) .pick select{width:100%}
+@media(max-width:1190px){
+  .top{padding-inline:12px;gap:8px}.tools{gap:3px}
+  #study span,h1 span{display:none}
+  html:lang(en) .speedline{gap:16px}
+  html:lang(en) footer{gap:6px;padding-inline:12px}
+  html:lang(en) nav{gap:10px}
+}
+@media(max-width:1000px){
+  html:lang(en) .pick label i{display:none}
+  html:lang(en) .speedline{gap:9px;font-size:11px;left:14px;right:45px}
+  html:lang(en) .speedline strong{font-size:18px}
+}
+@media(max-width:860px){
+  .camera{height:clamp(210px,calc(100dvh - 330px - min(60.61vw,390px)),475px)}
+  html:lang(en) .pick label{max-width:none!important}
+  #mapGuide{padding-inline:12px;font-size:12px}
+}
+@media(max-width:500px){
+  .tools{gap:0}.tools button{min-width:31px;padding:0 5px}
+  .tools label{padding-inline:2px}.top{padding-inline:7px;gap:5px}
+  .top h1{font-size:14px;gap:4px}.top h1 svg{width:19px}
+  html:lang(en) .legend{font-size:11px;gap:9px;padding-inline:9px}
+  html:lang(en) .speedline{gap:3px;font-size:10px;left:8px;right:37px}
+  html:lang(en) .speedline strong{font-size:15px}
+  html:lang(en) .toggle{font-size:12px;gap:3px}
+  html:lang(en) .osd,html:lang(en) .lens{font-size:10px;gap:5px}
+  html:lang(en) #heading{font-size:12px}
+}
+@media(max-width:370px){
+  .top h1 i{display:none}.tools select{max-width:76px}
+  html:lang(en) .speedline strong{font-size:14px}
+  html:lang(en) .mainBtn{width:94px;font-size:12px}
+  html:lang(en) .legend{font-size:10px;gap:7px}
+}
 @media(max-width:480px){#stats{grid-template-columns:1fr 1fr}#trace dd{font-size:12px}}

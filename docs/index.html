@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111819">
-  <title>航迹 · 无人机三维导航实验室</title>
+  <title>RiskNav · UAV navigation simulator</title>
   <link rel="stylesheet" href="city/site.css">
   <script defer src="city/flight.js"></script>
 </head>
@@ -43,6 +43,8 @@
       <select id="quality" aria-label="画质"><option value="0">流畅</option><option value="1" selected>均衡</option><option value="2">精细</option></select>
     </label>
     <button id="about" data-ic="info" aria-label="研究说明" title="研究说明"></button>
+    <button id="sound" disabled aria-pressed="true" aria-label="旋翼声" title="旋翼声" data-ic="volume"></button>
+    <button id="language" disabled aria-label="Switch to English" title="Switch to English">EN</button>
   </div>
 </header>
 <main>
@@ -74,7 +76,8 @@
         <button id="bounds" data-ic="fit" title="显示全图" aria-label="显示全图"></button>
       </div>
     </div>
-    <canvas id="map" tabindex="0" aria-label="点选导航目标"></canvas>
+    <div id="mapGuide" role="status" aria-live="polite" aria-atomic="true"><i data-ic="pointer" aria-hidden="true"></i><span id="guideText"></span></div>
+    <canvas id="map" tabindex="0" aria-label="点选导航目标" aria-describedby="guideText"></canvas>
     <div class="layoutBar">
       <label title="切换任务布局，重新开始"><select id="layout" aria-label="切换任务布局"></select></label>
       <button id="shuffle" data-ic="layout" title="换一组障碍并重新开始" aria-label="换一组障碍并重新开始"></button>
