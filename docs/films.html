@@ -19,8 +19,8 @@
 <main>
   <section class="record" aria-labelledby="name">
     <div class="movie">
-      <video controls playsinline preload="metadata" aria-label="连续飞行仿真录像"></video>
-      <p id="error" role="alert" hidden>录像未能加载 <button id="retry">重试</button></p>
+      <video controls playsinline preload="auto" aria-label="连续飞行仿真录像"></video>
+      <p id="error" role="status" hidden><span id="message"></span><button id="retry" hidden>重试</button></p>
     </div>
     <div class="heading">
       <h2 id="name">连续飞行</h2>

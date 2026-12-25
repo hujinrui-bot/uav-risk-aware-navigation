@@ -30,7 +30,7 @@ MODES = ("baseline", "risk")
 STATIC = {"/lab.html": ("index.html", "text/html"),
           "/app.js": ("app.js", "text/javascript"), "/style.css": ("style.css", "text/css"),
           "/flight.css": ("flight.css", "text/css")}
-FILMS = ("housing", "survey", "waterfront", "woodland", "roundabout", "diversion", "long")
+FILMS = ("housing", "dense", "homes", "survey", "waterfront", "woodland", "roundabout", "diversion", "long")
 VIDEO_PATHS = {f"/videos/{film}.mp4" for film in FILMS}
 TELEMETRY_FILES = {
     "/index.html": "text/html", "/city/flight.js": "text/javascript", "/city/site.css": "text/css",
@@ -39,6 +39,7 @@ TELEMETRY_FILES = {
        if f.stem.removeprefix("data-").isdigit()},
     "/films.html": "text/html", "/city/recordings.js": "text/javascript", "/city/films.css": "text/css",
     "/city/films.js": "text/javascript", **{f"/videos/{film}.jpg": "image/jpeg" for film in FILMS},
+    **{f"/videos/{film}.webp": "image/webp" for film in FILMS},
     "/telemetry.html": "text/html", "/telemetry.css": "text/css",
     "/telemetry.js": "text/javascript", "/results/telemetry/windows.js": "text/javascript",
     **{f"/icons/{icon}.svg": "image/svg+xml" for icon in (

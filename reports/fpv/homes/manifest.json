@@ -1,0 +1,122 @@
+{
+  "config": "18c32f7df7a908fef1ceb2661ff7d454f556a578d70fbfab03373a7c9e69aaf9",
+  "maps": [
+    96001,
+    96002,
+    96003,
+    96004,
+    96005,
+    96006,
+    96007,
+    96008,
+    96009,
+    96010,
+    96011,
+    96012
+  ],
+  "cases": [
+    "opposite",
+    "switch",
+    "near",
+    "special"
+  ],
+  "caps": [
+    5,
+    8,
+    11
+  ],
+  "models": [
+    {
+      "name": "geo",
+      "mode": "geo",
+      "seed": 0,
+      "version": "none",
+      "steps": 0
+    },
+    {
+      "name": "ppo",
+      "mode": "ppo",
+      "seed": 117,
+      "version": "fpv-4-local",
+      "steps": 2097152
+    },
+    {
+      "name": "local-guided",
+      "mode": "guided",
+      "seed": 117,
+      "version": "fpv-4-local",
+      "steps": 2097152
+    },
+    {
+      "name": "local-guard",
+      "mode": "guard",
+      "seed": 117,
+      "version": "fpv-4-local",
+      "steps": 2097152
+    },
+    {
+      "name": "ppo",
+      "mode": "ppo",
+      "seed": 238,
+      "version": "fpv-4-local",
+      "steps": 3145728
+    },
+    {
+      "name": "local-guided",
+      "mode": "guided",
+      "seed": 238,
+      "version": "fpv-4-local",
+      "steps": 3145728
+    },
+    {
+      "name": "local-guard",
+      "mode": "guard",
+      "seed": 238,
+      "version": "fpv-4-local",
+      "steps": 3145728
+    },
+    {
+      "name": "ppo",
+      "mode": "ppo",
+      "seed": 359,
+      "version": "fpv-4-local",
+      "steps": 3407872
+    },
+    {
+      "name": "local-guided",
+      "mode": "guided",
+      "seed": 359,
+      "version": "fpv-4-local",
+      "steps": 3407872
+    },
+    {
+      "name": "local-guard",
+      "mode": "guard",
+      "seed": 359,
+      "version": "fpv-4-local",
+      "steps": 3407872
+    }
+  ],
+  "sources": {
+    "homes-protocol.json": "18c32f7df7a908fef1ceb2661ff7d454f556a578d70fbfab03373a7c9e69aaf9",
+    "homes-eval.mjs": "6d70ae1e790bbc19735427be5a954996e967391c35ecb06da5de2f4ed1fd6676",
+    "courts-homes.mjs": "42046dd0ff23612678c17c771f629049637d527bed2fd0e0187f28c70b5a279f",
+    "courts-plus.mjs": "0b102e213c647a4664a14acb70b1e58a75297261030daf33dd9e62093b5392a4",
+    "courts.mjs": "666bf8e966b3e491abb15e002bc5f90eb7521857f17a8c21952f207f62e4260c",
+    "ahead-trials.mjs": "265d0cd60d8eb3b703c13afe5ac2006e47be1a1deb6256ef0705b933673e4a27",
+    "district-trials.mjs": "40bcaffa41bcaa97c23dedc2cccbdfcd3866151ab9ecc78247835cd943f535c1",
+    "districts.mjs": "4ac36bc2ca818c859af7dab27921041e333a5a5bb2d9b6fe5cdbc817e586cc1b",
+    "alleys.mjs": "0e8d33af3f2626f0b7a9e288deb8a30c128da144a6115c8958315a5dc285fc1c",
+    "scene.mjs": "e8ea99e48873a424f1b20879d4582ebe2abcc5ce6eb4214f04c1cedf8584bea7",
+    "dynamics.mjs": "9c3da947c6624deabcd0c06ca142b8a31e86ef5f333a73dc24ef90331a91a67e",
+    "session.mjs": "2e53e5e31be6af6e287946fcfa8c1ea934b1859c6a4291b5f2b87ffb346b95fa",
+    "navigator.mjs": "98e6f9ad6dbce2e2afe7a33e324bb9ceb2e52e8ec2e958b1849a447b455ffa72",
+    "local-model.mjs": "3a810c1589deb3de87d37e1d1f963351fffa06aa594f6dc50015cc78ca6f9241",
+    "local.json": "a19584f2ac308766ca193e7f2a2cbce53023e27871fe038a2ee608428c283934",
+    "../world.mjs": "47fe8d8f29f1acc053ab7f4f9017ddd1bdd9e01bacd2ad37f0e44aa41db8b223"
+  },
+  "outputs": {
+    "results": "29abe339d5e91b8a823e6c6180c39cb1d63772445ad458545af82ab2cf481aaf",
+    "episodes": "02fe8c7c9f4d22872850b904cabb88a82e8bc5afe49a4ca3e4acdff941fbd0f8"
+  }
+}

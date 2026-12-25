@@ -2,7 +2,7 @@
   "use strict";
   const data=window.flightArchive;
   const $=id=>document.getElementById(id),video=document.querySelector("video");
-  const title={housing:"武昌街坊 · 楼群",woodland:"蛇山林地 · 穿林",waterfront:"楚河汉街 · 滨水",
+  const title={housing:"武昌街坊 · 楼群",dense:"高密住宅 · 楼间穿梭",homes:"密集住宅 · 房屋穿梭",woodland:"蛇山林地 · 穿林",waterfront:"楚河汉街 · 滨水",
     roundabout:"光谷广场 · 环岛",diversion:"光谷天地 · 封路",long:"蛇山林地 · 长测",survey:"蛇山北 · 地图巷道"};
   const base="https://github.com/hujinrui-bot/uav-risk-aware-navigation/blob/main/reports/fpv/";
   const pad=n=>String(Math.floor(n)).padStart(2,"0");
@@ -10,6 +10,22 @@
   const graph=$("timeline"),staticLayer=document.createElement("canvas");
   let key,row,plotWidth,raf,drag=false;
   const buttons={};
+  let trouble,delay;
+  function clearStatus(){
+    clearTimeout(trouble);clearTimeout(delay);
+    $("error").hidden=true;
+  }
+  function report(message,failed=false,retry=false){
+    $("message").textContent=message;
+    $("error").toggleAttribute("data-error",failed);
+    $("retry").hidden=!retry;
+    $("error").hidden=false;
+  }
+  function wait(message){
+    clearStatus();
+    delay=setTimeout(()=>report(message),980);
+    trouble=setTimeout(()=>report("缓冲较慢 · "+clock(video.currentTime||0),false,true),15000);
+  }
   function plot(){
     if(!row)return;
     const ratio=Math.min(devicePixelRatio,2),width=graph.clientWidth,height=graph.clientHeight;
@@ -66,9 +82,10 @@
     key=id;row=data[id];
     const file="videos/"+id;
     for(const [name,el] of Object.entries(buttons))el.setAttribute("aria-current",String(name===key));
-    $("error").hidden=true;video.pause();
+    clearStatus();video.pause();
     video.poster=file+".jpg";
     video.src=file+".mp4";
+    wait("载入录像 · "+clock(row.seconds));
     $("name").textContent=title[id];
     $("launch").href="index.html?scene="+row.scene;
     $("back").href=$("launch").href;
@@ -86,7 +103,7 @@
   }
   for(const [id,r] of Object.entries(data)){
     const b=buttons[id]=document.createElement("button"),img=document.createElement("img");
-    b.dataset.key=id;img.src="videos/"+id+".jpg";img.alt="";
+    b.dataset.key=id;img.alt="";img.decoding="async";img.fetchPriority="low";
     const box=document.createElement("span"),text=document.createElement("b"),detail=document.createElement("small");
     text.textContent=title[id];
     detail.textContent=clock(r.seconds)+" · "+(r.dist/1000).toFixed(2)+" km";
@@ -108,10 +125,22 @@
     if(value!==undefined){e.preventDefault();video.currentTime=Math.max(0,Math.min(row.seconds,value));draw()}
   };
   video.onplay=loop;video.onpause=video.onseeked=video.ontimeupdate=draw;
-  video.onerror=()=>{$("error").hidden=false};
-  $("retry").onclick=()=>{$("error").hidden=true;video.load()};
+  video.onwaiting=()=>wait("正在缓冲 · "+clock(video.currentTime));
+  video.onplaying=video.oncanplay=video.onloadeddata=clearStatus;
+  video.onerror=()=>{
+    clearStatus();
+    report(video.error?.code===3?"无法解码视频":"录像载入失败",true,true);
+  };
+  $("retry").onclick=()=>{
+    const time=video.currentTime||0,play=!video.paused;
+    video.load();
+    video.currentTime=time;
+    wait("重新连接 · "+clock(time));
+    if(play)video.play().catch(()=>{});
+  };
   window.onhashchange=()=>select(location.hash.slice(1));
   new ResizeObserver(plot).observe(graph);
   if(!data.housing)throw Error("缺少楼群录像索引");
   select(location.hash.slice(1));
+  for(const [id,b] of Object.entries(buttons))b.querySelector("img").src="videos/"+id+".webp";
 })();

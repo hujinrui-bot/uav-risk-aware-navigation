@@ -4,6 +4,7 @@ import {gzipSync} from "node:zlib";
 import {cfg,report,root,json,dir,checksum} from "./models.mjs";
 import {localSelection,localPolicy} from "./local-model.mjs";
 import {tours,tour} from "./tours.mjs";
+import {homeTour,homeTourSpec} from "./home-tour.mjs";
 
 const out=resolve(report,"tours"),logs=resolve(root,"runs/fpv/tours");
 mkdirSync(logs,{recursive:true});
@@ -11,8 +12,8 @@ mkdirSync(out,{recursive:true});
 const rows=[],archives={};
 for(const seed of cfg.seeds){
   const actor=localPolicy(seed);
-  for(const job of Object.keys(tours)){
-    const m=tour(job,actor);
+  for(const job of [...Object.keys(tours),homeTourSpec.id]){
+    const m=job==="homes"?homeTour(actor):tour(job,actor);
     while(m.tick()){}
     const {events,history,targets,logs:decisions,...row}=m.summary();
     const key=job+"-"+seed;
@@ -30,4 +31,5 @@ for(const seed of cfg.seeds){
 }
 json(resolve(out,"results.json"),rows);
 json(resolve(out,"manifest.json"),{archives,source:checksum(resolve(dir,"tours.mjs")),
+  homeTour:checksum(resolve(dir,"home-tour.mjs")),
   selection:checksum(resolve(report,"local","selection.json")),results:checksum(resolve(out,"results.json"))});

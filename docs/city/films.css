@@ -30,8 +30,9 @@ small{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabul
 .record{min-width:0;padding-bottom:32px}
 .movie{position:relative;background:#000}
 video{display:block;width:100%;max-height:75dvh;aspect-ratio:16/9;object-fit:contain}
-#error{position:absolute;top:25%;left:50%;transform:translateX(-50%);color:#ffccac;padding:12px;background:#11191bee}
-#retry{display:inline-flex;margin-left:10px;color:var(--mint)}
+#error{position:absolute;top:16%;left:50%;transform:translateX(-50%);color:var(--text);padding:7px 12px;background:#11191bee;max-width:90%;width:max-content;border-radius:4px}
+#error[data-error]{color:#ffccac}
+#retry:not([hidden]){display:inline-flex;margin-left:9px;color:var(--mint);padding:6px}
 .heading,.line{justify-content:space-between;gap:10px;flex-wrap:wrap;margin:17px 24px 0}
 #name{font-size:19px}
 #save{color:var(--muted);gap:7px;font:14px Consolas,monospace}

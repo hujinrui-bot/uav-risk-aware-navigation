@@ -1,0 +1,44 @@
+{
+  "version": "fpv-4-ahead",
+  "defaultSeed": 117,
+  "selection": "Rank positive checkpoints by .62*guided + .38*guard - .52*guard_rate + .022*guard_speed where method = (arrivals - .75*collisions) / n and guard_speed is episode mean m/s with failures scored as zero. Keep earliest in a tie. Select one demo seed using validation only. Compare all three on fresh cases. No retuning after test.",
+  "validation": [
+    25001,
+    25002,
+    25003
+  ],
+  "selected": [
+    {
+      "seed": 117,
+      "steps": 3407872,
+      "sha256": "a8ed00c9b74e0e58a3dc9c14f611e6334a9b9e263f233a1ed43be5e7c212f7a7",
+      "policySha256": "aa97d0f9889d82e959107ddd9805247502265746a9922563a9af54d3c77557c9",
+      "source": "136566e35d508d57f6a868eac6fd96cf7b3b0a49833d79c0fb80b3abae458040",
+      "additional": 1310720,
+      "training": "606a091b8837b557351aacaea67fb95bdc49e4e747843e66278993673259d5c0",
+      "score": 1.119744405314475
+    },
+    {
+      "seed": 238,
+      "steps": 4718592,
+      "sha256": "a25954e6438b1c1b27502fbd5e3ce6948a41230db4a868d0d1a4c6b7cd3df755",
+      "policySha256": "de0319853a1b78aad9ed38ee15ef2096635242728612ced4241203c85552336d",
+      "source": "e62bf6a3e92d751344a4ded5308ee6539e70a347eff84ba1e9624976042b5536",
+      "additional": 1572864,
+      "training": "a0049a9649b674b4175c8a3e304fa352b34fa71068890a3605bab3f3f9e88992",
+      "score": 1.1148659707425803
+    },
+    {
+      "seed": 359,
+      "steps": 4980736,
+      "sha256": "e9ac6ecdd515630d15257f4ea4afb48b88b78cef00582a00d7696edadc1218fc",
+      "policySha256": "92267f7f7e9c98aadcb4759dc44180154e83e1c7e37000f9b18e7dd8c7df9792",
+      "source": "fa3a94fca3fd6b701ebb9496ab2f2c48cc4d694618037dbcddc37501f994890c",
+      "additional": 1572864,
+      "training": "7a796211a8727fbacdf4786baa123e7096577337eeda5d70f7b12dfe378897c5",
+      "score": 1.112315768066154
+    }
+  ],
+  "config": "b5eaf749155ccf73480493767ed7943b52b8ca895f3e2487358d75a8045dee76",
+  "source": "0b2839e58aa123d1e276a4b70a9a10186692ae7ae0845c6d7dff23d3ef75a8ba"
+}

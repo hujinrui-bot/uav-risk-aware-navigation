@@ -1,0 +1,11 @@
+{
+  "version": "fpv-4-dense-compare",
+  "seed": 40196,
+  "maps": [95001, 95002, 95003, 95004, 95005, 95006, 95007, 95008, 95009, 95010, 95011, 95012],
+  "layouts": [80621, 80622, 80623, 80624, 80625, 80626, 80627, 80628, 80629, 80630, 80631, 80632],
+  "scenes": ["courts", "dense"],
+  "checks": ["opposite", "switch", "near", "special"],
+  "caps": [5, 8, 11],
+  "seeds": [117, 238, 359],
+  "selection": "No map in this test contributed to training or model choice. Base and denser runs share challenge IDs, start points, targets, task seeds, dynamics and speed caps. The denser scene only subtracts building footprint and introduces additional portals; failures are retained. PPO compares local 4L and ahead 4A with independent deterministic selection. The safety filter remains part of guard, not the learned policy. Scene seeds are fresh and identical across paired scenes. Resampling unit is the whole map."
+}

@@ -8,6 +8,7 @@ import {localSelection,localNetwork,localPolicy} from "./local-model.mjs";
 import {specialist} from "./specialist.mjs";
 import {trial,checkTrial} from "./trial.mjs";
 import {tours,tour} from "./tours.mjs";
+import {homeTour,homeTourSpec} from "./home-tour.mjs";
 import cfg from "./local.json" with {type:"json"};
 import protocol from "./district-protocol.json" with {type:"json"};
 import {initialSeed} from "./districts.mjs";
@@ -101,10 +102,11 @@ test("uninterrupted tour records use the validation-selected weights and stop on
   const rows=load("tours","results.json"),meta=load("tours","manifest.json");
   assert.equal(meta.results,checksum(resolve(report,"tours","results.json")));
   assert.equal(meta.source,checksum(resolve(dir,"tours.mjs")));
+  assert.equal(meta.homeTour,checksum(resolve(dir,"home-tour.mjs")));
   assert.equal(meta.selection,checksum(resolve(report,"local","selection.json")));
-  assert.equal(rows.length,Object.keys(tours).length*cfg.seeds.length);
+  assert.equal(rows.length,(Object.keys(tours).length+1)*cfg.seeds.length);
   for(const r of rows){
-    assert.equal(r.requestedFrames,tours[r.job].seconds*60);
+    assert.equal(r.requestedFrames,(r.job==="homes"?homeTourSpec:tours[r.job]).seconds*60);
     assert.equal(r.completed,r.frames===r.requestedFrames&&!r.failed);
     assert.equal(r.model.version,cfg.version);
     if(!r.completed||r.model.seed===localSelection().defaultSeed){
@@ -112,7 +114,7 @@ test("uninterrupted tour records use the validation-selected weights and stop on
       const file=resolve(report,"tours",key);
       assert.equal(meta.archives[key],checksum(file));
       const record=JSON.parse(gunzipSync(readFileSync(file)));
-      const m=tour(r.job,localPolicy(r.model.seed));
+      const m=r.job==="homes"?homeTour(localPolicy(r.model.seed)):tour(r.job,localPolicy(r.model.seed));
       while(m.tick()){}
       const s=m.summary();
       assert.equal(s.frames,r.frames);

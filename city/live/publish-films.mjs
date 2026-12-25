@@ -17,7 +17,7 @@ const ffmpeg=process.env.FFMPEG||(existsSync(tool)?tool:"ffmpeg");
 const args=process.argv.slice(2),verify=args.includes("--verify");
 const normal=["-hide_banner","-nostdin","-y","-loglevel","error"];
 const read=path=>JSON.parse(readFileSync(path));
-const names=["housing","survey",...Object.keys(tours).filter(id=>id!=="housing")];
+const names=["housing","survey",...Object.keys(tours).filter(id=>id!=="housing"),"homes"];
 const keys=args.filter(a=>!a.startsWith("--"));
 assert.ok(keys.every(id=>names.includes(id)));
 async function hash(file){
@@ -67,7 +67,8 @@ for(const id of keys.length?keys:names){
       Math.round(rate*1.36)+"k","-bufsize",rate*2+"k","-g","120","-color_range","tv",
       "-colorspace","bt709","-color_primaries","bt709","-color_trc","iec61966-2-1","-movflags","+faststart","-an",dst];
     execFileSync(ffmpeg,[...normal,...p],{stdio:"inherit",windowsHide:true});
-    const pick={housing:15.6,survey:6.7,woodland:2.3,waterfront:1.55,roundabout:6.2,diversion:4.38,long:31.5}[id];
+    const pick={housing:15.6,dense:24.2,homes:18.4,survey:6.7,woodland:2.3,waterfront:1.55,
+      roundabout:6.2,diversion:4.38,long:31.5}[id];
     execFileSync(ffmpeg,[...normal,"-ss",String(Math.min(pick,row.elapsed*.88)),"-i",src,
       "-vf","scale=1176:-2:flags=lanczos","-frames:v","1","-q:v","2",poster],{stdio:"inherit",windowsHide:true});
     const stream=inspect(dst,row.frames,width,height);
@@ -78,6 +79,13 @@ for(const id of keys.length?keys:names){
   assert.equal(meta.sha256,await hash(dst));
   assert.equal(meta.source,row.videoSha256);
   assert.equal(meta.poster,checksum(poster));
+  const thumb=resolve(dir,id+".webp");
+  if(!verify&&(!existsSync(thumb)||args.includes("--replace"))){
+    execFileSync(ffmpeg,[...normal,"-i",poster,"-vf","scale=256:144:flags=lanczos",
+      "-frames:v","1","-c:v","libwebp","-quality","76",thumb],{stdio:"inherit",windowsHide:true});
+  }
+  assert.ok(statSync(thumb).size<32000);
+  assert.equal(readFileSync(thumb).subarray(8,12).toString(),"WEBP");
   assert.ok(meta.bytes<99*1024**2&&meta.bytes===statSync(dst).size);
   if(verify)inspect(dst,row.frames,width,height);
   items[id]={...timeline(row),height:meta.height,size:meta.bytes};

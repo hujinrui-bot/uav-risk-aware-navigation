@@ -1,0 +1,10 @@
+{
+  "version": "fpv-4-homes-independent",
+  "maps": [96001, 96002, 96003, 96004, 96005, 96006, 96007, 96008, 96009, 96010, 96011, 96012],
+  "cases": ["opposite", "switch", "near", "special"],
+  "caps": [5, 8, 11],
+  "seeds": [117, 238, 359],
+  "methods": ["geo", "ppo", "local-guided", "local-guard"],
+  "bootstrap": {"draws": 10000, "seed": 81401},
+  "notes": "Independent residential-seed maps. No layout seed was used for training or validation. Each case and cap shares the same task generator across methods. PPO seeds are retained as separate models. Route guidance and safety filtering are reported as separate interventions. The episode is the sampling unit and map-cluster bootstrap is reported for paired method differences."
+}

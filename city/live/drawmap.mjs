@@ -116,7 +116,7 @@ export function drawMap(canvas,get,onGoal) {
         if(o.kind==="building"){
           c.strokeStyle="#b7c2c4";c.lineWidth=.42;
           c.strokeRect(o.x-o.rx,o.z-o.rz,o.rx*2,o.rz*2);
-          c.fillStyle=o.rowHouse&&!o.flat?"#bb987e":"#78858d";
+          c.fillStyle=w.profile==="homes"?"#c39b78":o.rowHouse&&!o.flat?"#bb987e":"#78858d";
           c.fillRect(o.x-o.rx+.72,o.z-o.rz+.72,o.rx*2-1.44,.75);
         }
       }else{

@@ -9,12 +9,13 @@ import {root,readSelection,report,trained,chosen,json,checksum} from "./models.m
 import {missions,liveMission} from "./missions.mjs";
 import {tours,tour} from "./tours.mjs";
 import {surveyTour,surveyed} from "./survey-tour.mjs";
+import {homeTour,homeTourSpec} from "./home-tour.mjs";
 import {localPolicy} from "./local-model.mjs";
 
 const args=process.argv.slice(2);
 const dev=args.includes("--dev");
 const district=args.includes("--district");
-const cases=district?{...tours,survey:surveyed}:missions;
+const cases=district?{...tours,survey:surveyed,[homeTourSpec.id]:homeTourSpec}:missions;
 const quality=Number(args.find(x=>x.startsWith("--quality="))?.split("=")[1]||2);
 if(![1,2].includes(quality))throw Error("Select 1 (balanced) or 2 (fine) for 1080p");
 const job=args.find(x=>!x.startsWith("--"))||"sample";
@@ -50,7 +51,8 @@ function verifyFilm(path,expected){
   return {frames,seconds:sec,info:info.trim(),fullDecode:true};
 }
 function compareTrace(job,events){
-  const ref=job==="survey"?surveyTour(actor,sample):district?tour(job,actor,sample):liveMission(job,actor,sample);
+  const ref=job==="survey"?surveyTour(actor,sample):job==="homes"?homeTour(actor,sample):
+    district?tour(job,actor,sample):liveMission(job,actor,sample);
   while(ref.tick()){}
   const expected=ref.run.logs;
   if(events.length!==expected.length)throw Error("Decision count mismatch");

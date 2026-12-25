@@ -168,8 +168,9 @@ class PlanningHTTPTests(unittest.TestCase):
     def test_film_ranges_support_seeking_but_only_for_published_media(self):
         for page in ("/films.html", "/city/recordings.js", "/city/films.js", "/city/films.css"):
             self.assertEqual(self.request("GET", page)[0], 200)
-        for key in ("housing", "survey", "waterfront", "woodland", "roundabout", "diversion", "long"):
+        for key in ("housing", "dense", "homes", "survey", "waterfront", "woodland", "roundabout", "diversion", "long"):
             self.assertEqual(self.request("GET", "/videos/"+key+".jpg")[2][:2], b"\xff\xd8")
+            self.assertEqual(self.request("GET", "/videos/"+key+".webp")[2][8:12], b"WEBP")
             url = "/videos/"+key+".mp4"
             status, headers, data = self.request("GET", url, headers={"Range": "bytes=0-31"})
             self.assertEqual(status, 206)

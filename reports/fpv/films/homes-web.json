@@ -1,0 +1,14 @@
+{
+  "job": "homes",
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "frames": 6000,
+  "seconds": 100,
+  "source": "2172f14a42ecf58a91a4b12298dc63d53e5f886473cf52c0662f1b71012bbd86",
+  "sha256": "1bda62514e7599a3c2a6db4601075e917d14db00f8c6a4131d842660d517d874",
+  "poster": "8dfa5a9ad479993b5523b5f4ea449078c5b698346124bb412faded83f337f074",
+  "bytes": 38660200,
+  "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 1280x720, 3087 kb/s, 60 fps, 60 tbr, 15360 tbn (default)",
+  "fullDecode": true
+}

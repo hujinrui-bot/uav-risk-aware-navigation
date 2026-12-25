@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build.mjs",
     "map": "node map.mjs",
-    "test": "node --test live/live.test.mjs live/release.test.mjs live/extensions.test.mjs live/district.test.mjs live/archive.test.mjs live/survey.test.mjs live/courts.test.mjs",
+    "test": "node --test live/live.test.mjs live/release.test.mjs live/extensions.test.mjs live/district.test.mjs live/archive.test.mjs live/survey.test.mjs live/courts.test.mjs live/courts-plus.test.mjs live/courts-homes.test.mjs live/homes-eval.test.mjs",
     "test:browser": "node live/browser-test.mjs",
     "test:films": "node live/films.test.mjs",
     "test:loading": "node live/loading.test.mjs",

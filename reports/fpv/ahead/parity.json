@@ -1,0 +1,23 @@
+[
+  {
+    "subdir": "ahead/ppo-117",
+    "steps": 3407872,
+    "observations": 1629,
+    "max_error": 2.384185791015625e-07,
+    "mean_error": 2.569112567130105e-08
+  },
+  {
+    "subdir": "ahead/ppo-238",
+    "steps": 4718592,
+    "observations": 1606,
+    "max_error": 1.7881393432617188e-07,
+    "mean_error": 2.044030367187588e-08
+  },
+  {
+    "subdir": "ahead/ppo-359",
+    "steps": 4980736,
+    "observations": 1604,
+    "max_error": 2.384185791015625e-07,
+    "mean_error": 3.2229863222710264e-08
+  }
+]

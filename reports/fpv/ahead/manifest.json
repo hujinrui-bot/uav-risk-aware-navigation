@@ -1,0 +1,65 @@
+{
+  "selection": "0187e6223859b78f4b31a145c815cb353fdf74dea2e05ee2c5604643aa09295e",
+  "local": "fa38c3e55de42004bfe238e4c7cf28f7db8345f65811cebbfcce38d00c726e0e",
+  "baseline": "0f078464ffe6a3e3609579659589f87100a3e46983946563930aba0673fc9f51",
+  "sources": {
+    "ahead.json": "b5eaf749155ccf73480493767ed7943b52b8ca895f3e2487358d75a8045dee76",
+    "ahead.mjs": "a0088adf4cf3db6784962d8fbece282808836e1339fd693826c6fc4b4be78e91",
+    "ahead-worker.mjs": "720e2c18bcc84e0eceae69e590d95baf4b5ec20f3dd39976e623f06e22482ffc",
+    "ahead.py": "8bd501186e446bbba64baa43d37e530ea37130ad8f3a77104d2dd189e5e8ff3b",
+    "ahead-trials.mjs": "265d0cd60d8eb3b703c13afe5ac2006e47be1a1deb6256ef0705b933673e4a27",
+    "ahead-validate.mjs": "53cd7e2deefa0f70bdb3920cc84fd8bc48d05229d4147e436e01f8b96227ddd3",
+    "ahead-model.mjs": "0b2839e58aa123d1e276a4b70a9a10186692ae7ae0845c6d7dff23d3ef75a8ba",
+    "ahead-eval.mjs": "0cf8d9c3688fcaf9aa719f5b7cb3bbe392272eff89a60a02f077da08c6cbbb4a",
+    "train.py": "eac3b6017a23108ac1b41e95fc863ed9a1f0d4e162ea5ff92191bc9dbc6b5afa",
+    "districts.mjs": "4ac36bc2ca818c859af7dab27921041e333a5a5bb2d9b6fe5cdbc817e586cc1b",
+    "district-trials.mjs": "40bcaffa41bcaa97c23dedc2cccbdfcd3866151ab9ecc78247835cd943f535c1",
+    "courts.mjs": "666bf8e966b3e491abb15e002bc5f90eb7521857f17a8c21952f207f62e4260c",
+    "alleys.mjs": "0e8d33af3f2626f0b7a9e288deb8a30c128da144a6115c8958315a5dc285fc1c",
+    "dynamics.mjs": "9c3da947c6624deabcd0c06ca142b8a31e86ef5f333a73dc24ef90331a91a67e",
+    "navigator.mjs": "98e6f9ad6dbce2e2afe7a33e324bb9ceb2e52e8ec2e958b1849a447b455ffa72",
+    "session.mjs": "2e53e5e31be6af6e287946fcfa8c1ea934b1859c6a4291b5f2b87ffb346b95fa",
+    "scene.mjs": "e8ea99e48873a424f1b20879d4582ebe2abcc5ce6eb4214f04c1cedf8584bea7",
+    "../world.mjs": "47fe8d8f29f1acc053ab7f4f9017ddd1bdd9e01bacd2ad37f0e44aa41db8b223",
+    "subgoal.mjs": "8d6805fcdda5090ede6ffc96ca301b8e460966f4a32b57e2df0741a01bba98d6",
+    "district-protocol.json": "140d25ea924715e3c7e41f3c79dd8ffede76d49c567c238012c0ccf7b9bc03c1",
+    "models.mjs": "6c9c48f8620d4136c86668fbb892a00cfdf5afc7e857c17c03669120090ce026",
+    "local-model.mjs": "3a810c1589deb3de87d37e1d1f963351fffa06aa594f6dc50015cc78ca6f9241",
+    "specialist.mjs": "800960fb0856d44a8eff6b801aff472471cea8d96e50e68ec2b225fb06a31164",
+    "interventions.mjs": "2ac3eee758c9bb4f9ec9ca7ef96b2e4bd5d69177f9aef7f9cf7269c46d40f05c",
+    "ahead-protocol.md": "7b98196d4ff951d59fdc3e0d6bdc3c48fb9c0fe0ccd2f2ae7c07e740e4453f7f"
+  },
+  "layouts": [
+    "lanes",
+    "courts"
+  ],
+  "test": [
+    92001,
+    92002,
+    92003,
+    92004,
+    92005,
+    92006,
+    92007,
+    92008,
+    92009,
+    92010
+  ],
+  "checks": [
+    "opposite",
+    "switch",
+    "near",
+    "special"
+  ],
+  "caps": [
+    5,
+    8,
+    11
+  ],
+  "outputs": {
+    "episodes.csv": "1509d4f9b73a87e10e8345c1c0b41fe622a8af0c735a4d246340ae8989e9c69b",
+    "results.json": "3225adf6fde203d2e4cf4550c179581812b59c5e90c233969dca42e55ee11020",
+    "tasks.json": "afd50ea40938f7e14d600ef52f499a98512dd98f8e92bb68e6e2849910cbfb90",
+    "index.json": "e04247315e8a9b20d1334dcded9d820269e95d0340b9157c825aff9fa44e99c2"
+  }
+}

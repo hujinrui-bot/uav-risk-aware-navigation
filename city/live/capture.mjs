@@ -1,6 +1,7 @@
 import {liveMission} from "./missions.mjs";
-import {tour} from "./tours.mjs";
 import {surveyTour} from "./survey-tour.mjs";
+import {tours,tour} from "./tours.mjs";
+import {homeTour} from "./home-tour.mjs";
 import {drawMap} from "./drawmap.mjs";
 import {liveView} from "./visual.mjs";
 import {loadActor} from "./navigator.mjs";
@@ -66,7 +67,8 @@ async function start(){
   document.body.appendChild(chart);
   window.capture=async ({job,seconds,bitrate,quality})=>{
     const fps=60;
-    const flight=job==="survey"?surveyTour(actor,seconds):localNet?tour(job,actor,seconds):liveMission(job,actor,seconds);
+    const flight=job==="survey"?surveyTour(actor,seconds):job==="homes"?homeTour(actor,seconds):Object.hasOwn(tours,job)?
+      tour(job,actor,seconds):localNet?tour(job,actor,seconds):liveMission(job,actor,seconds);
     const {s}=flight.run;
     const map=drawMap(chart,()=>flight.run,()=>{});
     view.load(s.w,quality);

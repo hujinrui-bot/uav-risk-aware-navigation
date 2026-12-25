@@ -17,7 +17,7 @@ try{
     await page.goto(url);
     await page.locator("#playlist button").first().waitFor({timeout:5000});
     const ids=await page.locator("#playlist button").evaluateAll(items=>items.map(o=>o.dataset.key));
-    assert.ok(["housing","survey","waterfront","diversion","roundabout","woodland","long"].every(id=>ids.includes(id)));
+    assert.ok(["housing","survey","homes","waterfront","diversion","roundabout","woodland","long"].every(id=>ids.includes(id)));
     for(const id of width===1440?ids:["housing","long"]){
       const q=JSON.parse(readFileSync(resolve(report,"films",id+".json")));
       await page.locator('button[data-key="'+id+'"]').click();
@@ -27,6 +27,8 @@ try{
       assert.equal(await video.evaluate(v=>v.duration),q.elapsed);
       await video.evaluate(v=>v.play());
       await page.waitForFunction(()=>document.querySelector("video").currentTime>.5);
+      assert.equal(await page.locator("#error").isVisible(),false);
+      assert.ok(await page.locator("#playlist img").evaluateAll(images=>images.every(i=>i.naturalWidth===256)));
       await video.evaluate(v=>v.pause());
       assert.ok(await video.evaluate(v=>v.videoWidth>850));
       const seek=page.locator("#timeline");
